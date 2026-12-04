@@ -168,6 +168,18 @@ thead th{position:sticky;top:0;background:var(--panel)}
 #passes td:last-child{white-space:normal;min-width:170px}
 .plots{display:grid;gap:10px;padding:12px 14px}
 .plots canvas{display:block;width:100%;height:150px;background:#050810;border:1px solid var(--line);border-radius:8px}
+.sim{margin-bottom:12px}
+.sim[hidden]{display:none}
+.simv{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:10px;padding:12px 14px 0}
+.simv canvas{display:block;width:100%;height:380px;background:#050810;border:1px solid var(--line);border-radius:8px;cursor:grab;touch-action:pan-y}
+.simv canvas:active{cursor:grabbing}
+.simc{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 14px 0}
+.simc input[type=range]{flex:1 1 220px;min-width:0;accent-color:var(--signal)}
+.simc .chip-btn{min-width:44px}
+.simc #simState{flex:1 1 100%;font-size:.8rem;color:var(--dim)}
+.sim .kv{grid-template-columns:repeat(6,minmax(0,1fr));margin:12px 14px 0}
+@media (max-width:900px){.simv{grid-template-columns:1fr}.simv canvas{height:320px}.sim .kv{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:480px){.sim .kv{grid-template-columns:repeat(2,minmax(0,1fr))}.brand small{display:none}.links{gap:12px}}
 td.pos{color:var(--ok)} td.neg{color:var(--warn)}
 .sum{display:flex;flex-wrap:wrap;gap:6px 18px;padding:9px 14px;border-top:1px solid var(--line);font-size:.8rem;color:var(--dim)}
 .sum b{font-family:var(--f-mono);font-weight:500;color:var(--ink)}
@@ -234,6 +246,20 @@ td.pos{color:var(--ok)} td.neg{color:var(--warn)}
       <div class="tele" id="tele"></div>
     </section>
   </div>
+
+  <section class="card sim" id="simCard" hidden>
+    <header><h2 data-th="ภาพจำลอง 3 มิติของรอบผ่าน" data-en="3D view of the pass">ภาพจำลอง 3 มิติของรอบผ่าน</h2><span class="mono" id="simCap"></span></header>
+    <div class="simv"><canvas id="simDome" role="img" aria-label="Sky dome"></canvas><canvas id="simGlobe" role="img" aria-label="Globe"></canvas></div>
+    <div class="simc">
+      <button class="chip-btn" id="simPlay" type="button">▶</button>
+      <input type="range" id="simT" min="0" max="1000" value="0" aria-label="Time">
+      <select id="simSpeed" aria-label="Speed"><option value="1">1×</option><option value="10">10×</option><option value="30" selected>30×</option><option value="60">60×</option><option value="120">120×</option></select>
+      <button class="chip-btn" id="simReset" type="button" data-th="รีเซ็ตมุมมอง" data-en="Reset view">รีเซ็ตมุมมอง</button>
+      <span id="simState"></span>
+    </div>
+    <div class="kv"><div><span data-th="เวลาไทย" data-en="Bangkok time">เวลาไทย</span><b id="vT"></b></div><div><span data-th="มุมเงย" data-en="Elevation">มุมเงย</span><b id="vEl"></b></div><div><span data-th="มุมทิศ" data-en="Azimuth">มุมทิศ</span><b id="vAz"></b></div><div><span data-th="ระยะทาง" data-en="Slant range">ระยะทาง</span><b id="vR"></b></div><div><span data-th="Doppler" data-en="Doppler">Doppler</span><b id="vDop"></b></div><div><span data-th="อัตราหมุน Az" data-en="Az rate">อัตราหมุน Az</span><b id="vRate"></b></div></div>
+    <p class="note" data-th="โดมท้องฟ้าแสดงทิศที่เสาอากาศต้องชี้ (มุมทิศและมุมเงย) ไม่ใช่ระยะทางจริง ส่วนลูกโลกวาดตามมาตราส่วน เส้นประสีส้มคือมุมเงยขั้นต่ำ: บนโดมเป็นวงที่ดาวเทียมต้องขึ้นสูงกว่า บนลูกโลกเป็นวงที่จุดใต้ดาวเทียมต้องเข้ามาอยู่ข้างใน วงสีขาวบนลูกโลกคือพื้นที่ที่ดาวเทียมมองเห็นในขณะนั้น เวลาจำลองเริ่มเมื่อดาวเทียมขึ้นพ้นขอบฟ้าและจบเมื่อตกขอบฟ้า จึงยาวกว่าช่วง AOS–LOS · ขอบฟ้าเป็นขอบฟ้าเรียบ ไม่คิดอาคารหรือภูมิประเทศ และตำแหน่งดาวเทียมคลาดเคลื่อนได้ราว 10–20 กม. · ภาพพื้นโลก: NASA Blue Marble ผ่าน GIBS" data-en="The sky dome shows where the antenna must point (azimuth and elevation), not true distance; the globe is drawn to scale. The dashed orange line is the elevation mask: on the dome, the ring the satellite must rise above; on the globe, the ring the sub-satellite point must be inside. The white ring on the globe is what the satellite can see at that moment. The simulated clock starts when the satellite rises above the horizon and ends when it sets, so it is longer than AOS–LOS. The horizon is flat: buildings and terrain are not modelled, and satellite positions can be off by roughly 10–20 km. Earth image: NASA Blue Marble via GIBS.">โดมท้องฟ้าแสดงทิศที่เสาอากาศต้องชี้ (มุมทิศและมุมเงย) ไม่ใช่ระยะทางจริง ส่วนลูกโลกวาดตามมาตราส่วน เส้นประสีส้มคือมุมเงยขั้นต่ำ: บนโดมเป็นวงที่ดาวเทียมต้องขึ้นสูงกว่า บนลูกโลกเป็นวงที่จุดใต้ดาวเทียมต้องเข้ามาอยู่ข้างใน วงสีขาวบนลูกโลกคือพื้นที่ที่ดาวเทียมมองเห็นในขณะนั้น เวลาจำลองเริ่มเมื่อดาวเทียมขึ้นพ้นขอบฟ้าและจบเมื่อตกขอบฟ้า จึงยาวกว่าช่วง AOS–LOS · ขอบฟ้าเป็นขอบฟ้าเรียบ ไม่คิดอาคารหรือภูมิประเทศ และตำแหน่งดาวเทียมคลาดเคลื่อนได้ราว 10–20 กม. · ภาพพื้นโลก: NASA Blue Marble ผ่าน GIBS</p>
+  </section>
 
   <div class="lower">
     <section class="card">
@@ -792,16 +818,224 @@ function renderPlots(){
   plot($('pAz'),p,p.AZR,'#e0b25e',L('อัตราหมุน Az (เส้นประ = ขีดจำกัด)','Az rate (dashed = limit)'),'°/s',cfg.slew);
 }
 
+/* ───────── 3D view of the selected pass ─────────
+   Two hand-projected canvases, no library. The dome is the sky over the site: a point
+   on it is a direction (azimuth, elevation), not a distance. The globe is to scale.
+   Both follow one clock, simT, which runs from the moment the satellite rises above
+   the horizon to the moment it sets, so it covers more than the AOS–LOS window that
+   the elevation mask leaves. */
+/* the globe is seen from the south-east of the site, so a satellite overhead stands clear of it */
+var GV=[SITE.lat-30,SITE.lon+24];
+var sim={key:null,t:0,play:false,speed:30,yaw:-28,pitch:24,glat:GV[0],glon:GV[1],last:0,raf:0,tex:null,texKey:'',texCv:null};
+var REDUCED=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+function simBuild(p){
+  var s=p.s, st=2000, t0=p.aos, t1=p.los, k, t, q, lk;
+  for(k=0;k<900&&elAt(s,t0-st)>0;k++) t0-=st;
+  for(k=0;k<900&&elAt(s,t1+st)>0;k++) t1+=st;
+  var n=Math.max(8,Math.round((t1-t0)/st)), T=[], AZ=[], EL=[], G=[];
+  for(k=0;k<=n;k++){ t=t0+k*(t1-t0)/n; lk=look(prop(s,t)); T.push(t); AZ.push(lk.az); EL.push(Math.max(0,lk.el)); }
+  for(t=t0-600000;t<=t1+600000;t+=10000){ q=prop(s,t); G.push([q.x/RE,q.y/RE,q.z/RE,t]); }
+  /* a pass already under way was built from "now", so take AOS, LOS and the peak from the whole track */
+  var tr={t0:t0,t1:t1,T:T,AZ:AZ,EL:EL,G:G,aos:t1,los:t0,max:-1,tmax:t0};
+  for(k=0;k<=n;k++){ if(EL[k]>cfg.minEl){ if(T[k]<tr.aos) tr.aos=T[k]; tr.los=T[k]; } if(EL[k]>tr.max){ tr.max=EL[k]; tr.tmax=T[k]; } }
+  return tr;
+}
+function simAt(p,t){
+  var s=p.s, q=prop(s,t), lk=look(q), rr=rangeKm(prop(s,t+500))-rangeKm(prop(s,t-500));
+  var a=look(prop(s,t-500)).az, b=look(prop(s,t+500)).az;
+  return {q:q,az:lk.az,el:lk.el,r:rangeKm(q),rr:rr,azr:((b-a)+540)%360-180};
+}
+function simCanvas(cv){
+  var r=cv.getBoundingClientRect(), d=window.devicePixelRatio||1, x=cv.getContext('2d');
+  if(cv.width!==Math.round(r.width*d)||cv.height!==Math.round(r.height*d)){ cv.width=Math.round(r.width*d); cv.height=Math.round(r.height*d); }
+  x.setTransform(d,0,0,d,0,0); x.clearRect(0,0,r.width,r.height);
+  return {x:x,W:r.width,H:r.height,d:d};
+}
+var MONO='500 10px "IBM Plex Mono",monospace';
+
+/* ── sky dome ── */
+function drawDome(p,tr,now){
+  var c=simCanvas($('simDome')), x=c.x, W=c.W, H=c.H; if(W<40) return;
+  var ps=sim.yaw*D2R, th=sim.pitch*D2R, cy=Math.cos(ps), sy=Math.sin(ps), cp=Math.cos(th), sp=Math.sin(th);
+  var m=26, R=Math.min((W-2*m)/2,(H-2*m)/(1+sp)), cx=W/2, cy0=m+R+(H-2*m-R*(1+sp))/2;
+  function pr(E,N,U){ var x1=E*cy+N*sy, y1=-E*sy+N*cy; return [cx+R*x1, cy0-R*(U*cp+y1*sp), y1*cp-U*sp]; }
+  function dir(az,el,k){ var a=az*D2R, e=el*D2R, ce=Math.cos(e)*(k||1); return pr(Math.sin(a)*ce,Math.cos(a)*ce,Math.sin(e)*(k||1)); }
+  function line(pts,col,w,dash,alpha){
+    x.lineWidth=w; x.strokeStyle=col; x.setLineDash(dash||[]);
+    for(var k=1;k<pts.length;k++){ x.globalAlpha=(alpha||1)*((pts[k][2]+pts[k-1][2])/2>0.02?0.38:1); x.beginPath(); x.moveTo(pts[k-1][0],pts[k-1][1]); x.lineTo(pts[k][0],pts[k][1]); x.stroke(); }
+    x.globalAlpha=1; x.setLineDash([]);
+  }
+  function ring(el,col,w,dash){ var a, pts=[]; for(a=0;a<=360;a+=4) pts.push(dir(a,el)); line(pts,col,w,dash); }
+  function arc(az){ var e, pts=[]; for(e=0;e<=180;e+=4) pts.push(e<=90?dir(az,e):dir(az+180,180-e)); line(pts,'rgba(160,182,222,.16)',1); }
+  /* ground and shell */
+  var g=x.createRadialGradient(cx,cy0-R*.35,R*.1,cx,cy0,R*1.05); g.addColorStop(0,'rgba(111,183,255,.10)'); g.addColorStop(1,'rgba(111,183,255,.02)');
+  x.fillStyle=g; x.beginPath(); x.arc(cx,cy0,R,Math.PI,0); x.ellipse(cx,cy0,R,R*sp,0,0,Math.PI); x.fill();
+  x.fillStyle='rgba(12,19,38,.75)'; x.beginPath(); x.ellipse(cx,cy0,R,R*sp,0,0,TAU); x.fill();
+  x.strokeStyle='rgba(160,182,222,.3)'; x.lineWidth=1; x.beginPath(); x.arc(cx,cy0,R,Math.PI,0); x.stroke();
+  ring(0,'rgba(160,182,222,.55)',1.2); ring(30,'rgba(160,182,222,.16)',1); ring(60,'rgba(160,182,222,.16)',1);
+  arc(0); arc(90);
+  if(cfg.minEl>0) ring(cfg.minEl,'#f0a35e',1,[4,4]);
+  x.font=MONO; x.textAlign='center'; x.textBaseline='middle';
+  [['N',0],['E',90],['S',180],['W',270]].forEach(function(d){ var q=dir(d[1],0,1.1); x.fillStyle=d[0]==='N'?'#e0b25e':'#a3b0c8'; x.fillText(d[0],q[0],q[1]); });
+  x.fillStyle='#6f7d99'; x.textAlign='left';
+  [30,60].forEach(function(e){ var q=dir(sim.yaw+90,e); x.fillText(e+'°',q[0]+4,q[1]); });
+  /* the track: dashed below the mask, solid above it, brighter once flown */
+  var col=FAMCOL[p.s.c.fam]||'#6fb7ff', lo=[], hi=[], done=[], k, pt;
+  for(k=0;k<tr.T.length;k++){
+    pt=dir(tr.AZ[k],tr.EL[k]);
+    lo.push(pt);
+    if(tr.T[k]>=tr.aos&&tr.T[k]<=tr.los){ hi.push(pt); if(tr.T[k]<=sim.t) done.push(pt); }
+  }
+  line(lo,col,1.2,[3,4],.7); line(hi,col,2,null,.55); line(done,'#fff',2.4);
+  function mark(t,label,dy){
+    var a=simAt(p,t), q=dir(a.az,Math.max(0,a.el));
+    x.fillStyle=col; x.beginPath(); x.arc(q[0],q[1],3,0,TAU); x.fill();
+    x.fillStyle='#a3b0c8'; x.textAlign='center'; x.fillText(label,q[0],q[1]+dy);
+  }
+  mark(tr.aos,'AOS',13); mark(tr.los,'LOS',13); mark(tr.tmax,tr.max.toFixed(0)+'°',-11);
+  /* antenna and satellite */
+  var a=now.az*D2R, e=Math.max(0,now.el)*D2R, b=[Math.sin(a)*Math.cos(e),Math.cos(a)*Math.cos(e),Math.sin(e)];
+  var foot=pr(b[0],b[1],0), sat=pr(b[0],b[1],b[2]), hz=dir(now.az,0), o=pr(0,0,0);
+  var up=now.el>cfg.minEl, fast=Math.abs(now.azr)>cfg.slew, beam=!up?'rgba(160,182,222,.45)':fast?'#f0a35e':'#6fd3a0';
+  x.strokeStyle='rgba(160,182,222,.4)'; x.lineWidth=1; x.setLineDash([2,3]);
+  x.beginPath(); x.moveTo(o[0],o[1]); x.lineTo(hz[0],hz[1]); x.moveTo(foot[0],foot[1]); x.lineTo(sat[0],sat[1]); x.stroke(); x.setLineDash([]);
+  x.strokeStyle=beam; x.lineWidth=1.6; x.beginPath(); x.moveTo(o[0],o[1]); x.lineTo(sat[0],sat[1]); x.stroke();
+  var u1=Math.hypot(b[0],b[1])<1e-3?[1,0,0]:[b[1]/Math.hypot(b[0],b[1]),-b[0]/Math.hypot(b[0],b[1]),0];
+  var u2=[b[1]*u1[2]-b[2]*u1[1],b[2]*u1[0]-b[0]*u1[2],b[0]*u1[1]-b[1]*u1[0]], f;
+  x.beginPath();
+  for(k=0;k<=24;k++){ f=k/24*TAU; pt=pr(b[0]*.12+.075*(Math.cos(f)*u1[0]+Math.sin(f)*u2[0]),b[1]*.12+.075*(Math.cos(f)*u1[1]+Math.sin(f)*u2[1]),b[2]*.12+.075*(Math.cos(f)*u1[2]+Math.sin(f)*u2[2])); k?x.lineTo(pt[0],pt[1]):x.moveTo(pt[0],pt[1]); }
+  x.fillStyle='rgba(224,178,94,.28)'; x.fill(); x.strokeStyle='#e0b25e'; x.lineWidth=1.2; x.stroke();
+  x.fillStyle='#e0b25e'; x.beginPath(); x.arc(o[0],o[1],3,0,TAU); x.fill();
+  x.fillStyle='rgba(255,255,255,.18)'; x.beginPath(); x.arc(sat[0],sat[1],10,0,TAU); x.fill();
+  x.fillStyle='#fff'; x.beginPath(); x.arc(sat[0],sat[1],4.5,0,TAU); x.fill();
+  x.fillStyle='#eef2fa'; x.textAlign=sat[0]>cx?'right':'left'; x.fillText(p.s.c.name,sat[0]+(sat[0]>cx?-12:12),sat[1]-12);
+  x.fillStyle='#a3b0c8'; x.textAlign='center'; x.fillText('az '+now.az.toFixed(0)+'°',hz[0],hz[1]+(hz[1]>cy0?12:-10));
+  x.fillStyle='#6f7d99'; x.textAlign='left'; x.fillText(L('โดมท้องฟ้าเหนือ มจธ. · ลากเพื่อหมุน','Sky dome over KMUTT · drag to turn'),10,H-10);
+}
+
+/* ── globe ── */
+function loadTex(){
+  if(sim.texReq) return; sim.texReq=true;
+  var im=new Image(); im.crossOrigin='anonymous';
+  im.onload=function(){
+    try{
+      var cv=document.createElement('canvas'); cv.width=1024; cv.height=512;
+      var x=cv.getContext('2d'); x.drawImage(im,0,0,1024,512); sim.tex=x.getImageData(0,0,1024,512).data; sim.texKey=''; drawSim();
+    }catch(e){ sim.tex=null; }
+  };
+  im.src='https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&STYLES=&SRS=EPSG:4326&LAYERS=BlueMarble_ShadedRelief_Bathymetry&BBOX=-180,-90,180,90&WIDTH=1024&HEIGHT=512&FORMAT=image/jpeg';
+}
+function drawGlobe(p,tr,now){
+  var c=simCanvas($('simGlobe')), x=c.x, W=c.W, H=c.H; if(W<40) return;
+  var la=sim.glat*D2R, lo=sim.glon*D2R, cx=W/2, cy=H/2, R=Math.min(W,H)/2/1.3;
+  var xv=[-Math.sin(lo),Math.cos(lo),0], yv=[-Math.sin(la)*Math.cos(lo),-Math.sin(la)*Math.sin(lo),Math.cos(la)], zv=[Math.cos(la)*Math.cos(lo),Math.cos(la)*Math.sin(lo),Math.sin(la)];
+  function pr(v){ var sx=v[0]*xv[0]+v[1]*xv[1], sy=v[0]*yv[0]+v[1]*yv[1]+v[2]*yv[2], sz=v[0]*zv[0]+v[1]*zv[1]+v[2]*zv[2]; return [cx+R*sx,cy-R*sy,sz,sz<0&&sx*sx+sy*sy<1]; }
+  function ll(lat,lon,k){ var a=lat*D2R, b=lon*D2R; k=k||1; return pr([k*Math.cos(a)*Math.cos(b),k*Math.cos(a)*Math.sin(b),k*Math.sin(a)]); }
+  function line(pts,col,w,dash,alpha){
+    x.lineWidth=w; x.strokeStyle=col; x.setLineDash(dash||[]);
+    for(var k=1;k<pts.length;k++){ if(pts[k][3]||pts[k-1][3]) continue; x.globalAlpha=(alpha||1)*(pts[k][2]<0?0.35:1); x.beginPath(); x.moveTo(pts[k-1][0],pts[k-1][1]); x.lineTo(pts[k][0],pts[k][1]); x.stroke(); }
+    x.globalAlpha=1; x.setLineDash([]);
+  }
+  /* Earth: Blue Marble sampled pixel by pixel into an offscreen canvas, redone only when the view turns */
+  var D=Math.round(2*R*c.d), key=[sim.glat.toFixed(2),sim.glon.toFixed(2),D,!!sim.tex].join();
+  if(sim.tex&&key!==sim.texKey){
+    var oc=sim.texCv||(sim.texCv=document.createElement('canvas')); oc.width=D; oc.height=D;
+    var ox=oc.getContext('2d'), im=ox.createImageData(D,D), px=im.data, T=sim.tex, i, j, u, v, w, X, Y, Z, tx, ty, o, t, sh;
+    for(j=0;j<D;j++){ v=1-(2*j+1)/D; for(i=0;i<D;i++){
+      u=(2*i+1)/D-1; w=1-u*u-v*v; if(w<0) continue; w=Math.sqrt(w);
+      X=u*xv[0]+v*yv[0]+w*zv[0]; Y=u*xv[1]+v*yv[1]+w*zv[1]; Z=v*yv[2]+w*zv[2];
+      tx=(Math.atan2(Y,X)/TAU+.5)*1024|0; ty=(.5-Math.asin(Z<-1?-1:Z>1?1:Z)/Math.PI)*512|0; if(tx>1023) tx=1023; if(ty>511) ty=511;
+      t=(ty*1024+tx)*4; o=(j*D+i)*4; sh=.45+.55*w;
+      px[o]=T[t]*sh; px[o+1]=T[t+1]*sh; px[o+2]=T[t+2]*sh; px[o+3]=255;
+    } }
+    ox.putImageData(im,0,0); sim.texKey=key;
+  }
+  if(sim.tex&&sim.texKey===key) x.drawImage(sim.texCv,cx-R,cy-R,2*R,2*R);
+  else { var g=x.createRadialGradient(cx-R*.3,cy-R*.3,R*.1,cx,cy,R); g.addColorStop(0,'#16284f'); g.addColorStop(1,'#070d1e'); x.fillStyle=g; x.beginPath(); x.arc(cx,cy,R,0,TAU); x.fill(); }
+  x.strokeStyle='rgba(160,182,222,.45)'; x.lineWidth=1; x.beginPath(); x.arc(cx,cy,R,0,TAU); x.stroke();
+  var a, b, pts, gc=sim.tex?'rgba(238,242,250,.10)':'rgba(160,182,222,.22)';
+  for(a=-60;a<=60;a+=30){ pts=[]; for(b=-180;b<=180;b+=5) pts.push(ll(a,b)); line(pts,gc,1); }
+  for(b=-180;b<180;b+=30){ pts=[]; for(a=-90;a<=90;a+=5) pts.push(ll(a,b)); line(pts,gc,1); }
+  /* where the sub-satellite point must be for the satellite to clear the mask, and what the satellite sees now */
+  var h=Math.max(100,now.q.alt), m=cfg.minEl*D2R, k;
+  function circle(lat,lon,ang,col,dash,w){ var q, pts=[], f; for(f=0;f<=360;f+=5){ q=dest(lat,lon,f*D2R,ang*6371); pts.push(ll(q[0],q[1])); } line(pts,col,w||1,dash); }
+  circle(SITE.lat,SITE.lon,Math.acos(RE*Math.cos(m)/(RE+h))-m,'#f0a35e',[4,4],1.2);
+  circle(now.q.lat,now.q.lon,Math.acos(RE/(RE+h)),'rgba(255,255,255,.5)',null,1);
+  /* orbit: thin outside the pass, coloured from rise to set, white once flown */
+  var col=FAMCOL[p.s.c.fam]||'#6fb7ff', all=[], vis=[], done=[], gnd=[];
+  tr.G.forEach(function(v){ var q=pr(v), n=Math.hypot(v[0],v[1],v[2]); all.push(q); gnd.push(pr([v[0]/n,v[1]/n,v[2]/n])); if(v[3]>=tr.t0-5000&&v[3]<=tr.t1+5000){ vis.push(q); if(v[3]<=sim.t) done.push(q); } });
+  line(gnd,col,1,[2,4],.6); line(all,col,1.2,null,.55); line(vis,col,2.4); line(done,'#fff',2.4);
+  var st=pr([siteEcef.x/RE,siteEcef.y/RE,siteEcef.z/RE]), sv=[now.q.x/RE,now.q.y/RE,now.q.z/RE], sat=pr(sv), sub=ll(now.q.lat,now.q.lon);
+  if(!sat[3]&&!sub[3]){ x.strokeStyle='rgba(255,255,255,.35)'; x.lineWidth=1; x.setLineDash([2,3]); x.beginPath(); x.moveTo(sub[0],sub[1]); x.lineTo(sat[0],sat[1]); x.stroke(); x.setLineDash([]); }
+  if(now.el>0&&!st[3]&&!sat[3]){
+    var up=now.el>cfg.minEl; x.strokeStyle=up?'#6fd3a0':'rgba(160,182,222,.6)'; x.lineWidth=up?1.8:1.2; x.setLineDash(up?[]:[4,4]);
+    x.beginPath(); x.moveTo(st[0],st[1]); x.lineTo(sat[0],sat[1]); x.stroke(); x.setLineDash([]);
+  }
+  x.font=MONO; x.textBaseline='middle';
+  if(!st[3]){ x.fillStyle='#e0b25e'; x.beginPath(); x.arc(st[0],st[1],4,0,TAU); x.fill(); x.strokeStyle='#070b16'; x.lineWidth=1; x.stroke(); x.fillStyle='#eef2fa'; x.textAlign=sat[0]>st[0]?'right':'left'; x.fillText('KMUTT',st[0]+(sat[0]>st[0]?-8:8),st[1]+10); }
+  if(!sat[3]){ x.fillStyle='rgba(255,255,255,.18)'; x.beginPath(); x.arc(sat[0],sat[1],9,0,TAU); x.fill(); x.fillStyle='#fff'; x.beginPath(); x.arc(sat[0],sat[1],4,0,TAU); x.fill(); x.textAlign=sat[0]>st[0]?'left':'right'; x.fillStyle='#eef2fa'; x.fillText(Math.round(h)+' km',sat[0]+(sat[0]>st[0]?11:-11),sat[1]-11); }
+  x.fillStyle='#6f7d99'; x.textAlign='left'; x.fillText(L('ลูกโลกตามมาตราส่วน · ลากเพื่อหมุน','Globe to scale · drag to turn'),10,H-10);
+}
+
+/* ── clock, readout, controls ── */
+function drawSim(){
+  var p=curPass(), tr=sim.tr; if(!p||!tr) return;
+  var now=simAt(p,sim.t), up=now.el>cfg.minEl;
+  drawDome(p,tr,now); drawGlobe(p,tr,now);
+  $('vT').textContent=hm(sim.t,true);
+  $('vEl').textContent=now.el.toFixed(1)+'°'; $('vEl').style.color=up?'var(--ok)':'';
+  $('vAz').textContent=now.az.toFixed(1)+'°';
+  $('vR').textContent=Math.round(now.r).toLocaleString()+' km';
+  $('vDop').textContent=(now.rr<=0?'+':'−')+fmtDop(dopKHz(now.rr,p));
+  $('vRate').textContent=Math.abs(now.azr).toFixed(2)+' °/s'; $('vRate').style.color=Math.abs(now.azr)>cfg.slew?'var(--warn)':'';
+  $('simState').textContent=sim.t<tr.aos?L('ขึ้นจากขอบฟ้า ยังต่ำกว่ามุมเงยขั้นต่ำ','Risen, still under the elevation mask'):sim.t>tr.los?L('ต่ำกว่ามุมเงยขั้นต่ำ กำลังตกขอบฟ้า','Under the mask again, setting'):Math.abs(now.azr)>cfg.slew?L('ติดตามอยู่ แต่ต้องหมุนเร็วเกินขีดจำกัด','Tracking, but faster than the slew limit'):L('ติดตามอยู่','Tracking');
+  $('simT').value=Math.round((sim.t-tr.t0)/(tr.t1-tr.t0)*1000);
+  $('simPlay').textContent=sim.play?'❚❚':'▶'; $('simPlay').setAttribute('aria-label',sim.play?L('หยุด','Pause'):L('เล่น','Play'));
+}
+function simFrame(ts){
+  sim.raf=0; if(!sim.play||!sim.tr) return;
+  var dt=Math.min(100,ts-(sim.last||ts)); sim.last=ts; sim.t+=dt*sim.speed;
+  if(sim.t>=sim.tr.t1){ sim.t=sim.tr.t1; sim.play=false; }
+  drawSim(); if(sim.play) sim.raf=requestAnimationFrame(simFrame);
+}
+function simPlay(on){
+  if(on&&sim.tr&&sim.t>=sim.tr.t1-1) sim.t=sim.tr.t0;
+  sim.play=on; sim.last=0; if(on&&!sim.raf) sim.raf=requestAnimationFrame(simFrame); drawSim();
+}
+function renderSim(){
+  var p=curPass(); $('simCard').hidden=!p; if(!p){ sim.key=null; sim.tr=null; return; }
+  if(p.key!==sim.key||sim.aos!==p.aos||sim.los!==p.los){
+    var fresh=p.key!==sim.key, t=Date.now();
+    sim.tr=simBuild(p); sim.aos=p.aos; sim.los=p.los;
+    if(fresh){ sim.key=p.key; sim.t=t>sim.tr.t0&&t<sim.tr.t1?t:sim.tr.t0; simPlay(!REDUCED); }
+    else sim.t=Math.min(sim.tr.t1,Math.max(sim.tr.t0,sim.t));
+  }
+  $('simCap').textContent=p.s.c.name+' · '+hm(sim.tr.t0,true)+' – '+hm(sim.tr.t1,true);
+  loadTex(); drawSim();
+}
+$('simPlay').addEventListener('click',function(){ simPlay(!sim.play); });
+$('simT').addEventListener('input',function(e){ if(!sim.tr) return; sim.play=false; sim.t=sim.tr.t0+e.target.value/1000*(sim.tr.t1-sim.tr.t0); drawSim(); });
+$('simSpeed').addEventListener('change',function(e){ sim.speed=+e.target.value; });
+$('simReset').addEventListener('click',function(){ sim.yaw=-28; sim.pitch=24; sim.glat=GV[0]; sim.glon=GV[1]; drawSim(); });
+function simDrag(cv,fn){
+  var on=false, px=0, py=0;
+  cv.addEventListener('pointerdown',function(e){ on=true; px=e.clientX; py=e.clientY; try{ cv.setPointerCapture(e.pointerId); }catch(x){} });
+  cv.addEventListener('pointermove',function(e){ if(!on) return; fn(e.clientX-px,e.clientY-py); px=e.clientX; py=e.clientY; if(!sim.play) drawSim(); });
+  ['pointerup','pointercancel'].forEach(function(n){ cv.addEventListener(n,function(){ on=false; }); });
+}
+simDrag($('simDome'),function(dx,dy){ sim.yaw=(sim.yaw-dx*.5)%360; sim.pitch=Math.max(6,Math.min(90,sim.pitch+dy*.4)); });
+simDrag($('simGlobe'),function(dx,dy){ sim.glon=((sim.glon-dx*.45+540)%360)-180; sim.glat=Math.max(-85,Math.min(85,sim.glat+dy*.45)); });
+
 /* ───────── loop ───────── */
 function tick(){ var t=Date.now(); $('sUtc').textContent=hmsUtc(t); $('sBkk').textContent=hm(t,true); renderTele(false); }
-function renderAll(){ renderStatus(); renderPasses(); renderTele(true); renderLb(); renderPlots(); tick(); }
+function renderAll(){ renderStatus(); renderPasses(); renderTele(true); renderLb(); renderPlots(); renderSim(); tick(); }
 
 if(lang!=='th') applyLang(lang);
 buildForm(); initElements(); buildForm(); if(cfg.fleet==='ham') hamLoad();
 setInterval(tick,1000);
 setInterval(function(){ renderPasses(); renderPlots(); renderStatus(); },15000);
 setInterval(function(){ computePasses(); renderAll(); },600000);
-var rt; addEventListener('resize',function(){ clearTimeout(rt); rt=setTimeout(renderPlots,120); });
+var rt; addEventListener('resize',function(){ clearTimeout(rt); rt=setTimeout(function(){ renderPlots(); drawSim(); },120); });
 })();
 </script>
 </body>
