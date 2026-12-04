@@ -171,7 +171,7 @@ p{margin:0}
 .cockpits .mono{color:var(--signal)}
 .cockpits h2{font-size:clamp(1.8rem,3.4vw,2.6rem);margin-top:10px}
 .cockpits .intro{color:var(--dim);max-width:40em;margin-top:12px}
-.cocks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:36px}
+.cocks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:36px}
 .cock{display:flex;flex-direction:column;min-width:0;text-decoration:none;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--navy);transition:border-color .2s,transform .2s}
 .cock:hover{border-color:var(--signal);transform:translateY(-3px)}
 .cock img{display:block;width:100%;height:auto;aspect-ratio:1280/595;object-fit:cover;border-bottom:1px solid var(--line)}
@@ -426,7 +426,7 @@ footer small{display:block;color:var(--dim);font-size:.76rem;margin-top:8px;line
   <div class="inner">
     <span class="mono" data-th="ห้องควบคุมสด" data-en="Live cockpits">ห้องควบคุมสด</span>
     <h2 data-th="ดูดาวเทียมเหนือบางมด ณ ขณะนี้" data-en="See the satellites over Bang Mod right now">ดูดาวเทียมเหนือบางมด ณ ขณะนี้</h2>
-    <p class="intro" data-th="เครื่องมือสองหน้าที่คำนวณตำแหน่งดาวเทียมจากข้อมูลวงโคจรของ CelesTrak แบบเรียลไทม์ เปิดใช้ได้ทันทีในเบราว์เซอร์" data-en="Two tools that compute satellite positions in real time from CelesTrak orbital data. They run straight in your browser.">เครื่องมือสองหน้าที่คำนวณตำแหน่งดาวเทียมจากข้อมูลวงโคจรของ CelesTrak แบบเรียลไทม์ เปิดใช้ได้ทันทีในเบราว์เซอร์</p>
+    <p class="intro" data-th="เครื่องมือสามหน้าที่คำนวณตำแหน่งดาวเทียมจากข้อมูลวงโคจรของ CelesTrak แบบเรียลไทม์ เปิดใช้ได้ทันทีในเบราว์เซอร์" data-en="Three tools that compute satellite positions in real time from CelesTrak orbital data. They run straight in your browser.">เครื่องมือสามหน้าที่คำนวณตำแหน่งดาวเทียมจากข้อมูลวงโคจรของ CelesTrak แบบเรียลไทม์ เปิดใช้ได้ทันทีในเบราว์เซอร์</p>
     <div class="cocks">
       <a class="cock" href="comm-cockpit.html">
         <img src="images/cockpit-comm.jpg" alt="" loading="lazy" width="1280" height="595">
@@ -446,8 +446,17 @@ footer small{display:block;color:var(--dim);font-size:.76rem;margin-top:8px;line
           <span class="go" data-th="เปิด EO Cockpit →" data-en="Open EO Cockpit →">เปิด EO Cockpit →</span>
         </div>
       </a>
+      <a class="cock" href="gs-cockpit.html">
+        <img src="images/cockpit-gs.jpg" alt="" loading="lazy" width="1280" height="595">
+        <div class="body">
+          <span class="mono">Ground Station · LEO</span>
+          <h3 data-th="วางแผนสถานีภาคพื้นดิน" data-en="Ground-station planning">วางแผนสถานีภาคพื้นดิน</h3>
+          <p data-th="ตารางรอบผ่านเหนือ มจธ. บางมด พร้อม Doppler shift, link budget เบื้องต้น อัตราหมุนเสาอากาศ และการจัดลำดับเมื่อรอบผ่านชนกัน เป็นเครื่องมือเพื่อการศึกษา ศูนย์ยังไม่มีสถานีภาคพื้นดิน" data-en="Pass schedule over KMUTT Bang Mod with Doppler shift, a first-cut link budget, antenna slew rate and deconfliction when passes overlap. A teaching tool; the centre does not yet operate a ground station.">ตารางรอบผ่านเหนือ มจธ. บางมด พร้อม Doppler shift, link budget เบื้องต้น อัตราหมุนเสาอากาศ และการจัดลำดับเมื่อรอบผ่านชนกัน เป็นเครื่องมือเพื่อการศึกษา ศูนย์ยังไม่มีสถานีภาคพื้นดิน</p>
+          <span class="go" data-th="เปิด Ground Station →" data-en="Open Ground Station →">เปิด Ground Station →</span>
+        </div>
+      </a>
     </div>
-    <p class="shotnote" data-th="ภาพหน้าจอเมื่อ 26 พ.ย. 2569 · ตัวเลขในหน้าจริงเปลี่ยนตามเวลา" data-en="Screenshots taken 26 Nov 2026 · figures on the live pages change over time">ภาพหน้าจอเมื่อ 26 พ.ย. 2569 · ตัวเลขในหน้าจริงเปลี่ยนตามเวลา</p>
+    <p class="shotnote" data-th="ภาพหน้าจอเมื่อ 26 พ.ย. และ 4 ธ.ค. 2569 · ตัวเลขในหน้าจริงเปลี่ยนตามเวลา" data-en="Screenshots taken 26 Nov and 4 Dec 2026 · figures on the live pages change over time">ภาพหน้าจอเมื่อ 26 พ.ย. และ 4 ธ.ค. 2569 · ตัวเลขในหน้าจริงเปลี่ยนตามเวลา</p>
   </div>
 </section>
 
