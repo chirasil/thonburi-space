@@ -57,7 +57,9 @@ p{margin:0}
 .brand small{display:block;font-family:var(--f-mono);font-size:.58rem;letter-spacing:.16em;color:var(--signal);max-width:23em;line-height:1.4}
 .links{display:flex;align-items:center;gap:24px}
 .links a{text-decoration:none;color:var(--dim);font-family:var(--f-display);font-weight:500;font-size:.95rem}
+.links a,.links button{white-space:nowrap}
 .links a:hover{color:var(--ink)}
+@media (min-width:1001px) and (max-width:1100px){.links{gap:15px}.links a{font-size:.9rem}}
 .chip-btn{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.08em;background:none;color:var(--ink);border:1px solid rgba(238,242,250,.3);padding:6px 11px;border-radius:6px;cursor:pointer;text-decoration:none}
 .chip-btn:hover{border-color:var(--signal);color:var(--signal)}
 .burger{display:none}
@@ -240,10 +242,12 @@ footer .inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px
 .missions a:hover{color:var(--ink)}
 footer small{display:block;color:var(--dim);font-size:.76rem;margin-top:8px;line-height:1.6}
 
-@media (max-width:900px){
+@media (max-width:1000px){
   .links{display:none}
   .links.open{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:flex-start;gap:16px;background:var(--void);border-bottom:1px solid var(--line);padding:20px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px))}
   .burger{display:block}
+}
+@media (max-width:900px){
   .news,.news.plain{grid-template-columns:1fr}
   .news article.lead:only-child{display:flex}
   .paths{grid-template-columns:1fr}
@@ -291,6 +295,7 @@ footer small{display:block;color:var(--dim);font-size:.76rem;margin-top:8px;line
       <a href="#ascent" data-th="ภารกิจ" data-en="Missions">ภารกิจ</a>
       <a href="haps.html">HAPS</a>
       <a href="#cockpits">Cockpit</a>
+      <a href="gs-cockpit.html">Ground Station</a>
       <a href="#events" data-th="ข่าว" data-en="News">ข่าว</a>
       <a href="#paths" data-th="ร่วมงานกับเรา" data-en="Work with us">ร่วมงานกับเรา</a>
       <a href="#team" data-th="ทีม" data-en="Team">ทีม</a>
