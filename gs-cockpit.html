@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Ground Station — อวกาศบางมด</title>
+<meta name="description" content="วางแผนสถานีภาคพื้นดินที่ มจธ. บางมด: ตารางรอบผ่านและการจัดลำดับเมื่อรอบชนกัน Doppler shift อัตราหมุนเสาอากาศ และ link budget เบื้องต้น">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* A working console, not a story page: one screen of instruments on the shared night.
+   Tokens are copied from index.html so the cockpit reads as part of the same site.
+   Data: orbits from CelesTrak, imagery from NASA GIBS. Both are free and need no key. */
+:root{
+  --void:#070b16; --navy:#0b1430; --panel:#0c1326; --panel-2:#101a33;
+  --ink:#eef2fa; --dim:#a3b0c8; --faint:#6f7d99;
+  --signal:#e0b25e; --signal-ink:#1b1406;
+  --line:rgba(160,182,222,.18);
+  --ok:#6fd3a0; --warn:#f0a35e;
+  --c-landsat:#e0b25e; --c-sentinel:#6fb7ff; --c-eos:#6fd3a0; --c-jpss:#c59bff;
+  --f-display:'Chakra Petch','IBM Plex Sans Thai',system-ui,sans-serif;
+  --f-body:'IBM Plex Sans Thai',system-ui,sans-serif;
+  --f-mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--void);color:var(--ink);font-family:var(--f-body);font-size:.95rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--signal);outline-offset:2px;border-radius:4px}
+h1,h2,h3{font-family:var(--f-display);font-weight:600;margin:0;line-height:1.25}
+p{margin:0}
+.mono{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase}
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* NAV (same shape as index.html) */
+.nav{position:sticky;top:0;z-index:50;background:rgba(7,11,22,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand svg{width:30px;height:30px;flex:none}
+.brand b{display:block;font-family:var(--f-display);font-weight:600;font-size:1rem;line-height:1.15}
+.brand small{display:block;font-family:var(--f-mono);font-size:.58rem;letter-spacing:.16em;color:var(--signal)}
+.links{display:flex;align-items:center;gap:20px}
+.links a{text-decoration:none;color:var(--dim);font-family:var(--f-display);font-weight:500;font-size:.92rem}
+.links a:hover,.links a[aria-current]{color:var(--ink)}
+.chip-btn{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.08em;background:none;color:var(--ink);border:1px solid rgba(238,242,250,.3);padding:6px 11px;border-radius:6px;cursor:pointer}
+.chip-btn:hover{border-color:var(--signal);color:var(--signal)}
+
+/* STATUS STRIP */
+.strip{display:grid;grid-template-columns:repeat(5,1fr);border-bottom:1px solid var(--line);background:var(--navy)}
+.strip div{padding:10px 16px;border-right:1px solid var(--line);min-width:0}
+.strip div:last-child{border-right:0}
+.strip span{display:block;color:var(--faint)}
+.strip b{display:block;font-family:var(--f-mono);font-weight:500;font-size:1.05rem;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.strip b.small{font-size:.8rem;white-space:normal;line-height:1.35}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:var(--faint);vertical-align:middle}
+.dot.live{background:var(--ok)} .dot.stale{background:var(--warn)}
+
+/* MAIN GRID */
+.deck{display:grid;grid-template-columns:270px minmax(0,1fr) 300px;gap:12px;padding-block:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;min-width:0}
+.card>header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.card>header h2{font-size:.95rem}
+.card>header .mono{color:var(--faint)}
+
+/* fleet */
+.fleet{list-style:none;margin:0;padding:4px;max-height:560px;overflow:auto}
+.fleet button{display:grid;grid-template-columns:10px 1fr auto;gap:2px 10px;align-items:center;width:100%;text-align:left;background:none;border:0;border-radius:7px;color:inherit;font:inherit;padding:7px 10px;cursor:pointer}
+.fleet button:hover{background:rgba(160,182,222,.07)}
+.fleet button[aria-pressed=true]{background:var(--panel-2);box-shadow:inset 2px 0 0 var(--signal)}
+.fleet i{width:9px;height:9px;border-radius:50%;grid-row:1/3}
+.fleet b{font-family:var(--f-display);font-weight:600;font-size:.9rem}
+.fleet em{font-style:normal;font-family:var(--f-mono);font-size:.68rem;color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap}
+.fleet small{grid-column:2/4;color:var(--faint);font-size:.74rem;line-height:1.3}
+.fleet .over{color:var(--signal)}
+
+/* map */
+.mapbox{position:relative;aspect-ratio:2/1;background:#050810;border-radius:0 0 10px 10px;overflow:hidden}
+.mapbox img,.mapbox canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.mapbox canvas{cursor:crosshair}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{font-family:var(--f-mono);font-size:.66rem;letter-spacing:.06em;background:none;border:0;color:var(--dim);padding:5px 9px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--signal);color:var(--signal-ink)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;padding:8px 14px;color:var(--dim);font-size:.76rem;border-top:1px solid var(--line)}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+
+/* telemetry */
+.tele{padding:12px 14px}
+.tele h3{font-size:1.25rem}
+.tele .sub{color:var(--dim);font-size:.82rem;margin-top:2px}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-top:12px}
+.kv div{background:var(--panel);padding:8px 10px}
+.kv span{display:block;color:var(--faint);font-size:.7rem}
+.kv b{font-family:var(--f-mono);font-weight:500;font-size:.92rem;font-variant-numeric:tabular-nums}
+.spec{margin:12px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:.82rem}
+.spec dt{color:var(--faint)} .spec dd{margin:0}
+.btn{display:inline-block;margin-top:12px;font-family:var(--f-display);font-weight:600;font-size:.86rem;text-decoration:none;background:var(--signal);color:var(--signal-ink);padding:8px 14px;border-radius:7px}
+.btn.ghost{background:none;color:var(--ink);border:1px solid rgba(238,242,250,.3)}
+.btn:hover{filter:brightness(1.08)}
+
+/* lower row */
+.lower{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px;padding-bottom:12px}
+table{width:100%;border-collapse:collapse;font-size:.84rem}
+th,td{text-align:left;padding:7px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-family:var(--f-mono);font-weight:400;font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+td.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+tr.shot td:first-child{box-shadow:inset 2px 0 0 var(--signal)}
+.tag{display:inline-block;font-family:var(--f-mono);font-size:.62rem;letter-spacing:.06em;padding:2px 7px;border-radius:4px;border:1px solid var(--line);color:var(--dim)}
+.tag.go{border-color:var(--signal);color:var(--signal)}
+.scroll{max-height:470px;overflow:auto}
+.note{padding:10px 14px;color:var(--faint);font-size:.76rem;line-height:1.5}
+
+.imgctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line)}
+.imgctl select{flex:1 1 130px;min-width:0}
+select,input[type=date]{font:inherit;font-size:.82rem;background:var(--panel-2);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:5px 8px;max-width:100%}
+.shotbox{position:relative;background:#03050b;height:420px;display:grid;place-items:center;overflow:hidden}
+.shotbox img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.shotbox p{position:relative;color:var(--faint);font-size:.82rem;padding:0 20px;text-align:center}
+.cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 14px;padding:9px 14px;font-size:.78rem;color:var(--dim)}
+.cap a{color:var(--signal)}
+
+footer{border-top:1px solid var(--line);padding-block:16px 28px;color:var(--faint);font-size:.78rem;line-height:1.6}
+footer a{color:var(--dim)}
+
+@media (max-width:1100px){
+  .deck{grid-template-columns:minmax(0,1fr) 300px}
+  .deck .mapcard{grid-column:1/3;grid-row:1}
+  .fleet{max-height:330px}
+  .lower{grid-template-columns:1fr}
+}
+@media (max-width:700px){
+  .deck{grid-template-columns:1fr}
+  .deck .mapcard{grid-column:auto}
+  .strip{grid-template-columns:1fr 1fr}
+  .strip div{border-bottom:1px solid var(--line)}
+  .strip div:last-child{grid-column:1/-1}
+  .links a.hide-s,.nav .lg{display:none}
+  .links{gap:16px}
+  .links a,.brand b,.brand small{white-space:nowrap}
+  .shotbox{height:340px}
+}
+
+/* ── additions for the ground-station planner ── */
+.form{display:grid;gap:7px;padding:12px 14px}
+.form h3{font-size:.8rem;color:var(--signal);margin-top:6px}
+.form h3:first-child{margin-top:0}
+.form label{display:grid;grid-template-columns:1fr 96px;align-items:center;gap:8px;font-size:.8rem;color:var(--dim);line-height:1.35}
+.form input,.form select{font:inherit;font-family:var(--f-mono);font-size:.8rem;background:var(--panel-2);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:5px 7px;width:100%;min-width:0}
+.form label.wide{grid-template-columns:1fr}
+tr[data-k]{cursor:pointer}
+tr[data-k]:hover td{background:rgba(160,182,222,.06)}
+tr.on td{background:var(--panel-2)}
+tr.on td:first-child{box-shadow:inset 2px 0 0 var(--signal)}
+tr.skip td{color:var(--faint)}
+.tag.bad{border-color:var(--warn);color:var(--warn)}
+thead th{position:sticky;top:0;background:var(--panel)}
+.scroll.tall{max-height:560px}
+.pick{max-height:230px;overflow:auto;display:grid;gap:1px;border:1px solid var(--line);border-radius:6px;padding:4px;margin-top:6px}
+.form .pick label,.form label.chk{grid-template-columns:16px 1fr;gap:8px}
+.form .pick input,.form label.chk input{width:auto;accent-color:var(--signal);padding:0}
+.form details summary{cursor:pointer;font-size:.8rem;color:var(--dim)}
+.form .row{display:flex;gap:6px;margin-top:6px}
+.tele select{font:inherit;font-size:.78rem;background:var(--panel-2);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:4px 6px;width:100%;max-width:100%}
+.tele .spec dd{min-width:0}
+.tele .spec{grid-template-columns:auto minmax(0,1fr)}
+.tele a.ext{color:var(--signal)}
+#passes td:last-child{white-space:normal;min-width:170px}
+.plots{display:grid;gap:10px;padding:12px 14px}
+.plots canvas{display:block;width:100%;height:150px;background:#050810;border:1px solid var(--line);border-radius:8px}
+td.pos{color:var(--ok)} td.neg{color:var(--warn)}
+.sum{display:flex;flex-wrap:wrap;gap:6px 18px;padding:9px 14px;border-top:1px solid var(--line);font-size:.8rem;color:var(--dim)}
+.sum b{font-family:var(--f-mono);font-weight:500;color:var(--ink)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 100 100">
+    <g fill="none" stroke="#e0b25e" stroke-width="2.4">
+      <ellipse cx="50" cy="50" rx="40" ry="16" transform="rotate(30 50 50)"/>
+      <ellipse cx="50" cy="50" rx="40" ry="16" transform="rotate(-30 50 50)"/>
+    </g>
+    <circle cx="50" cy="50" r="7" fill="#e0b25e"/>
+    <circle cx="84" cy="40" r="3" fill="#7ea9ff"/>
+  </symbol>
+</svg>
+
+<header class="nav gut">
+  <div class="inner">
+    <a class="brand" href="index.html"><svg aria-hidden="true"><use href="#mark"/></svg><span><b data-th="อวกาศบางมด" data-en="Thonburi Space">อวกาศบางมด</b><small>GROUND STATION · KMUTT</small></span></a>
+    <nav class="links" aria-label="Main">
+      <a class="hide-s" href="index.html" data-th="หน้าหลัก" data-en="Home">หน้าหลัก</a>
+      <a class="hide-s" href="haps.html">HAPS</a>
+      <a href="eo-cockpit.html" aria-label="EO Cockpit">EO<span class="lg"> Cockpit</span></a>
+      <a href="comm-cockpit.html" aria-label="Comm Cockpit">Comm<span class="lg"> Cockpit</span></a>
+      <a href="gs-cockpit.html" aria-current="page" aria-label="Ground Station">Ground<span class="lg"> Station</span></a>
+      <button class="chip-btn" id="langBtn" type="button" aria-label="Switch language">EN</button>
+    </nav>
+  </div>
+</header>
+
+<section class="strip" aria-label="Status">
+  <div><span class="mono">UTC</span><b id="sUtc">--:--:--</b></div>
+  <div><span class="mono" data-th="เวลาไทย" data-en="Bangkok">เวลาไทย</span><b id="sBkk">--:--:--</b></div>
+  <div><span class="mono" data-th="รอบผ่านใน 24 ชม." data-en="Passes in 24 h">รอบผ่านใน 24 ชม.</span><b id="sPass">–</b></div>
+  <div><span class="mono" data-th="ติดตามได้ / ชนกัน" data-en="Tracked / clashing">ติดตามได้ / ชนกัน</span><b id="sClash">–</b></div>
+  <div><span class="mono" data-th="ข้อมูลวงโคจร" data-en="Orbit data">ข้อมูลวงโคจร</span><b class="small" id="sTle">…</b></div>
+</section>
+<p class="note gut" style="border-bottom:1px solid var(--line);color:var(--dim)" data-th="เครื่องมือวางแผนเพื่อการศึกษา อวกาศบางมดยังไม่มีสถานีภาคพื้นดิน ตำแหน่งที่ใช้คำนวณคือพิกัดของ มจธ. บางมด (13.65°N 100.49°E)" data-en="A planning tool for teaching. Thonburi Space does not yet operate a ground station; the site used for the calculations is the KMUTT Bang Mod campus location (13.65°N 100.49°E).">เครื่องมือวางแผนเพื่อการศึกษา อวกาศบางมดยังไม่มีสถานีภาคพื้นดิน ตำแหน่งที่ใช้คำนวณคือพิกัดของ มจธ. บางมด (13.65°N 100.49°E)</p>
+
+<main class="gut">
+  <div class="deck">
+    <section class="card">
+      <header><h2 data-th="ค่าที่กำหนด" data-en="Settings">ค่าที่กำหนด</h2><span class="mono" data-th="แก้ได้" data-en="Editable">แก้ได้</span></header>
+      <div class="form" id="form"></div>
+    </section>
+
+    <section class="card mapcard">
+      <header><h2 data-th="ตารางรอบผ่านและการจัดลำดับ" data-en="Pass schedule and deconfliction">ตารางรอบผ่านและการจัดลำดับ</h2><span class="mono">13.65°N 100.49°E</span></header>
+      <div class="scroll tall"><table><thead><tr>
+        <th data-th="ดาวเทียม" data-en="Satellite">ดาวเทียม</th>
+        <th>AOS</th><th>LOS</th>
+        <th data-th="นาน" data-en="Length">นาน</th>
+        <th data-th="มุมเงยสูงสุด" data-en="Max elev.">มุมเงยสูงสุด</th>
+        <th data-th="หมุน Az สูงสุด" data-en="Max Az rate">หมุน Az สูงสุด</th>
+        <th data-th="Doppler สูงสุด" data-en="Max Doppler">Doppler สูงสุด</th>
+        <th data-th="ผลจัดลำดับ" data-en="Decision">ผลจัดลำดับ</th>
+      </tr></thead><tbody id="passes"></tbody></table></div>
+      <div class="sum" id="sum"></div>
+    </section>
+
+    <section class="card">
+      <header><h2 data-th="รอบผ่านที่เลือก" data-en="Selected pass">รอบผ่านที่เลือก</h2><span class="mono" id="tNorad"></span></header>
+      <div class="tele" id="tele"></div>
+    </section>
+  </div>
+
+  <div class="lower">
+    <section class="card">
+      <header><h2 data-th="ตลอดรอบผ่าน" data-en="Through the pass">ตลอดรอบผ่าน</h2><span class="mono" id="plotCap"></span></header>
+      <div class="plots"><canvas id="pEl"></canvas><canvas id="pDop"></canvas><canvas id="pAz"></canvas></div>
+    </section>
+
+    <section class="card">
+      <header><h2 data-th="Link budget เบื้องต้น" data-en="First-cut link budget">Link budget เบื้องต้น</h2><span class="mono" id="lbCap"></span></header>
+      <div class="scroll"><table><thead><tr>
+        <th data-th="มุมเงย" data-en="Elevation">มุมเงย</th>
+        <th data-th="ระยะทาง" data-en="Range">ระยะทาง</th>
+        <th>FSPL</th><th>C/N₀</th><th>E<sub>b</sub>/N₀</th>
+        <th data-th="ส่วนเผื่อ" data-en="Margin">ส่วนเผื่อ</th>
+      </tr></thead><tbody id="lb"></tbody></table></div>
+      <p class="note" data-th="FSPL = 32.45 + 20·log₁₀(ระยะ กม.) + 20·log₁₀(ความถี่ MHz) · C/N₀ = EIRP − FSPL − การสูญเสียอื่น + G/T + 228.6 · E<sub>b</sub>/N₀ = C/N₀ − 10·log₁₀(อัตราข้อมูล bps) · ส่วนเผื่อ = E<sub>b</sub>/N₀ − ค่าที่ต้องการ<br>ใช้ได้ทั้งขาลง (EIRP ของดาวเทียม, G/T ของสถานี) และขาขึ้น (กลับกัน) ค่าเริ่มต้นเป็นตัวเลขตัวอย่าง ไม่ใช่ค่าของดาวเทียมดวงใด ต้องกรอกจากเอกสารของภารกิจจริง และยังไม่ได้คิดการลดทอนจากฝนหรือบรรยากาศที่เปลี่ยนตามมุมเงย ให้รวมไว้ใน “การสูญเสียอื่น”" data-en="FSPL = 32.45 + 20·log₁₀(range km) + 20·log₁₀(frequency MHz) · C/N₀ = EIRP − FSPL − other losses + G/T + 228.6 · E<sub>b</sub>/N₀ = C/N₀ − 10·log₁₀(data rate bps) · margin = E<sub>b</sub>/N₀ − required<br>Works for the downlink (satellite EIRP, station G/T) or the uplink (the reverse). The defaults are example numbers, not the values of any satellite: enter them from the real mission documents. Rain and elevation-dependent atmospheric loss are not modelled; fold them into “other losses”.">FSPL = 32.45 + 20·log₁₀(ระยะ กม.) + 20·log₁₀(ความถี่ MHz) · C/N₀ = EIRP − FSPL − การสูญเสียอื่น + G/T + 228.6 · E<sub>b</sub>/N₀ = C/N₀ − 10·log₁₀(อัตราข้อมูล bps) · ส่วนเผื่อ = E<sub>b</sub>/N₀ − ค่าที่ต้องการ<br>ใช้ได้ทั้งขาลง (EIRP ของดาวเทียม, G/T ของสถานี) และขาขึ้น (กลับกัน) ค่าเริ่มต้นเป็นตัวเลขตัวอย่าง ไม่ใช่ค่าของดาวเทียมดวงใด ต้องกรอกจากเอกสารของภารกิจจริง และยังไม่ได้คิดการลดทอนจากฝนหรือบรรยากาศที่เปลี่ยนตามมุมเงย ให้รวมไว้ใน “การสูญเสียอื่น”</p>
+    </section>
+  </div>
+</main>
+
+<footer class="gut">
+  <p data-th="การจัดลำดับสมมติว่าสถานีมีเสาอากาศชุดเดียว ติดตามได้ครั้งละหนึ่งดวง และต้องเว้นเวลาหมุนกลับระหว่างรอบตามที่กำหนด เป็นเครื่องมือวางแผนเบื้องต้น ไม่ได้ควบคุมอุปกรณ์จริง และ มจธ. ต้องมีใบอนุญาตจาก กสทช. ก่อนส่งสัญญาณขึ้นไปยังดาวเทียม" data-en="Deconfliction assumes a single antenna that tracks one satellite at a time and needs the set re-point gap between passes. This is a planning aid: it controls no hardware, and transmitting to a satellite requires an NBTC licence.">การจัดลำดับสมมติว่าสถานีมีเสาอากาศชุดเดียว ติดตามได้ครั้งละหนึ่งดวง และต้องเว้นเวลาหมุนกลับระหว่างรอบตามที่กำหนด เป็นเครื่องมือวางแผนเบื้องต้น ไม่ได้ควบคุมอุปกรณ์จริง และ มจธ. ต้องมีใบอนุญาตจาก กสทช. ก่อนส่งสัญญาณขึ้นไปยังดาวเทียม</p>
+  <p data-th="วงโคจร: CelesTrak (ใช้แคชร่วมกับหน้า EO Cockpit) คำนวณด้วยองค์ประกอบวงโคจรเฉลี่ยกับผล J2 แบบ secular ไม่ใช่ SGP4 เต็มรูป เวลา AOS/LOS อาจคลาดได้หลายวินาที และ Doppler คลาดได้ระดับร้อย Hz ถึงไม่กี่ kHz ที่ย่าน X เพียงพอสำหรับวางแผน แต่ไม่ควรใช้ขับเสาอากาศหรือตั้งเครื่องรับโดยตรง" data-en="Orbits: CelesTrak (cache shared with the EO Cockpit), propagated from mean elements with secular J2 terms, not full SGP4. AOS/LOS may be off by several seconds and Doppler by hundreds of Hz to a few kHz at X band: good for planning, not for driving an antenna or tuning a receiver directly.">วงโคจร: CelesTrak (ใช้แคชร่วมกับหน้า EO Cockpit) คำนวณด้วยองค์ประกอบวงโคจรเฉลี่ยกับผล J2 แบบ secular ไม่ใช่ SGP4 เต็มรูป เวลา AOS/LOS อาจคลาดได้หลายวินาที และ Doppler คลาดได้ระดับร้อย Hz ถึงไม่กี่ kHz ที่ย่าน X เพียงพอสำหรับวางแผน แต่ไม่ควรใช้ขับเสาอากาศหรือตั้งเครื่องรับโดยตรง</p>
+  <p data-th="ความถี่และรูปแบบสัญญาณของกลุ่มดาวเทียมสมัครเล่นและ CubeSat มาจาก SatNOGS DB (Libre Space Foundation, CC BY-SA 4.0) ซึ่งเป็นข้อมูลที่อาสาสมัครช่วยกันบันทึก บางรายการไม่มีแหล่งอ้างอิงกำกับ ควรตรวจกับเจ้าของภารกิจก่อนใช้งานจริง ข้อมูลชุดนี้ฝังอยู่ในหน้าและอัปเดตด้วยสคริปต์ build_gs_data.py หน้านี้ไม่แสดง telemetry โดยตรง แต่มีลิงก์ไปหน้าของดาวเทียมแต่ละดวงบน SatNOGS" data-en="Frequencies and signal formats for the amateur and CubeSat fleet come from SatNOGS DB (Libre Space Foundation, CC BY-SA 4.0). It is volunteer-maintained and some entries carry no citation, so check with the mission owner before relying on them. The data is bundled in the page and refreshed with build_gs_data.py. This page shows no telemetry itself; it links to each satellite's SatNOGS page.">ความถี่และรูปแบบสัญญาณของกลุ่มดาวเทียมสมัครเล่นและ CubeSat มาจาก SatNOGS DB (Libre Space Foundation, CC BY-SA 4.0) ซึ่งเป็นข้อมูลที่อาสาสมัครช่วยกันบันทึก บางรายการไม่มีแหล่งอ้างอิงกำกับ ควรตรวจกับเจ้าของภารกิจก่อนใช้งานจริง ข้อมูลชุดนี้ฝังอยู่ในหน้าและอัปเดตด้วยสคริปต์ build_gs_data.py หน้านี้ไม่แสดง telemetry โดยตรง แต่มีลิงก์ไปหน้าของดาวเทียมแต่ละดวงบน SatNOGS</p>
+  <p>© <span data-th="อวกาศบางมด · CISS · มจธ." data-en="Thonburi Space · CISS · KMUTT">อวกาศบางมด · CISS · มจธ.</span></p>
+</footer>
+
+<!-- Amateur / CubeSat satellites and their SatNOGS transmitters. Generated by build_gs_data.py: do not hand-edit. -->
+<script type="application/json" id="ham-data">
+{"date":"2026-12-04T07:55:37Z","sats":[{"id":64881,"name":"239ALFEROV (RS61S)","sn":"RNAT-4607-0106-2995-6819","el":["2026-12-03T22:53:40",15.37539902,0.00043323,97.4763,309.3651,307.9918,52.0934,0.0001575],"tx":[["Mode U - GFSK9k6 - AX.25 Beacon and Telemetry (Geoscan frami",436270000,"GFSK",9600.0],["Mode X - DVB-S2",10473350000,"DVB-S2",0]]},
+{"id":61779,"name":"ALTAIR (RS65S)","sn":"OVJV-1933-3688-6136-9655","el":["2026-12-03T22:28:34",15.40004974,0.00135826,97.2764,206.2474,57.8198,302.4364,0.0001116],"tx":[["Mode U - Transmitter",435215000,"AFSK",1200.0],["Mode U - BPSK (DOKA) - 4k8",435615000,"BPSK",4800.0],["Mode U - BPSK (DOKA) - 4k8",435715000,"BPSK",4800.0]]},
+{"id":61781,"name":"ASRTU-1 (AO-123)","sn":"REOO-2119-3738-4964-1579","el":["2026-12-03T21:54:04",15.38054948,0.00147856,97.2728,205.0472,61.3086,298.9644,8.806e-05],"tx":[["Mode U - Telemetry",435400000,"BPSK",9600.0],["Mode U - SSDV",436210000,"BPSK",9600.0],["Image download",10460000000,"QPSK",1000000.0],["Mode V/U - FM Transceiver",435400000,"FM",0]]},
+{"id":35933,"name":"BEESAT-1","sn":"XFUT-4878-1223-5887-3249","el":["2026-12-03T12:25:13",14.61953536,0.00064212,98.3899,247.5474,64.8937,295.2929,6.77e-06],"tx":[["Digipeater (Mobitex, idle mode: 10 sec interval)",435950000,"GMSK",4800.0]]},
+{"id":41847,"name":"CAS-2T  KS-1Q","sn":"WMGA-3000-1529-8035-2634","el":["2026-12-03T11:47:17",14.44984555,0.03401337,98.3679,51.2027,335.8537,22.7024,5.56e-06],"tx":[["CW Telemetry",435710000,"CW",14.0]]},
+{"id":61746,"name":"COLIBRI-S (RS67S)","sn":"OVBN-0332-6282-0409-5232","el":["2026-12-03T21:45:50",15.55354299,0.00082246,97.2685,213.8572,34.3402,325.8383,0.00029043],"tx":[["Mode U - GFSK9k6 - AX.25 Beacon and Telemetry (Geoscan frami",436835000,"GFSK",9600.0],["Mode X - DVB-S2",10475000000,"DVB-S2",1000000.0],["Mode U - CW Beacon",436835000,"CW",0]]},
+{"id":62394,"name":"CROCUBE","sn":"HADL-0708-3181-3728-3212","el":["2026-12-03T04:00:06",15.6455088,0.00102448,44.9682,17.2751,10.4188,349.6919,0.00068004],"tx":[["CroCube UHF CW Beacon",436775000,"CW",20.0],["Mode U/U - GFSK9k6 - Digipeater - AX.25",436775000,"GFSK",9600.0]]},
+{"id":39440,"name":"CUBEBUG-2 (LO-74)","sn":"MRQX-2618-0103-4345-3937","el":["2026-12-03T17:57:58",14.9478888,0.00560525,97.9131,287.7534,183.11,176.978,2.766e-05],"tx":[["UHF 1K2 AFSK Telemetry",437445000,"AFSK",1200.0],["Mode U - FSK9k6 - AX.25 TLM",437445000,"FSK",9600.0]]},
+{"id":27848,"name":"CUBESAT XI-IV (CO-57)","sn":"KZUI-4275-4790-4963-1514","el":["2026-12-03T23:10:53",14.2369519,0.00104769,98.6778,343.9886,73.9031,286.33,1.89e-06],"tx":[["Mode U CW Beacon",436847500,"CW",0],["PE0SAT - CW Beacon",436848700,"CW",15.0],["Mode U AFSK TLM",437490000,"AFSK",1200.0]]},
+{"id":28895,"name":"CUBESAT XI-V","sn":"IYDL-1832-4040-0556-1587","el":["2026-12-03T16:52:40",14.73002095,0.00145109,98.3155,137.1611,32.0559,328.1527,9.58e-06],"tx":[["Mode U CW BEACON",437463100,"CW",0]]},
+{"id":57178,"name":"CUBESX-HSE 3 (RS42S)","sn":"UMPN-9044-0154-0093-6402","el":["2026-12-03T22:28:24",15.35140662,0.00088601,97.4908,45.9417,201.3434,158.7441,0.00013338],"tx":[["Mode U - GMSK 4k8 (USP FEC) TLM",436570000,"GMSK USP",4800.0]]},
+{"id":27844,"name":"CUTE-1 (CO-55)","sn":"JOVH-8612-8312-2052-1559","el":["2026-12-03T23:04:59",14.24422667,0.00103944,98.6744,344.4081,56.3521,303.8648,2.28e-06],"tx":[["Mode U TLM",436837500,"CW",0],["Mode U TLM",437470000,"AFSK",1200.0],["PE0SAT - CW Beacon",436835820,"CW",0]]},
+{"id":32785,"name":"CUTE-1.7+APD II (CO-65)","sn":"SRMQ-6676-8759-6509-8693","el":["2026-12-03T22:36:50",15.10818736,0.00088769,97.8454,323.251,158.9512,201.2083,3.408e-05],"tx":[["Mode U - CW - Beacon",437275000,"CW",19.0],["Mode U TLM 2",437475000,"AFSK",1200.0]]},
+{"id":43678,"name":"DIWATA-2B","sn":"HIEK-3729-5596-2727-4744","el":["2026-12-03T20:37:46",15.01004608,0.00113321,98.1184,181.5399,335.1533,24.9143,1.851e-05],"tx":[["FM VOICE",145900000,"FM",0],["CW Beacon",145900000,"CW",0],["Mode S",2284991000,"FM",0]]},
+{"id":101098,"name":"ERMINAZ-2U (AO-129)","sn":"HYTS-5747-3762-8528-3227","el":["2026-12-03T03:11:38",15.17937023,0.00033932,97.4409,45.5665,255.0966,104.9892,8.394e-05],"tx":[["Mode U/U - FSK9k6 - Digipeater",435900000,"FSK",9600.0],["Mode-U 9k6 GMSK Telemetry, SSDV",435900000,"GMSK",9600.0]]},
+{"id":101095,"name":"ERMINAZ-2V (AO-130)","sn":"YBRE-7892-9466-0034-0948","el":["2026-12-03T23:14:35",15.18870178,0.00031504,97.4407,46.437,252.3996,107.6894,0.00016262],"tx":[["Mode V/V - FSK9k6 - Digipeater",145920000,"FSK",9600.0],["Mode V - GMSK9k6 - Telemetry",145920000,"GMSK",9600.0]]},
+{"id":43700,"name":"ES'HAIL 2","sn":"LBQI-9987-6865-3928-8294","el":["2026-12-03T22:48:42",1.00274242,0.00020831,0.0179,6.5815,297.8898,136.2678,1.54e-06],"tx":[["CW Lower Beacon",10489503000,"CW",11.0],["BPSK400 Middle Beacon",10489745000,"BPSK",400.0],["BPSK400 Upper Beacon",10489795000,"BPSK",400.0],["CW Only Transpoder",10489505000,"CW",0],["Narrowband digimodes(500Hz max BW)",10489540000,"FM",0],["digimodes(2700Hz max BW)",10489580000,"FM",0]]},
+{"id":22825,"name":"EYESAT A (AO-27)","sn":"XTDR-0995-4168-5549-5936","el":["2026-12-03T13:30:48",14.30978689,0.0007698,98.6696,44.7401,329.8681,30.2058,5.2e-07],"tx":[["Mode U AFSK Beacon",436795000,"AFSK",1200.0],["Mode U - GMSK9k6",436797000,"GMSK",9600.0],["Mode S",2218000000,"FM",400000.0],["Mode V/U FM",436795000,"FM",0]]},
+{"id":43770,"name":"FOX-1CLIFF (AO-95)","sn":"KHIK-6754-7801-4022-8938","el":["2026-12-03T03:04:41",15.30024458,0.00094282,97.4179,36.9274,106.4814,253.7464,9.297e-05],"tx":[["DUV TLM",145920000,"DUV",200.0],["AFSK9k6 digital data",145920000,"AFSK",9600.0]]},
+{"id":39444,"name":"FUNCUBE-1 (AO-73)","sn":"OTOF-8025-8953-4756-4779","el":["2026-12-03T21:44:54",15.11578705,0.00344301,97.8487,313.3685,348.6135,11.4312,6.82e-05],"tx":[["BPSK Telemetry",145935000,"BPSK",1200.0],["Mode U/V Linear",145950000,"USB",0]]},
+{"id":64880,"name":"GEOSCAN 1 (RS92S1)","sn":"YHKV-6117-6256-9430-5472","el":["2026-12-03T21:32:00",15.34144112,0.0005046,97.4775,308.0412,309.8975,50.1823,0.00010691],"tx":[["Mode U - GFSK9k6 - AX.25 Beacon and Ham Payload (Geoscan fra",435970000,"GFSK",9600.0]]},
+{"id":64890,"name":"GEOSCAN 2 (RS92S2)","sn":"WEMP-5992-7749-9773-6718","el":["2026-12-03T22:17:39",15.34368824,0.00043356,97.4775,308.2883,287.3087,72.7681,0.00011093],"tx":[["Mode U - GFSK9k6 - AX.25 Beacon and Ham Payload (Geoscan fra",436160000,"GFSK",9600.0]]},
+{"id":64893,"name":"GEOSCAN 3 (RS92S3)","sn":"NAYK-9396-4687-3348-2272","el":["2026-12-03T21:57:28",15.41350702,0.0003082,97.474,310.7,323.4128,36.6908,0.00020151],"tx":[["Mode U - GFSK9k6 - AX.25 Beacon and Ham Payload (Geoscan fra",435740000,"GFSK",9600.0]]},
+{"id":64892,"name":"GEOSCAN 4 (RS92S4)","sn":"WVBC-1896-0549-3910-3643","el":["2026-12-03T22:31:08",15.3805411,0.00034637,97.4761,309.6584,320.9671,39.1323,0.00015814],"tx":[["Mode U - GFSK9k6 - AX.25 Beacon and Ham Payload (Geoscan fra",435335000,"GFSK",9600.0]]},
+{"id":64891,"name":"GEOSCAN 5 (RS92S5)","sn":"NHQC-9171-5329-3956-5220","el":["2026-12-03T21:51:14",15.37813025,0.00036572,97.4756,309.5189,320.1294,39.9682,0.00014761],"tx":[["Mode U - GFSK9k6 - AX.25 Beacon and Ham Payload (Geoscan fra",436660000,"GFSK",9600.0]]},
+{"id":64879,"name":"GEOSCAN 6 (RS92S6)","sn":"UURX-8785-0574-4809-0080","el":["2026-12-03T21:51:13",15.33266573,0.00053675,97.4781,307.7267,307.4111,52.6642,9.874e-05],"tx":[["Mode U - GFSK9k6 - AX.25 Beacon and Ham Payload (Geoscan fra",436940000,"GFSK",9600.0]]},
+{"id":39430,"name":"GOMX-1","sn":"ZFJP-4482-3637-6524-3782","el":["2026-12-03T23:38:50",14.69902483,0.01263104,97.636,167.726,251.5791,107.165,1.487e-05],"tx":[["4k8 GMSK",437250000,"GMSK",4800.0],["Mode X (8MHz)",8198000000,"FM",0]]},
+{"id":60237,"name":"GRBBETA","sn":"FVZM-4350-0869-7957-1010","el":["2026-12-03T17:37:05",15.07656007,0.00138202,61.9904,340.9461,174.3539,185.7713,2.755e-05],"tx":[["Mode V - GFSK9k6 - AX.25",145935000,"GFSK",9600.0],["Mode U - GFSK9k6 - AX.25",436785000,"GFSK",9600.0],["Mode S -  FSK100k -  MRC-100",2405000000,"FSK",100000.0],["Mode U - CW",436785000,"CW",0]]},
+{"id":61753,"name":"HORS 3 (RS81S)","sn":"YPXG-5912-9779-4324-1114","el":["2026-12-03T22:43:09",15.71179102,0.00062383,97.2678,218.5829,43.5659,316.6096,0.00087768],"tx":[["Mode U - Telemetry",435200000,"FSK",38400.0],["Mode U - FSK38k4",435650000,"FSK",38400.0]]},
+{"id":61754,"name":"HORS 4 (RS82S)","sn":"WNQV-7170-2922-7065-7055","el":["2026-12-03T15:40:12",15.90477632,0.00050801,97.255,221.6132,60.9824,299.1958,0.00282694],"tx":[["Mode U - FSK38k4",435700000,"FSK",38400.0]]},
+{"id":64878,"name":"INNOSAT 16 (RS92S7)","sn":"UBWS-4293-1234-8994-1295","el":["2026-12-03T22:29:22",15.27037498,0.00087736,97.4806,304.9633,316.5091,43.5455,3.909e-05],"tx":[["Mode U - GFSK9k6 - AX.25 Beacon and Ham Payload (Geoscan fra",435830000,"GFSK",9600.0]]},
+{"id":64894,"name":"INNOSAT 3 (RS92S0)","sn":"VCOU-5138-4852-6587-2660","el":["2026-12-03T21:24:17",15.59842563,0.00021123,97.4644,315.4266,55.271,304.8745,0.00070848],"tx":[["Mode U - GFSK9k6 - AX.25 Beacon and Ham Payload (Geoscan fra",436436000,"GFSK",9600.0]]},
+{"id":25544,"name":"ISS (ZARYA)","sn":"XSKZ-5603-1870-9019-3066","el":["2026-12-03T21:48:28",15.49704486,0.00073722,51.631,180.1497,92.8449,267.3383,6.438e-05],"tx":[["Mode V Imaging",145800000,"SSTV",0],["Mode V APRS",145825000,"AFSK",1200.0],["CUCU (SpaceX COTS UHF Communication Unit)",400500000,"BPSK",1536.0],["EMU Alt",417100000,"FSK",695.0],["IORS Telemetry",437800000,"FSK",9600.0],["Mode U APRS test",437825000,"AFSK",1200.0]]},
+{"id":22826,"name":"ITAMSAT (IO-26)","sn":"NRSU-5773-9133-8545-6426","el":["2026-12-03T10:07:30",14.31408733,0.00079576,98.6645,44.5348,311.1451,48.9045,5.7e-07],"tx":[["BPSK CW carrier",435772000,"BPSK",1200.0]]},
+{"id":43786,"name":"ITASAT","sn":"FDZF-3106-8767-3766-2200","el":["2026-12-03T22:27:43",15.20889228,0.00134568,97.3816,26.0535,115.5167,244.7462,5.532e-05],"tx":[["BPSK1k2 AX.25 TLM",145860000,"BPSK",1200.0],["BPSK14k4",2400150000,"BPSK",14400.0]]},
+{"id":35935,"name":"ITUPSAT1","sn":"FMZT-1887-7286-8009-2095","el":["2026-12-03T12:29:43",14.60656194,0.00086751,98.3975,246.5534,74.7313,285.4845,6.23e-06],"tx":[["GMSK Telemetry Drifted",437322500,"GFSK",19200.0],["GFSK Telemetry",437325000,"GFSK",19200.0],["CW Beacon",437325000,"CW",0]]},
+{"id":24278,"name":"JAS-2 (FO-29)","sn":"XTKP-9404-9174-4088-2406","el":["2026-12-03T18:24:57",13.53281853,0.03501439,98.5092,163.3409,16.4656,344.7524,2.6e-07],"tx":[["Mode U CW Beacon",435795000,"CW",12.0],["Mode V/U Linear Transponder",435800000,"USB",0]]},
+{"id":37839,"name":"JUGNU","sn":"OXEU-3062-3001-4128-0233","el":["2026-12-03T18:34:06",14.13821047,0.00186526,19.9627,358.083,148.8584,7.6262,4.05e-06],"tx":[["CW Beacon",437275000,"CW",0],["TLM",437505000,"FSK",2400.0]]},
+{"id":43803,"name":"JY1SAT (JO-97)","sn":"KLYF-4722-0218-1441-3015","el":["2026-12-03T10:51:16",15.38986185,0.00058349,97.3926,41.2893,35.7059,324.4575,0.00016782],"tx":[["BPSK1k2 TLM",145840000,"BPSK",1200.0],["U/V CW Transponder",145855000,"CW",0],["U/V SSB Transponder",145855000,"USB",0]]},
+{"id":33499,"name":"KKS-1 (KISEKI)","sn":"BFDT-9094-9258-2665-0692","el":["2026-12-03T21:55:01",14.83493094,0.0009198,98.1255,263.0943,97.7444,262.4814,1.028e-05],"tx":[["CW Beacon",437385000,"CW",15.0],["Mode U MSG",437445000,"AFSK",1200.0]]},
+{"id":67683,"name":"KNACKSAT-2","sn":"SCWJ-8858-4107-1493-6553","el":["2026-12-03T18:22:55",15.8556135,0.00054818,51.6194,149.0322,185.2092,174.8856,0.00173871],"tx":[["Mode V/V - FSK9k6 - Digipeater - AX.25 G3RUH",145825000,"FSK",9600.0],["Mode U - FSK9k6 - AX.25 G3RUH -TLM",400630000,"FSK",9600.0]]},
+{"id":69935,"name":"KOSTKA","sn":"PCVZ-1444-3446-1456-5852","el":["2026-12-03T22:59:12",14.93068617,0.00106563,97.7378,235.9623,24.93,335.2432,2.079e-05],"tx":[["KOSTKA UHF AX.25",436870000,"GFSK",9600.0],["KOSTKA UHF CW",436870000,"CW",0]]},
+{"id":57217,"name":"KUZGTU 1 (RS47S)","sn":"IAID-3852-6397-8056-8089","el":["2026-12-03T21:38:39",15.33392714,0.00091579,97.4875,44.3309,206.3371,153.7406,0.00011447],"tx":[["Mode U - GMSK 4k8 (USP FEC) TLM",437100000,"GMSK USP",4800.0]]},
+{"id":62391,"name":"LASARSAT","sn":"LLUY-1732-6975-8970-4189","el":["2026-12-01T04:34:18",15.59367311,0.0009468,44.9703,35.6681,340.0639,19.9884,0.00044615],"tx":[["Mode U - GFSK9k6 - AX.25 G3RUH",436925000,"GFSK",9600.0],["Mode U - CW - Beacon",436925000,"CW",0]]},
+{"id":40908,"name":"LILACSAT-2","sn":"AHVS-7983-8710-8819-8034","el":["2026-12-03T22:10:39",15.57194641,0.0005912,97.4432,21.6816,6.8173,353.3162,0.00021198],"tx":[["APRS Digipeater",144390000,"AFSK",1200.0],["BPSK Telemetry",437200000,"BPSK",9600.0],["GFSK Telemetry",437225000,"GFSK",4800.0],["CW Beacon",437200000,"CW",0]]},
+{"id":20442,"name":"LUSAT (LO-19)","sn":"ZDPY-4221-9426-0630-5344","el":["2026-12-03T20:34:03",14.34163578,0.00125558,98.8724,4.2352,70.5212,289.7327,7.9e-07],"tx":[["Mode U TLM",437125000,"CW",0],["BPSK 1k2 Transceiver",437150000,"BPSK",1200.0],["Carrier",435078000,"",0]]},
+{"id":69920,"name":"MARINA","sn":"FZQD-0263-2257-6241-5637","el":["2026-12-03T16:16:49",14.92464343,0.00082162,97.7421,235.6419,28.6302,331.5367,1.887e-05],"tx":[["Mode V/V - GFSK9k6 AX.25 G3RUH",145925000,"GFSK",9600.0],["Mode U/U - GFSK9k6 AX.25 G3RUH",436680000,"GFSK",9600.0],["Mode U - CW",436680000,"CW",0]]},
+{"id":57184,"name":"MONITOR-2 (RS39S)","sn":"SCGK-1611-0139-1871-0649","el":["2026-12-03T22:37:13",15.20207519,0.00093959,97.4864,35.0589,236.7342,123.2994,3.693e-05],"tx":[["Mode U - DOKA 9k6",435000000,"DOKA",9600.0],["Mode U - AFSK 1k2",435650000,"AFSK",1200.0],["Mode U AFSK 1k2",435815000,"AFSK",1200.0],["Mode U - FSK9k6",435860000,"FSK",9600.0],["Mode U - DOKA 9k6",435915000,"DOKA",9600.0]]},
+{"id":57180,"name":"MONITOR-3 (RS58S)","sn":"KPMW-9188-6390-9743-3148","el":["2026-12-03T22:09:48",15.30876037,0.00097635,97.4891,42.7726,212.8962,147.1672,0.00010523],"tx":[["Mode U - GMSK 4k8 (USP FEC) TLM",435290000,"GMSK USP",4800.0],["Mode U - Robot 36 SSTV",435290000,"SSTV",0]]},
+{"id":57182,"name":"MONITOR-4 (RS57S)","sn":"PJTC-6029-0615-1270-1207","el":["2026-12-03T22:59:06",15.30977313,0.00097732,97.4885,42.7887,213.0151,147.0481,9.889e-05],"tx":[["Mode U - GMSK 4k8 (USP FEC) TLM",436080000,"GMSK USP",4800.0],["Mode U Robot 36 SSTV",436080000,"SSTV",0]]},
+{"id":27939,"name":"MOZHAETS 4 (RS22)","sn":"JQJE-9408-3483-0314-4576","el":["2026-12-03T23:34:33",14.73715072,0.00124568,98.3427,167.1991,89.5967,53.0482,6.66e-06],"tx":[["Mode U CW Beacon",435352000,"CW",0],["Mode U FM Doka",435353000,"DOKA",1200.0],["PE0SAT - CW Beacon",435352800,"CW",0]]},
+{"id":37224,"name":"O/OREOS (USA 219)","sn":"NNDS-9454-0102-7564-5792","el":["2026-12-03T14:20:20",14.94308095,0.00120442,71.9707,56.4239,102.785,257.4668,1.507e-05],"tx":[["AFSK Beacon",437305000,"AFSK",1200.0]]},
+{"id":60240,"name":"OOV-CUBE (TUBSAT-30)","sn":"IWZL-9125-3719-4852-5266","el":["2026-12-03T13:30:27",15.0338241,0.00186107,61.9948,354.6958,177.0944,183.0259,1.408e-05],"tx":[["Mode U - AFSK1k2",435950000,"AFSK",1200.0],["Mode S - Transmitter",2263000000,"FM",0]]},
+{"id":7530,"name":"OSCAR 7 (AO-7)","sn":"HHSS-6325-1344-4603-7774","el":["2026-12-03T23:08:25",12.53700825,0.00123037,101.9858,352.9509,166.4793,307.9731,-3.1e-07],"tx":[["Mode V/A (A) Lin CW",29400000,"CW",0],["Mode U/V (B) Lin",145925000,"USB",0],["Mode U/V (B) TLM Beacon",145977500,"CW",0],["Mode U TLM Beacon",435100000,"CW",0],["Mode V/A (A) Lin SSB",29400000,"USB",0],["Mode V/A (A) TLM Beacon",29502000,"CW",0]]},
+{"id":63235,"name":"OTP-2","sn":"XBMS-1269-7435-8541-4310","el":["2026-12-03T15:30:01",15.26138897,0.00042635,97.3667,227.5636,296.6707,63.4095,7.594e-05],"tx":[["Mode U - GFSK4k8 - AX.25 - Telemetry",400500000,"GFSK",4800.0],["Mode S  - FSK 50k - Transmitter",2222500000,"FSK",50000.0]]},
+{"id":26931,"name":"PCSAT (NO-44)","sn":"MIOI-0494-0446-3367-1916","el":["2026-12-03T12:45:00",14.32009484,0.00064597,67.0485,166.2499,277.977,82.0599,8.3e-07],"tx":[["Mode V - R2 Backup APRS 1K2",144390000,"AFSK",1200.0],["Mode V/V APRS AFSK",145825000,"AFSK",1200.0],["PE0SAT - 1k2 AFSK APRS",145826800,"AFSK",1200.0]]},
+{"id":14129,"name":"PHASE 3B (AO-10)","sn":"WAGS-8572-2494-3083-1675","el":["2026-12-02T19:31:38",2.05870416,0.59637248,26.0162,192.2445,161.6351,235.598,6.1e-07],"tx":[["Beacon (unmodulated carrier)",145810000,"CW",0],["Engineering Beacon",145987000,"CW",0]]},
+{"id":57191,"name":"POLYTECH-UNIVERSE 3 (RS46S)","sn":"BFHE-2231-6239-4744-4815","el":["2026-12-03T22:40:45",15.20451668,0.0013358,97.4839,34.5689,256.2022,103.7727,3.843e-05],"tx":[["Mode U - LoRa 62.5k",436550000,"LoRa",62500.0],["[Experiment] LoRa (62.5 kHz bandwidth) (as FSK)",436550000,"FSK",38400.0]]},
+{"id":40025,"name":"QB50P1","sn":"GJDY-0208-2030-6329-7076","el":["2026-12-03T00:14:39",15.20422362,0.00087217,98.0892,0.2332,17.4027,342.7504,6.028e-05],"tx":[["PE0SAT - 1k2 BPSK TLM",145813660,"BPSK",1200.0],["BPSK Telemetry",145815000,"BPSK",1200.0],["CW Beacon",145880000,"CW",15.0]]},
+{"id":43017,"name":"RADFXSAT (FOX-1B)","sn":"PMAW-9203-2442-8666-3249","el":["2026-12-03T10:05:47",15.15062851,0.01457138,97.4438,201.178,102.7925,258.9635,5.681e-05],"tx":[["DUV TLM",145960000,"DUV",200.0],["Mode U/V FM Voice (no CTCSS any longer)",145960000,"FM",0]]},
+{"id":23439,"name":"RADIO ROSTO (RS15)","sn":"DBOZ-6429-8624-3701-8847","el":["2026-12-03T20:48:12",11.27584469,0.01616438,64.8198,28.7893,333.5177,25.7553,-4.1e-07],"tx":[["Mode T TLM 1",29352500,"CW",0]]},
+{"id":44909,"name":"RS-44  BREEZE-KM R/B","sn":"UFYD-5782-6372-2920-6054","el":["2026-12-03T15:44:34",12.79750403,0.0218425,82.5219,227.0846,108.0391,254.4641,1.1e-07],"tx":[["Doka-B",435215000,"DOKA",4800.0],["Mode U Audio",435660000,"BPSK",19200.0],["Mode U",435315000,"FSK",0],["Mode U - Beacon",435605000,"CW",0],["Mode V/U - Transponder",435610000,"USB",0]]},
+{"id":46495,"name":"SALSAT","sn":"CWCJ-6029-4779-5201-8503","el":["2026-12-03T12:06:47",15.31909989,0.00108825,97.8848,351.171,71.13,289.1119,6.28e-05],"tx":[["AFSK 1k2 TLM",435950000,"AFSK TUBiX10",1200.0],["BPSK",2266000000,"BPSK",0]]},
+{"id":61784,"name":"SAMSAT-IONOSPHERE (RS75S)","sn":"WEXS-3459-9433-8558-2912","el":["2026-12-03T21:24:54",15.83174785,0.00063033,97.2597,219.904,44.6838,315.4938,0.00185525],"tx":[["FSK1k2 - AX.25 Beacon",437400000,"FSK",1200.0]]},
+{"id":27607,"name":"SAUDISAT 1C (SO-50)","sn":"IRES-5964-9687-1982-0089","el":["2026-12-03T04:33:51",14.83378199,0.00664069,64.5525,325.9706,231.1406,128.3764,7.87e-06],"tx":[["Mode V TLM",149025000,"FM",44000.0],["Mode V/U FM Voice CTCSS 67.0 Hz",436795000,"FM",0]]},
+{"id":32791,"name":"SEEDS II (CO-66)","sn":"WLHF-1710-4037-0881-2319","el":["2026-12-03T12:13:27",15.38334226,0.00045885,97.7548,344.2577,77.021,283.1546,0.00017715],"tx":[["Mode U Digi",437485000,"FMN",0],["Mode U TLM",437485000,"AFSK",1200.0],["CW",437485000,"CW",18.0],["Mode U SSTV",437485000,"SSTV",0],["PE0SAT - CW Beacon",437485700,"CW",0]]},
+{"id":61764,"name":"SIT-2086","sn":"WQFZ-2668-6663-7878-5978","el":["2026-12-03T22:37:43",15.69010715,0.00056305,97.263,218.4468,27.29,332.8656,0.00081494],"tx":[["Mode U - GMSK2k4 USP",401030000,"GMSK USP",2400.0]]},
+{"id":59112,"name":"SONATE-2","sn":"PBTZ-3525-0189-2410-5216","el":["2026-12-03T21:22:05",15.76986626,0.00042053,97.5613,140.9085,288.2302,71.8505,0.00094819],"tx":[["Mode V/V - APRS digipeater",145825000,"AFSK",1200.0],["Mode U - GMSK9k6 - AX.25 G3RUH - Telemetry",437025000,"GMSK",9600.0],["Mode S - QPSK 2.048 Msps - CCSDS 131.0-B Convolutional code ",2267700000,"QPSK",2048000.0],["Mode V - CW",145840000,"CW",0],["Mode V - SSTV - Martin M1 SSTV",145880000,"SSTV",0]]},
+{"id":37841,"name":"SRMSAT","sn":"RSRT-1057-1646-8612-1423","el":["2026-12-03T17:25:51",14.11609778,0.00116778,19.971,113.2438,269.8817,118.0231,3.51e-06],"tx":[["CW Beacon",437425000,"CW",0]]},
+{"id":57187,"name":"SVYATOBOR 1 (RS60S)","sn":"LWVG-4743-3629-4474-1375","el":["2026-12-03T22:43:36",15.29158243,0.00079934,97.4898,42.8012,204.3504,155.736,8.263e-05],"tx":[["Mode U - GMSK 2k4 (USP FEC) TLM",437875000,"GMSK USP",2400.0],["Mode U - GMSK 4k8 (USP FEC) TLM",437875000,"GMSK",4800.0]]},
+{"id":35932,"name":"SWISSCUBE","sn":"BTIX-5441-6034-5221-2014","el":["2026-12-03T11:39:44",14.62757838,0.00077994,98.3976,248.2446,51.2101,308.9796,8.31e-06],"tx":[["PE0SAT - 1k2 BPSK AFSK Tones",437500000,"BPSK",1200.0],["CW Beacon",437505000,"CW",0],["FSK 1k2 Beacon",437505000,"AFSK",1200.0],["PE0SAT - CW Beacon",437500700,"CW",0]]},
+{"id":25397,"name":"TECHSAT 1B (GO-32)","sn":"FCHF-0545-3706-3789-8061","el":["2026-12-03T16:47:22",14.24455795,0.00023375,99.0181,334.8422,89.3031,270.8415,4.9e-07],"tx":[["Mode U 9k6 FSK",435225000,"FSK",9600.0],["Mode U 9k6 FSK",435325000,"FSK",9600.0]]},
+{"id":63217,"name":"TEVEL2-1","sn":"TJDQ-0178-9438-9402-8155","el":["2026-12-03T22:48:51",15.39611375,8.401e-05,97.3687,234.382,145.47,214.66,0.00020496],"tx":[["Mode U - BPSK9k6 G3RUH - Beacon",436400000,"BPSK",9600.0],["Mode V/U - FM Transponder",436400000,"FM",0]]},
+{"id":63219,"name":"TEVEL2-2","sn":"TEEQ-9120-3378-4148-7582","el":["2026-12-03T11:51:45",15.396143,7.394e-05,97.3696,233.93,151.8791,208.2495,0.00018644],"tx":[["Mode U - BPSK9k6 G3RUH",436400000,"BPSK",9600.0],["Mode V/U - FM Transponder - Beacon",436400000,"FM",0]]},
+{"id":63218,"name":"TEVEL2-3","sn":"HOVZ-3709-8195-4274-1541","el":["2026-12-03T16:14:34",15.39700661,8.157e-05,97.37,234.1581,127.9532,232.1787,0.00019606],"tx":[["Mode U - BPSK9k6 G3RUH - Beacon",436400000,"BPSK",9600.0],["Mode V/U - FM Transponder",436400000,"FM",0]]},
+{"id":63213,"name":"TEVEL2-4","sn":"FVND-4948-5613-7394-9932","el":["2026-12-03T03:21:50",15.40672022,0.00015278,97.3716,234.3003,134.2537,225.8835,0.00019139],"tx":[["Mode U - BPSK9k6 G3RUH - Beacon",436400000,"BPSK",9600.0],["Mode V/U - FM Transponder",436400000,"FM",0]]},
+{"id":63214,"name":"TEVEL2-5","sn":"VYVA-6255-9438-9598-3516","el":["2026-12-03T23:09:00",15.404234,0.00014852,97.3721,235.0193,134.1816,225.9552,0.00021436],"tx":[["Mode U - BPSK9k6 G3RUH - Beacon",436400000,"BPSK",9600.0],["Mode V/U - FM Transponder",436400000,"FM",0]]},
+{"id":63215,"name":"TEVEL2-6","sn":"TETG-4546-2995-9890-0055","el":["2026-12-03T15:44:04",15.40381554,0.00013646,97.3723,234.694,133.9687,226.1672,0.00019803],"tx":[["Mode U - BPSK9k6 G3RUH - Beacon",436400000,"BPSK",9600.0],["Mode V/U - FM Transponder",436400000,"FM",0]]},
+{"id":63238,"name":"TEVEL2-7","sn":"UAJW-1753-5711-2656-8187","el":["2026-12-03T11:19:45",15.36634158,0.00029963,97.3754,232.6794,262.5827,97.5077,0.00016628],"tx":[["Mode U - BPSK9k6 G3RUH - Beacon",436400000,"BPSK",9600.0],["Mode V/U - FM Transponder",436400000,"FM",0]]},
+{"id":63239,"name":"TEVEL2-8","sn":"XCLO-3560-6764-5044-2622","el":["2026-12-03T22:29:41",15.36647071,0.00031668,97.3755,233.1167,253.5299,106.5598,0.00018053],"tx":[["Mode U - BPSK9k6 G3RUH",436400000,"BPSK",9600.0],["Mode V/U - FM Transponder - Beacon",436400000,"FM",0]]},
+{"id":63237,"name":"TEVEL2-9","sn":"YEOH-3929-6205-1615-7126","el":["2026-12-03T10:57:01",15.37082126,0.00030919,97.3757,232.8361,258.537,101.5528,0.00016945],"tx":[["Mode U - BPSK9k6 G3RUH - Beacon",436400000,"BPSK",9600.0],["Mode V/U - FM Transponder",436400000,"FM",0]]},
+{"id":44881,"name":"TIANYAN 01","sn":"VMQF-4924-7475-1891-3199","el":["2026-12-03T22:18:23",14.86728938,0.00120648,97.7362,45.867,246.3745,113.6205,-3.7e-07],"tx":[["Mode V GMSK4k8 AX.25 TLM",145890000,"GMSK",4800.0],["Mode V CW TLM",145910000,"CW",0],["Mode U/V Linear Transponder",145915000,"USB",0],["Transmitter 401.545-401.555",401550000,"FM",0],["S-band telemetry",2278328000,"FM",0]]},
+{"id":57172,"name":"UMKA 1 (RS40S)","sn":"SDUV-9624-5611-1090-5908","el":["2026-12-03T21:18:20",15.224517,0.00107549,97.4844,35.9067,243.264,116.7496,5.034e-05],"tx":[["Mode U - GMSK 9k6 (USP) TLM",437625000,"GMSK USP",9600.0],["Mode U - SSTV",437625000,"SSTV",0],["Mode U - CW",437625000,"CW",0],["Mode S - BPSK 2Mbps TLM",2402400000,"BPSK",0]]},
+{"id":40012,"name":"UNISAT-6","sn":"RJRN-2264-7831-8205-7763","el":["2026-12-03T15:47:52",14.88965349,0.00434004,97.8073,127.7267,228.5143,131.2346,2.372e-05],"tx":[["9k6 FSK TLM",437421500,"FSK",9600.0]]},
+{"id":14781,"name":"UOSAT 2 (UO-11)","sn":"TDVY-5283-4801-7631-6209","el":["2026-12-03T16:15:21",14.91188102,0.00073787,97.8311,301.6335,355.6869,4.4285,1.094e-05],"tx":[["1k2 AFSK TLM",145825000,"AFSK",1200.0]]},
+{"id":57203,"name":"UTMN 2 (RS27S)","sn":"ESPB-1611-5692-0685-8383","el":["2026-12-03T22:19:27",15.35926096,0.00066497,97.4912,47.777,182.5313,177.5898,0.00013343],"tx":[["Mode U - GMSK 9k6 (USP FEC) TLM",435680000,"GMSK USP",9600.0],["Mode U - GMSK 4k8 (USP FEC) TLM",436125000,"GMSK USP",4800.0],["Mode U - Robot 36 SSTV",436125000,"SSTV",0]]},
+{"id":39446,"name":"UWE-3","sn":"AAXX-7141-8998-4196-8344","el":["2026-12-03T14:21:56",14.98055916,0.00489316,97.8944,295.1486,112.9637,247.6758,1.99e-05],"tx":[["Transmitter",436395000,"FSK",9600.0],["PE0SAT - 9k6 FSK TLM",437384000,"FSK",9600.0],["9k6 FSK TLM",437385000,"FSK",9600.0]]},
+{"id":43880,"name":"UWE-4","sn":"WDIT-2736-3800-1720-7555","el":["2026-12-02T18:39:21",15.59027673,0.0009732,97.5912,274.4298,75.0702,285.163,0.00049839],"tx":[["Mode U - FSK 9600 AX.25",435600000,"FSK",9600.0]]},
+{"id":57189,"name":"VIZARD-METEO (RS38S)","sn":"OYGZ-5054-3166-8092-6448","el":["2026-12-03T21:32:43",15.41309572,0.00063109,97.4923,51.2331,170.2293,189.9077,0.00018656],"tx":[["Mode U - GMSK 2k4 (USP FEC) TLM",437825000,"GMSK USP",2400.0],["SSTV - Robot 72",437825000,"SSTV",0]]},
+{"id":36122,"name":"XIWANG-1 (HOPE-1)","sn":"JJGC-7637-4682-0934-3692","el":["2026-12-03T22:47:19",13.16442472,0.00071601,100.4291,289.2298,203.1639,156.9152,-3.35e-06],"tx":[["Mode V/U FM",435675000,"FM",0],["CW Beacon",435791000,"CW",15.0]]},
+{"id":50466,"name":"XW-3 (CAS-9)","sn":"WMPC-3806-8308-1122-5138","el":["2026-12-03T23:38:34",14.41486356,0.00032186,98.4961,69.4444,322.0286,38.0676,2.82e-06],"tx":[["Mode U Audio",435180000,"BPSK",19200.0],["Mode U - Telemetry",435575000,"CW",22.0],["Mode U - GMSK4k8 AX.25 Telemetry",435725000,"GMSK",4800.0]]},
+{"id":32953,"name":"YUBILEINY (RS30)","sn":"QDOI-2741-3962-6115-0959","el":["2026-12-03T21:45:57",12.43185353,0.00189525,82.5029,249.8584,304.5756,55.3535,5e-08],"tx":[["Telemetry Beacon 1 Beacon",435215000,"PSK",2500.0],["Telemetry Beacon 2 Beacon",435315000,"DOKA",2500.0],["PE0SAT - CW Beacon",435315700,"CW",0],["435.353",435353000,"FM",0]]},
+{"id":39417,"name":"ZACUBE-1 (TSHEPISOSAT)","sn":"GRVM-9505-5712-0753-7014","el":["2026-12-03T20:22:33",15.02355681,0.00393738,97.8263,301.2885,45.6462,314.7977,4.494e-05],"tx":[["14.099 MHz CW Beacon",14099000,"CW",22.0],["FSK1k2 TLM",437356000,"FSK",1200.0]]}]}
+</script>
+
+<script>
+(function(){
+'use strict';
+/* ───────── language ───────── */
+var KEY='ts-lang', lang='th';
+try{ lang=localStorage.getItem(KEY)||'th'; }catch(e){}
+var langBtn=document.getElementById('langBtn');
+function L(th,en){ return lang==='th'?th:en; }
+function applyLang(l){
+  lang=l;
+  document.querySelectorAll('[data-th]').forEach(function(el){ var v=el.getAttribute('data-'+l); if(v!=null) el.innerHTML=v; });
+  document.documentElement.lang=l;
+  langBtn.textContent=l==='th'?'EN':'ไทย';
+  try{ localStorage.setItem(KEY,l); }catch(e){}
+}
+langBtn.addEventListener('click',function(){ applyLang(lang==='th'?'en':'th'); buildForm(); renderAll(); });
+
+/* The satellite list, bundled elements, orbit maths and CelesTrak loader below are the
+   same code as eo-cockpit.html, including its localStorage cache key, so opening this
+   page costs CelesTrak no extra request when the EO page was open recently. */
+var PORTAL={
+  usgs:{name:'USGS EarthExplorer',url:'https://earthexplorer.usgs.gov/'},
+  cdse:{name:'Copernicus Browser',url:'https://browser.dataspace.copernicus.eu/'},
+  nasa:{name:'NASA Earthdata Search',url:'https://search.earthdata.nasa.gov/'}
+};
+var CAT=[
+ {id:39084,name:'Landsat 8',fam:'landsat',sensor:'OLI / TIRS',res:'30 m (pan 15 m)',swath:185,portal:'usgs',layer:'HLS_L30'},
+ {id:49260,name:'Landsat 9',fam:'landsat',sensor:'OLI-2 / TIRS-2',res:'30 m (pan 15 m)',swath:185,portal:'usgs',layer:'HLS_L30'},
+ {id:40697,name:'Sentinel-2A',fam:'sentinel',sensor:'MSI',res:'10 / 20 / 60 m',swath:290,portal:'cdse',layer:'HLS_S30'},
+ {id:42063,name:'Sentinel-2B',fam:'sentinel',sensor:'MSI',res:'10 / 20 / 60 m',swath:290,portal:'cdse',layer:'HLS_S30'},
+ {id:60989,name:'Sentinel-2C',fam:'sentinel',sensor:'MSI',res:'10 / 20 / 60 m',swath:290,portal:'cdse',layer:'HLS_S30'},
+ {id:39634,name:'Sentinel-1A',fam:'sentinel',sensor:'C-band SAR',res:'5 × 20 m (IW)',swath:250,portal:'cdse',sar:true},
+ {id:41335,name:'Sentinel-3A',fam:'sentinel',sensor:'OLCI / SLSTR',res:'300 m',swath:1270,portal:'cdse'},
+ {id:43437,name:'Sentinel-3B',fam:'sentinel',sensor:'OLCI / SLSTR',res:'300 m',swath:1270,portal:'cdse'},
+ {id:42969,name:'Sentinel-5P',fam:'sentinel',sensor:'TROPOMI',res:'5.5 × 3.5 km',swath:2600,portal:'cdse',gas:true},
+ {id:46984,name:'Sentinel-6 MF',fam:'sentinel',sensor:'Poseidon-4 altimeter',res:'—',swath:0,portal:'cdse',alt:true},
+ {id:25994,name:'Terra',fam:'eos',sensor:'MODIS / ASTER',res:'250 m – 1 km',swath:2330,portal:'nasa',layer:'MODIS_Terra'},
+ {id:27424,name:'Aqua',fam:'eos',sensor:'MODIS',res:'250 m – 1 km',swath:2330,portal:'nasa',layer:'MODIS_Aqua'},
+ {id:37849,name:'Suomi NPP',fam:'jpss',sensor:'VIIRS',res:'375 / 750 m',swath:3060,portal:'nasa',layer:'VIIRS_SNPP'},
+ {id:43013,name:'NOAA-20',fam:'jpss',sensor:'VIIRS',res:'375 / 750 m',swath:3060,portal:'nasa',layer:'VIIRS_NOAA20'},
+ {id:54234,name:'NOAA-21',fam:'jpss',sensor:'VIIRS',res:'375 / 750 m',swath:3060,portal:'nasa',layer:'VIIRS_NOAA21'}
+];
+var FAMCOL={landsat:'#e0b25e',sentinel:'#6fb7ff',eos:'#6fd3a0',jpss:'#c59bff'};
+var FAMNAME={landsat:'USGS / NASA',sentinel:'ESA · Copernicus',eos:'NASA EOS',jpss:'NOAA / NASA JPSS'};
+
+/* Orbital elements bundled with the page so it still works offline. Replaced by
+   live CelesTrak data when the fetch succeeds. [id, epoch, n rev/day, e, i, raan, argp, M, ndot/2] */
+var SNAPSHOT=[[39084,"2026-11-23T21:18:48.402144",14.57117649,0.00011867,98.2138,35.9733,91.6995,268.434,1.89e-06],
+[49260,"2026-11-23T15:32:39.773184",14.57118819,9.892e-05,98.2119,35.7432,95.0366,265.0945,1.96e-06],
+[40697,"2026-11-23T22:26:10.723776",14.30818258,0.00011899,98.567,40.4413,94.0946,266.0373,-1.65e-06],
+[42063,"2026-11-23T22:16:03.405216",14.30814426,0.00011304,98.5718,40.4247,91.2124,268.9188,-2.05e-06],
+[60989,"2026-11-23T11:21:27.691488",14.30816191,9.526e-05,98.5723,39.9725,108.7722,251.3564,7.2e-07],
+[39634,"2026-11-23T22:53:52.188864",14.60436319,0.00013705,98.1579,332.9605,86.8672,273.2686,5.54e-06],
+[41335,"2026-11-23T21:39:14.895936",14.26737949,0.0001095,98.6286,32.9826,83.036,277.0945,6.6e-07],
+[43437,"2026-11-23T10:54:38.758464",14.26733369,0.00010588,98.629,32.6911,127.0792,233.0486,4.1e-07],
+[42969,"2026-11-23T06:55:53.401728",14.19502322,0.00011098,98.8111,268.395,102.9641,257.1659,1.7e-07],
+[46984,"2026-11-22T19:31:56.578656",12.80931005,0.00076775,66.0386,165.5796,269.9697,90.0438,-2.6e-07],
+[25994,"2026-11-23T22:19:30.252864",14.61203891,0.00036256,97.9251,10.9727,89.1805,34.3685,2.17e-06],
+[27424,"2026-11-23T21:37:56.483616",14.62293522,0.00013934,98.4502,300.5686,104.6887,283.5992,4.51e-06],
+[37849,"2026-11-23T22:03:57.036096",14.19545271,0.0001109,98.8133,267.8105,192.1015,168.0135,3e-07],
+[43013,"2026-11-23T20:42:36.851328",14.19550959,0.00014297,98.7358,265.9967,120.6199,239.5119,2.8e-07],
+[54234,"2026-11-23T21:26:18.525408",14.19560604,0.00028056,98.7221,264.0857,93.1147,267.0351,4e-08]];
+var SNAPSHOT_DATE='2026-11-24T00:00:00Z';
+/* ───────── orbit maths ───────── */
+var D2R=Math.PI/180, R2D=180/Math.PI, TAU=2*Math.PI;
+var MU=398600.4418, RE=6378.137, J2=1.08262668e-3, F=1/298.257223563, E2=F*(2-F);
+var SITE={lat:13.651,lon:100.494,alt:0.01};
+var TH_BOX={s:5.5,n:20.5,w:97.3,e:105.7};
+
+function mkSat(c,o){
+  var n=o[2]*TAU/86400, e=o[3], i=o[4]*D2R, ci=Math.cos(i), k2=J2*RE*RE/2;
+  /* TLE mean motion is the Kozai value: recover the Brouwer semi-major axis as SGP4 does */
+  var a1=Math.pow(MU/(n*n),1/3), b=Math.pow(1-e*e,1.5);
+  var d1=1.5*k2*(3*ci*ci-1)/(a1*a1*b);
+  var a0=a1*(1-d1/3-d1*d1-134/81*d1*d1*d1);
+  var d0=1.5*k2*(3*ci*ci-1)/(a0*a0*b);
+  var n0=n/(1+d0), a=a0/(1-d0), p=a*(1-e*e), q=J2*(RE/p)*(RE/p)*n0;
+  return {c:c,epoch:Date.parse(String(o[1]).slice(0,23)+'Z'),n:n,e:e,i:i,a:a,
+    O0:o[5]*D2R,w0:o[6]*D2R,M0:o[7]*D2R,nd:o[8]||0,
+    Od:-1.5*q*ci, wd:0.75*q*(5*ci*ci-1), period:TAU/n/60};
+}
+function gmst(ms){ var d=ms/86400000+2440587.5-2451545.0; return ((280.46061837+360.98564736629*d)%360+360)%360*D2R; }
+function geodetic(x,y,z){
+  var lon=Math.atan2(y,x), r=Math.hypot(x,y), lat=Math.atan2(z,r*(1-E2)), N=RE, k;
+  for(k=0;k<5;k++){ var s=Math.sin(lat); N=RE/Math.sqrt(1-E2*s*s); lat=Math.atan2(z+E2*N*s,r); }
+  return {lat:lat*R2D,lon:lon*R2D,alt:r/Math.cos(lat)-N};
+}
+function prop(s,ms){
+  var dt=(ms-s.epoch)/1000, dd=dt/86400;
+  var M=s.M0+s.n*dt+TAU*s.nd*dd*dd, w=s.w0+s.wd*dt, O=s.O0+s.Od*dt, e=s.e, E=M, k;
+  for(k=0;k<8;k++) E-= (E-e*Math.sin(E)-M)/(1-e*Math.cos(E));
+  var nu=2*Math.atan2(Math.sqrt(1+e)*Math.sin(E/2),Math.sqrt(1-e)*Math.cos(E/2));
+  var r=s.a*(1-e*Math.cos(E)), u=w+nu, cu=Math.cos(u), su=Math.sin(u), cO=Math.cos(O), sO=Math.sin(O), ci=Math.cos(s.i);
+  var x=r*(cO*cu-sO*su*ci), y=r*(sO*cu+cO*su*ci), z=r*su*Math.sin(s.i);
+  var g=gmst(ms), cg=Math.cos(g), sg=Math.sin(g), xe=x*cg+y*sg, ye=-x*sg+y*cg;
+  var gd=geodetic(xe,ye,z);
+  gd.x=xe; gd.y=ye; gd.z=z; gd.v=Math.sqrt(MU*(2/r-1/s.a));
+  return gd;
+}
+var siteEcef=(function(){
+  var la=SITE.lat*D2R, lo=SITE.lon*D2R, s=Math.sin(la), N=RE/Math.sqrt(1-E2*s*s);
+  return {x:(N+SITE.alt)*Math.cos(la)*Math.cos(lo),y:(N+SITE.alt)*Math.cos(la)*Math.sin(lo),z:(N*(1-E2)+SITE.alt)*s,la:la,lo:lo};
+})();
+function look(p){
+  var dx=p.x-siteEcef.x, dy=p.y-siteEcef.y, dz=p.z-siteEcef.z, la=siteEcef.la, lo=siteEcef.lo;
+  var e=-Math.sin(lo)*dx+Math.cos(lo)*dy;
+  var n=-Math.sin(la)*Math.cos(lo)*dx-Math.sin(la)*Math.sin(lo)*dy+Math.cos(la)*dz;
+  var u=Math.cos(la)*Math.cos(lo)*dx+Math.cos(la)*Math.sin(lo)*dy+Math.sin(la)*dz;
+  return {el:Math.asin(u/Math.hypot(dx,dy,dz))*R2D, az:(Math.atan2(e,n)*R2D+360)%360};
+}
+function gcKm(la1,lo1,la2,lo2){
+  var a=Math.sin((la2-la1)*D2R/2), b=Math.sin((lo2-lo1)*D2R/2);
+  return 2*6371*Math.asin(Math.sqrt(a*a+Math.cos(la1*D2R)*Math.cos(la2*D2R)*b*b));
+}
+function dest(la,lo,brg,km){
+  var d=km/6371, a=la*D2R, la2=Math.asin(Math.sin(a)*Math.cos(d)+Math.cos(a)*Math.sin(d)*Math.cos(brg));
+  var lo2=lo*D2R+Math.atan2(Math.sin(brg)*Math.sin(d)*Math.cos(a),Math.cos(d)-Math.sin(a)*Math.sin(la2));
+  return [la2*R2D,((lo2*R2D+540)%360)-180];
+}
+function bearing(la1,lo1,la2,lo2){
+  var a=la1*D2R,b=la2*D2R,dl=(lo2-lo1)*D2R;
+  return Math.atan2(Math.sin(dl)*Math.cos(b),Math.cos(a)*Math.sin(b)-Math.sin(a)*Math.cos(b)*Math.cos(dl));
+}
+/* low-precision solar position: sub-solar point, good to a fraction of a degree */
+function sun(ms){
+  var d=ms/86400000+2440587.5-2451545.0, g=(357.528+0.9856003*d)*D2R, l=(280.460+0.9856474*d+1.915*Math.sin(g)+0.020*Math.sin(2*g))*D2R;
+  var ep=(23.439-4e-7*d)*D2R, ra=Math.atan2(Math.cos(ep)*Math.sin(l),Math.cos(l)), dec=Math.asin(Math.sin(ep)*Math.sin(l));
+  return {lat:dec*R2D, lon:(((ra-gmst(ms))*R2D+540)%360+360)%360-180};
+}
+function sunEl(ms,la,lo){
+  var s=sun(ms); return Math.asin(Math.sin(la*D2R)*Math.sin(s.lat*D2R)+Math.cos(la*D2R)*Math.cos(s.lat*D2R)*Math.cos((lo-s.lon)*D2R))*R2D;
+}
+/* ───────── state ───────── */
+var sats=[], sel=null, tleSrc='snapshot', tleAt=0, passes=[], now={};
+function loadElements(rows,src,at){
+  var by={}; rows.forEach(function(r){ by[r[0]]=r; });
+  sats=CAT.filter(function(c){ return by[c.id]; }).map(function(c){ return mkSat(c,by[c.id]); });
+  tleSrc=src; tleAt=at;
+  if(!sel||!sats.some(function(s){return s.c.id===sel;})) sel=sats.length?sats[0].c.id:null;
+  computePasses(); renderAll();
+}
+function fromOmm(list){
+  return list.map(function(o){ return [o.NORAD_CAT_ID,o.EPOCH,o.MEAN_MOTION,o.ECCENTRICITY,o.INCLINATION,o.RA_OF_ASC_NODE,o.ARG_OF_PERICENTER,o.MEAN_ANOMALY,o.MEAN_MOTION_DOT]; });
+}
+var CK='ts-eo-tle', TTL=2*3600*1000;
+/* Mirror: a copy of the two CelesTrak groups kept in this site's own repository (gp-data branch),
+   refreshed by a scheduled GitHub Action. It is read first so that visitors never run into
+   CelesTrak's per-address download limit. CelesTrak itself is the fallback. */
+var MIRROR='https://raw.githubusercontent.com/chirasil/thonburi-space/gp-data/', MIRROR_MAX=24*3600*1000, GROUPS=['resource','weather'];
+function fromCsv(text){
+  var lines=text.trim().split(/\r?\n/), ix={}, out=[], k, f;
+  lines[0].split(',').forEach(function(n,i){ ix[n.trim()]=i; });
+  if(ix.NORAD_CAT_ID==null||ix.MEAN_MOTION==null) return out;
+  for(k=1;k<lines.length;k++){
+    f=lines[k].split(',');
+    out.push([+f[ix.NORAD_CAT_ID],f[ix.EPOCH],+f[ix.MEAN_MOTION],+f[ix.ECCENTRICITY],+f[ix.INCLINATION],+f[ix.RA_OF_ASC_NODE],+f[ix.ARG_OF_PERICENTER],+f[ix.MEAN_ANOMALY],+f[ix.MEAN_MOTION_DOT]||0]);
+  }
+  return out;
+}
+function takeRows(all,src){
+  var want={}, seen={}; CAT.forEach(function(c){ want[c.id]=1; });
+  var rows=all.filter(function(r){ if(!want[r[0]]||seen[r[0]]) return false; seen[r[0]]=1; return true; });
+  if(!rows.length) throw new Error('empty');
+  try{ localStorage.setItem(CK,JSON.stringify({at:Date.now(),rows:rows})); }catch(e){}
+  loadElements(rows,src,Date.now());
+}
+function fetchMirror(){
+  return Promise.all(GROUPS.map(function(g){ return fetch(MIRROR+g+'.csv').then(function(r){ if(!r.ok) throw new Error(r.status); return r.text(); }); }))
+    .then(function(res){ takeRows(fromCsv(res[0]).concat(fromCsv(res[1])),'mirror'); });
+}
+function fetchLive(){
+  return Promise.all(GROUPS.map(function(g){ return fetch('https://celestrak.org/NORAD/elements/gp.php?GROUP='+g+'&FORMAT=json').then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }); }))
+    .then(function(res){ takeRows(fromOmm(res[0].concat(res[1])),'live'); });
+}
+function fetchElements(){
+  return fetch(MIRROR+'meta.json',{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; }).catch(function(){ return null; })
+    .then(function(m){
+      var have=m&&m.groups&&GROUPS.every(function(g){ return m.groups[g]; });
+      var fresh=have&&GROUPS.every(function(g){ return Date.now()-Date.parse(m.groups[g].at)<MIRROR_MAX; });
+      if(fresh) return fetchMirror().catch(fetchLive);
+      return fetchLive().catch(function(e){ if(have) return fetchMirror(); throw e; });
+    });
+}
+function initElements(){
+  var cache=null; try{ cache=JSON.parse(localStorage.getItem(CK)||'null'); }catch(e){}
+  if(cache&&cache.rows&&cache.rows.length) loadElements(cache.rows,'cache',cache.at);
+  else loadElements(SNAPSHOT,'snapshot',Date.parse(SNAPSHOT_DATE));
+  if(!cache||Date.now()-cache.at>TTL) fetchElements().catch(function(){ renderStatus(); });
+  setInterval(function(){ fetchElements().catch(function(){}); },TTL);
+}
+
+/* ───────── settings ───────── */
+var C=299792.458;
+var cfg={fleet:'eo',manualF:false,minEl:10,slew:5,gap:60,rule:'el',f:8200,eirp:10,gt:20,rate:10,ebno:4,loss:3};
+try{ var sv=JSON.parse(localStorage.getItem('ts-gs-cfg')||'null'); if(sv) Object.keys(cfg).forEach(function(k){ if(sv[k]!=null) cfg[k]=sv[k]; }); }catch(e){}
+/* ───────── second fleet: amateur satellites and CubeSats ─────────
+   Elements load from CelesTrak's "amateur" group on demand; the transmitter list comes from
+   SatNOGS DB and is bundled, because that API cannot be read from a browser. */
+function strip(t){ return String(t==null?'':t).replace(/[<>&"]/g,''); }
+var HAM=(function(){ try{ return JSON.parse(document.getElementById('ham-data').textContent); }catch(e){ return {sats:[]}; } })();
+FAMCOL.ham='#8be0e0';
+var hamSats=[], hamSrc='snapshot', hamAsked=false, hamOff={}, HK='ts-gs-ham';
+try{ (JSON.parse(localStorage.getItem('ts-gs-hamoff')||'[]')||[]).forEach(function(i){ hamOff[i]=1; }); }catch(e){}
+function hamBuild(by,src){
+  hamSats=HAM.sats.map(function(h){
+    return mkSat({id:h.id,name:strip(h.name),fam:'ham',sn:strip(h.sn),txSel:0,tx:h.tx.map(function(t){ return [strip(t[0]),+t[1],strip(t[2]),+t[3]||0]; })},(by&&by[h.id])||[h.id].concat(h.el));
+  }).filter(function(s){ return !isNaN(s.epoch)&&s.n>0; });
+  hamSrc=src;
+}
+function hamLoad(){
+  if(hamAsked) return; hamAsked=true;
+  var cache=null; try{ cache=JSON.parse(localStorage.getItem(HK)||'null'); }catch(e){}
+  function take(rows,src){ var by={}; rows.forEach(function(r){ by[r[0]]=r; }); hamBuild(by,src); if(cfg.fleet==='ham'){ computePasses(); buildForm(); renderAll(); } }
+  if(cache&&cache.rows&&cache.rows.length) take(cache.rows,'cache');
+  if(cache&&Date.now()-cache.at<TTL) return;
+  fetch('https://celestrak.org/NORAD/elements/gp.php?GROUP=amateur&FORMAT=csv').then(function(r){ if(!r.ok) throw new Error(r.status); return r.text(); })
+    .then(function(text){ var want={}, rows; HAM.sats.forEach(function(h){ want[h.id]=1; }); rows=fromCsv(text).filter(function(r){ return want[r[0]]; }); if(!rows.length) throw new Error('empty');
+      try{ localStorage.setItem(HK,JSON.stringify({at:Date.now(),rows:rows})); }catch(e){} take(rows,'live'); })
+    .catch(function(){ renderStatus(); });
+}
+hamBuild(null,'snapshot');
+function fleetSats(){ return cfg.fleet==='ham'?hamSats.filter(function(s){ return !hamOff[s.c.id]; }):sats; }
+function fMHz(p){ var tx=p&&p.s.c.tx; return tx&&tx.length&&!cfg.manualF?tx[p.s.c.txSel||0][1]/1e6:cfg.f; }
+function fmtF(x){ return x>=1000?x.toLocaleString(undefined,{maximumFractionDigits:1}):x.toFixed(3); }
+var BANDS=[['VHF',145],['UHF',437],['S',2250],['X',8200],['Ku',12000],['Ka',26000]];
+var $=function(id){ return document.getElementById(id); };
+function buildForm(){
+  function num(k,th,en,step,min){ return '<label>'+L(th,en)+'<input type="number" data-k="'+k+'" value="'+cfg[k]+'" step="'+step+'"'+(min!=null?' min="'+min+'"':'')+'></label>'; }
+  var on=hamSats.filter(function(s){ return !hamOff[s.c.id]; }).length;
+  $('form').innerHTML=
+    '<h3>'+L('ชุดดาวเทียม','Fleet')+'</h3>'+
+    '<label class="wide"><select data-k="fleet"><option value="eo"'+(cfg.fleet==='eo'?' selected':'')+'>'+L('สำรวจโลก (EO) · ','Earth observation · ')+sats.length+L(' ดวง','')+'</option><option value="ham"'+(cfg.fleet==='ham'?' selected':'')+'>'+L('สมัครเล่นและ CubeSat · ','Amateur and CubeSat · ')+hamSats.length+L(' ดวง','')+'</option></select></label>'+
+    (cfg.fleet==='ham'?'<details><summary>'+L('เลือกดาวเทียม (','Choose satellites (')+on+'/'+hamSats.length+')</summary><div class="row"><button type="button" class="chip-btn" data-all="1">'+L('ทั้งหมด','ALL')+'</button><button type="button" class="chip-btn" data-all="0">'+L('ล้าง','NONE')+'</button></div><div class="pick">'+
+      hamSats.map(function(s){ return '<label><input type="checkbox" data-ham="'+s.c.id+'"'+(hamOff[s.c.id]?'':' checked')+'>'+s.c.name+'</label>'; }).join('')+'</div></details>':'')+
+    '<h3>'+L('สถานีและเสาอากาศ','Station and antenna')+'</h3>'+
+    num('minEl','มุมเงยขั้นต่ำ (°)','Minimum elevation (°)',1,0)+
+    num('slew','ขีดจำกัดการหมุน Az (°/s)','Az slew limit (°/s)',0.5,0.1)+
+    num('gap','เวลาหมุนกลับระหว่างรอบ (วินาที)','Re-point gap between passes (s)',10,0)+
+    '<label class="wide">'+L('เมื่อรอบชนกัน ให้เลือก','When passes clash, keep')+'<select data-k="rule">'+
+      [['el',L('รอบที่มุมเงยสูงสุดสูงกว่า','the higher maximum elevation')],['dur',L('รอบที่ยาวกว่า','the longer pass')],['count',L('ให้ได้จำนวนรอบมากที่สุด','as many passes as possible')]]
+      .map(function(o){ return '<option value="'+o[0]+'"'+(cfg.rule===o[0]?' selected':'')+'>'+o[1]+'</option>'; }).join('')+'</select></label>'+
+    '<h3>'+L('ความถี่และลิงก์','Frequency and link')+'</h3>'+
+    '<label>'+L('ย่านความถี่ (ค่าตัวแทน)','Band (representative value)')+'<select id="band"><option value="">—</option>'+BANDS.map(function(b){ return '<option value="'+b[1]+'"'+(cfg.f===b[1]?' selected':'')+'>'+b[0]+'</option>'; }).join('')+'</select></label>'+
+    num('f','ความถี่ (MHz)','Frequency (MHz)',1,1)+
+    '<label class="chk"><input type="checkbox" data-k="manualF"'+(cfg.manualF?' checked':'')+'>'+L('ใช้ความถี่ที่กรอกเองเสมอ แทนค่าจาก SatNOGS','Always use the typed frequency instead of the SatNOGS value')+'</label>'+
+    num('eirp','EIRP ฝั่งส่ง (dBW)','Transmit EIRP (dBW)',0.5)+
+    num('gt','G/T ฝั่งรับ (dB/K)','Receive G/T (dB/K)',0.5)+
+    num('rate','อัตราข้อมูล (Mbps)','Data rate (Mbps)',0.1,0.000001)+
+    num('ebno','Eb/N₀ ที่ต้องการ (dB)','Required Eb/N₀ (dB)',0.5)+
+    num('loss','การสูญเสียอื่น (dB)','Other losses (dB)',0.5,0);
+}
+function save(){ try{ localStorage.setItem('ts-gs-cfg',JSON.stringify(cfg)); }catch(x){} }
+function saveOff(){ try{ localStorage.setItem('ts-gs-hamoff',JSON.stringify(Object.keys(hamOff))); }catch(x){} }
+$('form').addEventListener('click',function(e){
+  var b=e.target.closest('[data-all]'); if(!b) return;
+  hamOff={}; if(b.dataset.all==='0') hamSats.forEach(function(s){ hamOff[s.c.id]=1; });
+  saveOff(); computePasses(); buildForm(); $('form').querySelector('details').open=true; renderAll();
+});
+$('form').addEventListener('change',function(e){
+  var el=e.target, k=el.dataset.k;
+  if(el.dataset.ham){ if(el.checked) delete hamOff[el.dataset.ham]; else hamOff[el.dataset.ham]=1; saveOff(); computePasses(); renderAll(); return; }
+  if(k==='fleet'){ cfg.fleet=el.value; save(); if(cfg.fleet==='ham') hamLoad(); computePasses(); buildForm(); renderAll(); return; }
+  if(k==='manualF'){ cfg.manualF=el.checked; save(); renderAll(); return; }
+  if(el.id==='band'){ if(!el.value) return; cfg.f=+el.value; $('form').querySelector('[data-k=f]').value=cfg.f; k='f'; }
+  else if(k==='rule') cfg.rule=el.value;
+  else if(k){ var v=parseFloat(el.value); if(!isFinite(v)) { el.value=cfg[k]; return; } cfg[k]=v; if(k==='f') $('band').value=''; }
+  try{ localStorage.setItem('ts-gs-cfg',JSON.stringify(cfg)); }catch(x){}
+  if(k==='minEl') computePasses(); else if(k==='gap'||k==='rule') schedule();
+  renderAll();
+});
+
+/* ───────── passes ───────── */
+var selKey=null;
+function rangeKm(p){ return Math.hypot(p.x-siteEcef.x,p.y-siteEcef.y,p.z-siteEcef.z); }
+function elAt(s,t){ return look(prop(s,t)).el; }
+function cross(s,a,b,m){ /* a and b straddle the mask; return the crossing to ~0.3 s */
+  var up=elAt(s,b)>m, k, mid;
+  for(k=0;k<7;k++){ mid=(a+b)/2; if((elAt(s,mid)>m)===up) b=mid; else a=mid; }
+  return b;
+}
+function build(s,aos,los){
+  var n=Math.max(8,Math.ceil((los-aos)/2000)), p={s:s,aos:aos,los:los,T:[],EL:[],AZ:[],R:[],RR:[],AZR:[],ELR:[]}, k, q, lk;
+  for(k=0;k<=n;k++){ var t=aos+k*(los-aos)/n; q=prop(s,t); lk=look(q); p.T.push(t); p.EL.push(lk.el); p.AZ.push(lk.az); p.R.push(rangeKm(q)); }
+  p.max=-1; p.azMax=0; p.elrMax=0; p.rrMax=0; p.drMax=0;
+  for(k=0;k<=n;k++){
+    var a=Math.max(0,k-1), b=Math.min(n,k+1), dt=(p.T[b]-p.T[a])/1000;
+    p.RR.push((p.R[b]-p.R[a])/dt);
+    p.AZR.push((((p.AZ[b]-p.AZ[a])+540)%360-180)/dt);
+    p.ELR.push((p.EL[b]-p.EL[a])/dt);
+    if(p.EL[k]>p.max){ p.max=p.EL[k]; p.tmax=p.T[k]; p.kmax=k; }
+    p.azMax=Math.max(p.azMax,Math.abs(p.AZR[k])); p.elrMax=Math.max(p.elrMax,Math.abs(p.ELR[k])); p.rrMax=Math.max(p.rrMax,Math.abs(p.RR[k]));
+  }
+  for(k=1;k<n;k++) p.drMax=Math.max(p.drMax,Math.abs((p.RR[k+1]-p.RR[k-1])/((p.T[k+1]-p.T[k-1])/1000)));
+  p.key=s.c.id+':'+Math.round(p.tmax/180000);
+  return p;
+}
+function computePasses(){
+  var t0=Date.now(), end=t0+86400000, step=20000, m=cfg.minEl, out=[];
+  fleetSats().forEach(function(s){
+    var inP=elAt(s,t0)>m, aos=t0, t, up;
+    for(t=t0+step;t<=end;t+=step){
+      up=elAt(s,t)>m;
+      if(up&&!inP){ aos=cross(s,t-step,t,m); inP=true; }
+      else if(!up&&inP){ var los=cross(s,t-step,t,m); if(los-aos>20000) out.push(build(s,aos,los)); inP=false; }
+    }
+    if(inP&&end-aos>20000) out.push(build(s,aos,end));
+  });
+  out.sort(function(a,b){ return a.aos-b.aos; });
+  passes=out; schedule();
+  if(!passes.some(function(p){ return p.key===selKey; })){ var f=passes.filter(function(p){ return p.tracked; })[0]||passes[0]; selKey=f?f.key:null; }
+}
+/* One antenna: accept passes greedily in the order the chosen rule ranks them,
+   refusing any that overlaps an accepted pass once the re-point gap is added. */
+function overlap(a,b){ var g=cfg.gap*1000; return a.aos<b.los+g&&b.aos<a.los+g; }
+function schedule(){
+  var order=passes.slice(), taken=[];
+  if(cfg.rule==='el') order.sort(function(a,b){ return b.max-a.max; });
+  else if(cfg.rule==='dur') order.sort(function(a,b){ return (b.los-b.aos)-(a.los-a.aos); });
+  else order.sort(function(a,b){ return a.los-b.los; });
+  order.forEach(function(p){
+    var hit=taken.filter(function(q){ return overlap(p,q); })[0];
+    p.tracked=!hit; p.lost=hit||null; if(!hit) taken.push(p);
+  });
+  passes.forEach(function(p){ p.clash=passes.some(function(q){ return q!==p&&overlap(p,q); }); });
+}
+function curPass(){ return passes.filter(function(p){ return p.key===selKey; })[0]||null; }
+function dopKHz(rr,p){ return -rr/C*fMHz(p)*1000; }
+
+/* ───────── rendering ───────── */
+function hm(ms,sec){ var s=new Date(ms).toLocaleTimeString('en-GB',{timeZone:'Asia/Bangkok',hour12:false}); return sec?s:s.slice(0,5); }
+function hmsUtc(ms){ return new Date(ms).toLocaleTimeString('en-GB',{timeZone:'UTC',hour12:false}); }
+function dur(ms){ var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+s%60).slice(-2); }
+function age(ms){
+  var h=(Date.now()-ms)/3600000;
+  if(h<1) return L(Math.max(1,Math.round(h*60))+' นาที',Math.max(1,Math.round(h*60))+' min');
+  if(h<48) return L(h.toFixed(0)+' ชม.',h.toFixed(0)+' h');
+  return L((h/24).toFixed(0)+' วัน',(h/24).toFixed(0)+' d');
+}
+function fmtDop(k){ var a=Math.abs(k); return a>=1?a.toFixed(1)+' kHz':(a*1000).toFixed(0)+' Hz'; }
+function srcEo(){ return tleSrc; }
+function renderStatus(){
+  var newest=0, tleSrc=cfg.fleet==='ham'?hamSrc:srcEo(); fleetSats().forEach(function(s){ if(s.epoch>newest) newest=s.epoch; });
+  var stale=Date.now()-newest>7*86400000;
+  var label=tleSrc==='live'?L('CelesTrak สด','CelesTrak live'):tleSrc==='mirror'?L('CelesTrak (สำเนาของเว็บ)','CelesTrak (site mirror)'):tleSrc==='cache'?L('CelesTrak (แคชในเครื่อง)','CelesTrak (local cache)'):L('ชุดสำรองในไฟล์','bundled snapshot');
+  $('sTle').innerHTML='<i class="dot '+(stale?'stale':tleSrc==='snapshot'?'':'live')+'"></i>'+label+'<br>'+L('epoch ล่าสุดเมื่อ ','newest epoch ')+age(newest)+L('ก่อน',' ago')+(stale?L(' · เก่าเกิน 7 วัน',' · over 7 days old'):'');
+}
+function renderPasses(){
+  var t=Date.now(), rows=passes.filter(function(p){ return p.los>t; }), tb=$('passes');
+  var tr=rows.filter(function(p){ return p.tracked; }), cl=rows.filter(function(p){ return p.clash; });
+  $('sPass').textContent=rows.length; $('sClash').textContent=tr.length+' / '+cl.length;
+  if(!rows.length){ tb.innerHTML='<tr><td colspan="8">'+L('ไม่มีรอบผ่านที่สูงกว่ามุมเงยขั้นต่ำ','No passes above the minimum elevation')+'</td></tr>'; $('sum').textContent=''; return; }
+  tb.innerHTML=rows.map(function(p){
+    var fast=p.azMax>cfg.slew;
+    var tag=p.tracked?'<span class="tag go">'+L('ติดตาม','TRACK')+'</span>':'<span class="tag">'+L('ข้าม · ชนกับ ','SKIP · clashes with ')+p.lost.s.c.name+'</span>';
+    if(p.tracked&&p.clash) tag+=' <span class="tag">'+L('ชนะรอบที่ชน','WINS CLASH')+'</span>';
+    if(fast) tag+=' <span class="tag bad">'+L('หมุนเร็วเกินขีด','EXCEEDS SLEW')+'</span>';
+    return '<tr data-k="'+p.key+'" class="'+(p.key===selKey?'on ':'')+(p.tracked?'':'skip')+'"><td><i class="dot" style="background:'+FAMCOL[p.s.c.fam]+'"></i>'+p.s.c.name+'</td>'+
+      '<td class="num">'+(p.aos<=t?L('กำลังผ่าน','in view'):hm(p.aos,true))+'</td><td class="num">'+hm(p.los,true)+'</td><td class="num">'+dur(p.los-p.aos)+'</td>'+
+      '<td class="num">'+p.max.toFixed(1)+'°</td><td class="num'+(fast?' neg':'')+'">'+p.azMax.toFixed(2)+' °/s</td><td class="num">±'+fmtDop(dopKHz(p.rrMax,p))+'</td><td>'+tag+'</td></tr>';
+  }).join('');
+  var mins=tr.reduce(function(a,p){ return a+(p.los-Math.max(p.aos,t)); },0)/60000;
+  $('sum').innerHTML=L('ติดตามได้ ','Tracked ')+'<b>'+tr.length+'</b>'+L(' จาก ',' of ')+'<b>'+rows.length+'</b>'+L(' รอบ',' passes')+
+    '<span>'+L('เวลาติดต่อรวม ','Total contact ')+'<b>'+mins.toFixed(0)+L(' นาที',' min')+'</b></span>'+
+    '<span>'+L('รอบที่ต้องข้าม ','Skipped ')+'<b>'+(rows.length-tr.length)+'</b></span>'+
+    '<span>'+L('หมุนเร็วเกินขีด ','Over slew limit ')+'<b>'+rows.filter(function(p){ return p.azMax>cfg.slew; }).length+'</b></span>';
+}
+$('tele').addEventListener('change',function(e){ if(e.target.id==='txSel'){ var p=curPass(); if(p){ p.s.c.txSel=+e.target.value; renderAll(); } } });
+$('passes').addEventListener('click',function(e){ var r=e.target.closest('tr[data-k]'); if(r){ selKey=r.dataset.k; renderAll(); } });
+
+function renderTele(full){
+  var p=curPass(), box=$('tele'); if(!p){ box.innerHTML='<p class="sub">'+L('ยังไม่มีรอบผ่านให้เลือก','No pass to show yet')+'</p>'; $('tNorad').textContent=''; return; }
+  var s=p.s, n=p.T.length-1, d0=dopKHz(p.RR[0],p), d1=dopKHz(p.RR[n],p), tx=s.c.tx;
+  if(full||!$('kEl')){
+    $('tNorad').textContent='NORAD '+s.c.id;
+    box.innerHTML='<h3>'+s.c.name+'</h3><p class="sub">'+hm(p.aos,true)+' – '+hm(p.los,true)+L(' น. (เวลาไทย) · ',' (Bangkok) · ')+dur(p.los-p.aos)+L(' นาที',' min')+'</p>'+
+      '<div class="kv">'+
+      '<div><span>'+L('มุมเงยตอนนี้','Elevation now')+'</span><b id="kEl"></b></div><div><span>'+L('มุมทิศตอนนี้','Azimuth now')+'</span><b id="kAz"></b></div>'+
+      '<div><span>'+L('Doppler ตอนนี้','Doppler now')+'</span><b id="kDop"></b></div><div><span>'+L('ระยะทางตอนนี้','Range now')+'</span><b id="kR"></b></div>'+
+      '</div><dl class="spec">'+
+      (tx&&tx.length?'<dt>'+L('ช่องสัญญาณ','Transmitter')+'</dt><dd><select id="txSel">'+tx.map(function(t,i){ return '<option value="'+i+'"'+(i===(s.c.txSel||0)?' selected':'')+'>'+(t[1]/1e6).toFixed(3)+' MHz · '+(t[2]||'?')+(t[3]?' '+t[3]:'')+(t[0]?' · '+t[0]:'')+'</option>'; }).join('')+'</select></dd>'+
+        '<dt>Telemetry</dt><dd><a class="ext" href="https://db.satnogs.org/satellite/'+encodeURIComponent(s.c.sn)+'" target="_blank" rel="noopener">'+L('ดูข้อมูลที่ถอดรหัสแล้วบน SatNOGS ↗','Decoded data on SatNOGS ↗')+'</a></dd>':'')+
+      '<dt>'+L('มุมเงยสูงสุด','Max elevation')+'</dt><dd>'+p.max.toFixed(1)+'° '+L('เวลา ','at ')+hm(p.tmax,true)+'</dd>'+
+      '<dt>'+L('มุมทิศ','Azimuth')+'</dt><dd>AOS '+p.AZ[0].toFixed(0)+'° → '+p.AZ[p.kmax].toFixed(0)+'° → LOS '+p.AZ[n].toFixed(0)+'°</dd>'+
+      '<dt>'+L('หมุน Az สูงสุด','Max Az rate')+'</dt><dd>'+p.azMax.toFixed(2)+' °/s'+(p.azMax>cfg.slew?' <span class="tag bad">'+L('เกินขีด ','over the ')+cfg.slew+' °/s'+L('',' limit')+'</span>':'')+'</dd>'+
+      '<dt>'+L('หมุน El สูงสุด','Max El rate')+'</dt><dd>'+p.elrMax.toFixed(2)+' °/s</dd>'+
+      '<dt>Doppler</dt><dd>'+(d0>=0?'+':'−')+fmtDop(d0)+' → '+(d1>=0?'+':'−')+fmtDop(d1)+L(' ที่ ',' at ')+fmtF(fMHz(p))+' MHz</dd>'+
+      '<dt>'+L('อัตราเปลี่ยน Doppler','Doppler rate')+'</dt><dd>'+L('สูงสุด ','up to ')+(p.drMax/C*fMHz(p)*1e6).toFixed(0)+' Hz/s</dd>'+
+      '<dt>'+L('ระยะทาง','Slant range')+'</dt><dd>'+Math.round(Math.min.apply(null,p.R)).toLocaleString()+' – '+Math.round(Math.max.apply(null,p.R)).toLocaleString()+' km</dd>'+
+      '<dt>'+L('ผลจัดลำดับ','Decision')+'</dt><dd>'+(p.tracked?L('ติดตามรอบนี้','Track this pass'):L('ข้าม เพราะชนกับ ','Skip: clashes with ')+p.lost.s.c.name+' ('+hm(p.lost.aos)+'–'+hm(p.lost.los)+')')+'</dd>'+
+      '</dl>';
+  }
+  var t=Date.now(), q=prop(s,t), lk=look(q), rr=(rangeKm(prop(s,t+500))-rangeKm(prop(s,t-500)));
+  $('kEl').textContent=lk.el.toFixed(1)+'°'; $('kEl').style.color=lk.el>cfg.minEl?'var(--ok)':'';
+  $('kAz').textContent=lk.az.toFixed(1)+'°';
+  $('kDop').textContent=lk.el>0?(rr<=0?'+':'−')+fmtDop(dopKHz(rr,p)):L('ใต้ขอบฟ้า','below horizon');
+  $('kR').textContent=lk.el>0?Math.round(rangeKm(q)).toLocaleString()+' km':'—';
+}
+function renderLb(){
+  var p=curPass(), tb=$('lb'); if(!p){ tb.innerHTML=''; $('lbCap').textContent=''; return; }
+  var h=p.s.a-RE, els=[cfg.minEl,20,30,45,60,90].filter(function(e,i,a){ return e>=cfg.minEl&&a.indexOf(e)===i; });
+  $('lbCap').textContent=p.s.c.name+' · '+Math.round(h)+' km · '+fmtF(fMHz(p))+' MHz';
+  tb.innerHTML=els.map(function(e){
+    var r=e*D2R, d=Math.sqrt((RE+h)*(RE+h)-RE*RE*Math.cos(r)*Math.cos(r))-RE*Math.sin(r);
+    var fspl=32.45+20*Math.log10(d)+20*Math.log10(fMHz(p)), cn0=cfg.eirp-fspl-cfg.loss+cfg.gt+228.6, eb=cn0-10*Math.log10(cfg.rate*1e6), mg=eb-cfg.ebno;
+    return '<tr'+(e>p.max?' class="skip"':'')+'><td class="num">'+e+'°'+(e===cfg.minEl?L(' (ขั้นต่ำ)',' (mask)'):'')+(e>p.max?L(' · สูงกว่ารอบนี้',' · above this pass'):'')+'</td><td class="num">'+Math.round(d).toLocaleString()+' km</td><td class="num">'+fspl.toFixed(1)+' dB</td><td class="num">'+cn0.toFixed(1)+' dBHz</td><td class="num">'+eb.toFixed(1)+' dB</td><td class="num '+(mg>=0?'pos':'neg')+'">'+(mg>=0?'+':'−')+Math.abs(mg).toFixed(1)+' dB</td></tr>';
+  }).join('');
+}
+
+/* ───────── plots ───────── */
+function plot(cv,p,ys,col,title,unit,lim){
+  var r=cv.getBoundingClientRect(), d=window.devicePixelRatio||1, x=cv.getContext('2d'), W=r.width, H=r.height;
+  cv.width=W*d; cv.height=H*d; x.setTransform(d,0,0,d,0,0); x.clearRect(0,0,W,H);
+  var l=52, rt=10, tp=22, b=20, lo=Math.min.apply(null,ys), hi=Math.max.apply(null,ys);
+  if(lo>0) lo=0; if(hi<0) hi=0; if(lim!=null){ hi=Math.max(hi,lim*1.1); lo=Math.min(lo,-lim*1.1); } if(hi-lo<1e-9) hi=lo+1;
+  var X=function(t){ return l+(t-p.aos)/(p.los-p.aos)*(W-l-rt); }, Y=function(v){ return tp+(hi-v)/(hi-lo)*(H-tp-b); };
+  x.font='500 10px "IBM Plex Mono",monospace'; x.textBaseline='middle';
+  x.strokeStyle='rgba(160,182,222,.18)'; x.lineWidth=1; x.strokeRect(l,tp,W-l-rt,H-tp-b);
+  x.beginPath(); x.moveTo(l,Y(0)); x.lineTo(W-rt,Y(0)); x.stroke();
+  x.fillStyle='#a3b0c8'; x.textAlign='left'; x.fillText(title,l,11);
+  x.fillStyle='#6f7d99'; x.textAlign='right'; x.fillText(hi.toFixed(Math.abs(hi)<10?1:0),l-5,tp+4); x.fillText(lo.toFixed(Math.abs(lo)<10?1:0),l-5,H-b-4); x.fillText(unit,W-rt,11);
+  x.textAlign='left'; x.fillText(hm(p.aos,true),l,H-8); x.textAlign='right'; x.fillText(hm(p.los,true),W-rt,H-8); x.textAlign='center'; x.fillText(hm(p.tmax,true),X(p.tmax),H-8);
+  if(lim!=null){ x.setLineDash([4,4]); x.strokeStyle='#f0a35e'; x.beginPath(); x.moveTo(l,Y(lim)); x.lineTo(W-rt,Y(lim)); x.moveTo(l,Y(-lim)); x.lineTo(W-rt,Y(-lim)); x.stroke(); x.setLineDash([]); }
+  x.strokeStyle='rgba(160,182,222,.25)'; x.beginPath(); x.moveTo(X(p.tmax),tp); x.lineTo(X(p.tmax),H-b); x.stroke();
+  x.strokeStyle=col; x.lineWidth=2; x.beginPath(); ys.forEach(function(v,k){ k?x.lineTo(X(p.T[k]),Y(v)):x.moveTo(X(p.T[k]),Y(v)); }); x.stroke();
+  var t=Date.now(); if(t>p.aos&&t<p.los){ x.strokeStyle='#fff'; x.lineWidth=1; x.beginPath(); x.moveTo(X(t),tp); x.lineTo(X(t),H-b); x.stroke(); }
+}
+function renderPlots(){
+  var p=curPass(); if(!p){ $('plotCap').textContent=''; return; }
+  $('plotCap').textContent=p.s.c.name+' · '+hm(p.aos)+'–'+hm(p.los);
+  plot($('pEl'),p,p.EL,'#6fd3a0',L('มุมเงย','Elevation'),'°');
+  plot($('pDop'),p,p.RR.map(function(v){ return dopKHz(v,p); }),'#6fb7ff','Doppler @ '+fmtF(fMHz(p))+' MHz','kHz');
+  plot($('pAz'),p,p.AZR,'#e0b25e',L('อัตราหมุน Az (เส้นประ = ขีดจำกัด)','Az rate (dashed = limit)'),'°/s',cfg.slew);
+}
+
+/* ───────── loop ───────── */
+function tick(){ var t=Date.now(); $('sUtc').textContent=hmsUtc(t); $('sBkk').textContent=hm(t,true); renderTele(false); }
+function renderAll(){ renderStatus(); renderPasses(); renderTele(true); renderLb(); renderPlots(); tick(); }
+
+if(lang!=='th') applyLang(lang);
+buildForm(); initElements(); buildForm(); if(cfg.fleet==='ham') hamLoad();
+setInterval(tick,1000);
+setInterval(function(){ renderPasses(); renderPlots(); renderStatus(); },15000);
+setInterval(function(){ computePasses(); renderAll(); },600000);
+var rt; addEventListener('resize',function(){ clearTimeout(rt); rt=setTimeout(renderPlots,120); });
+})();
+</script>
+</body>
+</html>
