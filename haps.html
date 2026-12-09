@@ -349,6 +349,25 @@ sup.ref a{padding:11px 5px;margin:0 -3px}
   .tbl td:nth-child(3),.tbl td:nth-child(4){grid-column:1/-1}
   .tbl td.f{white-space:normal}
 }
+/* links to the live tools, set apart from the in-page anchors */
+.links a.tool{color:var(--signal)}
+.links a{white-space:nowrap}
+@media (min-width:1241px){.links{gap:18px}.links a.tool span{display:none}}
+.links a.tool:first-of-type{padding-left:20px;border-left:1px solid var(--line)}
+@media (max-width:1240px){
+  .links{display:none}
+  .links.open{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:flex-start;gap:6px;background:var(--void);border-bottom:1px solid var(--line);padding:14px max(16px,env(safe-area-inset-right,0px)) 20px max(16px,env(safe-area-inset-left,0px))}
+  .links.open a:not(.chip-btn){display:block;padding-block:9px}
+  .links a.tool:first-of-type{padding-left:0;border-left:0}
+  .burger{display:block}
+}
+@media (max-width:700px){
+  /* phones: each figure on one line, number beside its caption */
+  .stats{margin-top:36px}
+  .stat,.stat+.stat{grid-template-columns:7.4rem minmax(0,1fr);align-items:center;gap:4px 12px;padding:14px 0}
+  .stat .num{font-size:1.75rem;white-space:nowrap}
+  .stat p{font-size:.88rem;line-height:1.5}
+}
 </style>
 </head>
 <body>
@@ -373,6 +392,9 @@ sup.ref a{padding:11px 5px;margin:0 -3px}
       <a href="#uses" data-th="ใช้ทำอะไร" data-en="Uses">ใช้ทำอะไร</a>
       <a href="#spectrum" data-th="คลื่นความถี่" data-en="Spectrum">คลื่นความถี่</a>
       <a href="#timeline" data-th="ความเคลื่อนไหวโลก" data-en="Timeline">ความเคลื่อนไหวโลก</a>
+      <a class="tool" href="eo-cockpit.html">EO<span> Cockpit</span></a>
+      <a class="tool" href="comm-cockpit.html">Comm<span> Cockpit</span></a>
+      <a class="tool" href="gs-cockpit.html">Ground<span> Station</span></a>
       <a class="chip-btn" href="index.html" data-th="← หน้าแรก" data-en="← Home">← หน้าแรก</a>
       <button class="chip-btn" id="langBtn" type="button" aria-label="Switch language">EN</button>
     </nav>
