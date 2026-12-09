@@ -55,7 +55,7 @@ p{margin:0}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0}
 .brand svg{width:30px;height:30px;flex:none}
 .brand b{display:block;font-family:var(--f-display);font-weight:600;font-size:1rem;line-height:1.15}
-.brand small{display:block;font-family:var(--f-mono);font-size:.58rem;letter-spacing:.16em;color:var(--signal);max-width:23em;line-height:1.4}
+.brand small{display:block;font-family:var(--f-mono);font-size:.69rem;letter-spacing:.16em;color:var(--signal);max-width:23em;line-height:1.4}
 .chip-btn{flex:none;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.08em;color:var(--ink);border:1px solid rgba(238,242,250,.3);padding:6px 11px;border-radius:6px;text-decoration:none}
 .chip-btn:hover{border-color:var(--signal);color:var(--signal)}
 
@@ -108,6 +108,11 @@ footer .missions a:hover{color:var(--signal)}
   .pts li{grid-template-columns:1fr;padding:18px}
   .pts li::before{grid-row:auto;padding-top:0}
 }
+/* touch targets */
+.crumb{display:inline-block;padding-block:9px}
+article ol li a{display:inline-block;padding-block:6px}
+footer .missions a{display:inline-block;padding-block:7px}
+@media (max-width:900px){.brand small{letter-spacing:.06em}}
 </style>
 </head>
 <body>
