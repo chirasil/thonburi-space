@@ -174,6 +174,9 @@ thead th{position:sticky;top:0;background:var(--panel)}
 .seg button{padding:9px 10px}
 .cap a{display:inline-block;padding-block:7px}
 @media (max-width:700px){
+  /* phones: the selected satellite sits right under the map, the constellation list after it */
+  .deck>.card:last-child{order:2}
+  .deck>.card:first-child{order:3}
   /* phones: tables keep the columns that fit */
   .lower th,.lower td{padding:7px 6px}
   .lower th{letter-spacing:0;white-space:normal}
@@ -2661,7 +2664,8 @@ var CONS=[
  {k:'hulianwang',grp:'hulianwang',name:'Guowang',col:'#e36bd0',sz:2.2,op:{th:'China SatNet · จีน',en:'China SatNet · China'},svc:{th:'บรอดแบนด์ (CelesTrak ใช้ชื่อ Hulianwang)',en:'Broadband (listed by CelesTrak as Hulianwang)'}},
  {k:'starlink',grp:'starlink',name:'Starlink',col:'#9fb4d6',sz:1.5,op:{th:'SpaceX',en:'SpaceX'},svc:{th:'บรอดแบนด์ และบริการตรงถึงโทรศัพท์มือถือ',en:'Broadband and direct-to-cell service'},band:'Ku (user) · Ka (gateway)'}
 ];
-CONS.forEach(function(c){ c.on=true; c.n=0; c.up=0; c.src='none'; });
+/* Starlink starts unticked: its thousands of dots bury every other system on the map */
+CONS.forEach(function(c){ c.on=(c.k!=='starlink'); c.n=0; c.up=0; c.src='none'; });
 
 /* ───────── orbit maths ───────── */
 var D2R=Math.PI/180, R2D=180/Math.PI, TAU=2*Math.PI;
