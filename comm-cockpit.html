@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Comm Cockpit — อวกาศบางมด</title>
 <meta name="description" content="ติดตามดาวเทียมสื่อสารแบบเรียลไทม์ ทั้งกลุ่มดาวเทียม LEO/MEO และดาวเทียมค้างฟ้า พร้อมมุมเงยและมุมทิศจาก มจธ. บางมด">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Comm Cockpit — อวกาศบางมด">
+<meta property="og:description" content="ติดตามดาวเทียมสื่อสารแบบเรียลไทม์ ทั้งกลุ่มดาวเทียม LEO/MEO และดาวเทียมค้างฟ้า พร้อมมุมเงยและมุมทิศจาก มจธ. บางมด">
+<meta property="og:image" content="https://chirasil.github.io/thonburi-space/images/cockpit-comm.jpg">
+<meta property="og:url" content="https://chirasil.github.io/thonburi-space/comm-cockpit.html">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -161,6 +167,27 @@ tr.on td:first-child{box-shadow:inset 2px 0 0 var(--signal)}
 .scroll.tall{max-height:560px}
 thead th{position:sticky;top:0;background:var(--panel)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* touch targets */
+.links a{display:inline-block;padding-block:8px}
+.chip-btn{min-height:36px}
+.seg button{padding:9px 10px}
+.cap a{display:inline-block;padding-block:7px}
+@media (max-width:700px){
+  /* phones: tables keep the columns that fit */
+  .lower th,.lower td{padding:7px 6px}
+  .lower th{letter-spacing:0;white-space:normal}
+  .lower th:first-child,.lower td:first-child{padding-left:12px}
+  .lower th:nth-child(4),.lower td:nth-child(4),.lower th:nth-child(5),.lower td:nth-child(5){display:none}
+  .lower td:first-child,.lower td:nth-child(2){white-space:normal}
+  .lower td:first-child{overflow-wrap:anywhere}
+  .lower table{font-size:.8rem}
+}
+@media (min-width:1101px){
+  /* the geostationary table fills its card instead of leaving it half empty */
+  .lower>.card{display:flex;flex-direction:column}
+  .lower .scroll.tall{flex:1 1 0;min-height:420px;max-height:none}
+}
 </style>
 </head>
 <body>
@@ -198,6 +225,7 @@ thead th{position:sticky;top:0;background:var(--panel)}
 </section>
 
 <main class="gut">
+<h1 class="sr" data-th="Comm Cockpit ติดตามดาวเทียมสื่อสาร" data-en="Comm Cockpit: communications satellite tracker">Comm Cockpit ติดตามดาวเทียมสื่อสาร</h1>
   <div class="deck">
     <section class="card">
       <header><h2 data-th="กลุ่มดาวเทียม" data-en="Constellations">กลุ่มดาวเทียม</h2><span class="mono" data-th="ติ๊กเพื่อแสดง" data-en="Tick to show">ติ๊กเพื่อแสดง</span></header>

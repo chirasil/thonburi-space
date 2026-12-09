@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>EO Cockpit — อวกาศบางมด</title>
 <meta name="description" content="ติดตามตำแหน่งดาวเทียมสำรวจโลกวงโคจรต่ำ (LEO) ที่เปิดข้อมูลและภาพถ่ายให้ใช้ฟรีแบบเรียลไทม์ พร้อมภาพถ่ายล่าสุดเหนือประเทศไทย">
+<meta property="og:type" content="website">
+<meta property="og:title" content="EO Cockpit — อวกาศบางมด">
+<meta property="og:description" content="ติดตามตำแหน่งดาวเทียมสำรวจโลกวงโคจรต่ำ (LEO) ที่เปิดข้อมูลและภาพถ่ายให้ใช้ฟรีแบบเรียลไทม์ พร้อมภาพถ่ายล่าสุดเหนือประเทศไทย">
+<meta property="og:image" content="https://chirasil.github.io/thonburi-space/images/cockpit-eo.jpg">
+<meta property="og:url" content="https://chirasil.github.io/thonburi-space/eo-cockpit.html">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -141,6 +147,22 @@ footer a{color:var(--dim)}
   .shotbox{height:340px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* touch targets */
+.links a{display:inline-block;padding-block:8px}
+.chip-btn{min-height:36px}
+.seg button{padding:9px 10px}
+.cap a{display:inline-block;padding-block:7px}
+@media (max-width:700px){
+  /* phones: tables keep the columns that fit */
+  .lower th,.lower td{padding:7px 6px}
+  .lower th{letter-spacing:0;white-space:normal}
+  .lower th:first-child,.lower td:first-child{padding-left:12px}
+  .lower th:nth-child(3),.lower td:nth-child(3),.lower th:nth-child(5),.lower td:nth-child(5){display:none}
+  .lower td:last-child{white-space:normal}
+  .imgctl select{flex:1 1 40%}
+  .imgctl input[type=date]{flex:1 1 0;min-width:0}
+}
 </style>
 </head>
 <body>
@@ -178,6 +200,7 @@ footer a{color:var(--dim)}
 </section>
 
 <main class="gut">
+<h1 class="sr" data-th="EO Cockpit ติดตามดาวเทียมสำรวจโลก" data-en="EO Cockpit: Earth-observation satellite tracker">EO Cockpit ติดตามดาวเทียมสำรวจโลก</h1>
   <div class="deck">
     <section class="card">
       <header><h2 data-th="ฝูงดาวเทียม" data-en="Fleet">ฝูงดาวเทียม</h2><span class="mono" data-th="ข้อมูลเปิด" data-en="Open data">ข้อมูลเปิด</span></header>
