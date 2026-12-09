@@ -272,8 +272,23 @@ footer small{display:block;color:var(--dim);font-size:.76rem;margin-top:8px;line
   .credit{max-width:90%}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.path,.cock{transition:none}}
+/* Latest updates as a compact strip: one row per update (tag, date, title, link) */
+.latest#latest{padding-block:26px 30px}
+#latest .sec-head{margin-bottom:12px}
+#latest .sec-head h2{font-size:1.15rem}
+.news#tsUpdates{grid-template-columns:1fr;gap:8px}
+.news#tsUpdates article,.news#tsUpdates article.lead:only-child{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:12px 18px}
+.news#tsUpdates article>*{grid-column:auto}
+.news#tsUpdates .nvid,.news#tsUpdates article>p{display:none}
+.news#tsUpdates .tag{align-self:center}
+.news#tsUpdates h3,.news#tsUpdates .lead h3{font-size:1.05rem;flex:1 1 280px;min-width:0}
+.news#tsUpdates .nmore{margin:0;padding-top:0;align-self:center}
+/* Team portraits: one tone, one framing */
+.person img{filter:grayscale(1) contrast(1.04)}
+.person img[src$="Jirawit.jpg"]{transform:scale(1.55);transform-origin:50% 27%}
 @media (max-width:900px){
   /* touch targets */
+  .brand small{letter-spacing:.06em}
   .chip-btn.burger{min-height:40px;padding-inline:14px}
   .news .nmore,.nmore{display:inline-block;padding-block:10px}
   .copy{padding:9px 12px}
