@@ -283,6 +283,7 @@ function applyLang(l){
   document.querySelectorAll('[data-th]').forEach(function(el){ var v=el.getAttribute('data-'+l); if(v!=null) el.innerHTML=v; });
   document.documentElement.lang=l;
   langBtn.textContent=l==='th'?'EN':'ไทย';
+  document.title=document.title.replace(/ — .*$/,' — '+(l==='en'?'Thonburi Space':'อวกาศบางมด'));
   try{ localStorage.setItem(KEY,l); }catch(e){}
 }
 langBtn.addEventListener('click',function(){ applyLang(lang==='th'?'en':'th'); renderAll(); });
