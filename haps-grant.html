@@ -58,6 +58,8 @@ p{margin:0}
 .brand b{display:block;font-family:var(--f-display);font-weight:600;font-size:1rem;line-height:1.15}
 .brand small{display:block;font-family:var(--f-mono);font-size:.69rem;letter-spacing:.16em;color:var(--signal);max-width:23em;line-height:1.4}
 .chip-btn{flex:none;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.08em;color:var(--ink);border:1px solid rgba(238,242,250,.3);padding:6px 11px;border-radius:6px;text-decoration:none}
+.nav-act{display:flex;gap:8px;flex:none}
+button.chip-btn{background:none;cursor:pointer;min-height:32px}
 .chip-btn:hover{border-color:var(--signal);color:var(--signal)}
 
 /* MASTHEAD */
@@ -130,8 +132,8 @@ footer .missions a{display:inline-block;padding-block:7px}
 
 <header class="nav gut">
   <div class="inner">
-    <a class="brand" href="index.html"><svg aria-hidden="true"><use href="#mark"/></svg><span><b>อวกาศบางมด</b><small>THONBURI SPACE ECONOMY AND ENGINEERING INNOVATION CENTER</small></span></a>
-    <a class="chip-btn" href="index.html">← หน้าแรก</a>
+    <a class="brand" href="index.html"><svg aria-hidden="true"><use href="#mark"/></svg><span><b data-th="อวกาศบางมด" data-en="Thonburi Space">อวกาศบางมด</b><small>THONBURI SPACE ECONOMY AND ENGINEERING INNOVATION CENTER</small></span></a>
+    <div class="nav-act"><button class="chip-btn" id="langBtn" type="button" aria-label="Switch language">EN</button><a class="chip-btn" href="index.html" data-th="← หน้าแรก" data-en="← Home">← หน้าแรก</a></div>
   </div>
 </header>
 
@@ -139,46 +141,46 @@ footer .missions a{display:inline-block;padding-block:7px}
 <article>
   <header class="mast gut">
     <div class="read">
-      <a class="crumb" href="index.html#events">อวกาศบางมด / ข่าวและกิจกรรม</a>
-      <span class="mono eyebrow">ทุนวิจัย</span>
-      <h1>ได้รับทุน บพข. พัฒนา<em>อากาศยานจำลองสถานี HAPS สัญชาติไทย</em></h1>
-      <p class="sub">โครงการ “อากาศยานไร้คนขับเพื่อการจำลองสถานีเครือข่ายการสื่อสารระดับสูง”</p>
-      <p class="by">อวกาศบางมด · ศูนย์ CISS มจธ. · <time datetime="2026-06-06">6 มิ.ย. 2569</time></p>
+      <a class="crumb" href="index.html#events" data-th="อวกาศบางมด / ข่าวและกิจกรรม" data-en="Thonburi Space / News and events">อวกาศบางมด / ข่าวและกิจกรรม</a>
+      <span class="mono eyebrow" data-th="ทุนวิจัย" data-en="Research grant">ทุนวิจัย</span>
+      <h1 data-th="ได้รับทุน บพข. พัฒนา&lt;em&gt;อากาศยานจำลองสถานี HAPS สัญชาติไทย&lt;/em&gt;" data-en="PMUC funding to develop a &lt;em&gt;Thai-built HAPS simulator UAV&lt;/em&gt;">ได้รับทุน บพข. พัฒนา<em>อากาศยานจำลองสถานี HAPS สัญชาติไทย</em></h1>
+      <p class="sub" data-th="โครงการ “อากาศยานไร้คนขับเพื่อการจำลองสถานีเครือข่ายการสื่อสารระดับสูง”" data-en="Project “An Unmanned Aerial Vehicle for Simulation of High Altitude Platform Stations Communication Networks”">โครงการ “อากาศยานไร้คนขับเพื่อการจำลองสถานีเครือข่ายการสื่อสารระดับสูง”</p>
+      <p class="by" data-th="อวกาศบางมด · ศูนย์ CISS มจธ. · &lt;time datetime=&quot;2026-06-06&quot;&gt;6 มิ.ย. 2569&lt;/time&gt;" data-en="Thonburi Space · CISS, KMUTT · &lt;time datetime=&quot;2026-06-06&quot;&gt;6 Jun 2026&lt;/time&gt;">อวกาศบางมด · ศูนย์ CISS มจธ. · <time datetime="2026-06-06">6 มิ.ย. 2569</time></p>
     </div>
     <figure><video controls preload="none" playsinline poster="https://chirasil.github.io/CISS/media/haps-clip.jpg"><source src="https://chirasil.github.io/CISS/media/haps-clip.mp4" type="video/mp4"></video></figure>
   </header>
 
   <div class="body gut">
-    <p class="cap">ภาพประกอบสร้างด้วย AI ไม่ใช่ภาพเหตุการณ์จริง</p>
+    <p class="cap" data-th="ภาพประกอบสร้างด้วย AI ไม่ใช่ภาพเหตุการณ์จริง" data-en="AI-generated illustration, not footage of a real event">ภาพประกอบสร้างด้วย AI ไม่ใช่ภาพเหตุการณ์จริง</p>
     <div class="read">
-      <p class="lede">ศูนย์ CISS มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าธนบุรี (มจธ.) ร่วมกับบริษัท อินโนว่า เทเลคอมมิวนิเคชั่น จำกัด ในกลุ่มบริษัท เอแอลที เทเลคอม จำกัด (มหาชน) พัฒนาต้นแบบอากาศยานไร้คนขับ (UAV) ที่บินได้สูงจากพื้นดินไม่ต่ำกว่า 0.8 กิโลเมตร เพื่อใช้จำลองการทำงานของสถานีเครือข่ายการสื่อสารระดับสูง (High Altitude Platform Stations: HAPS) โดยระบบสื่อสารบนอากาศยานต้องรับส่งสัญญาณได้ในระยะไม่ต่ำกว่า 5 กิโลเมตร</p>
+      <p class="lede" data-th="ศูนย์ CISS มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าธนบุรี (มจธ.) ร่วมกับบริษัท อินโนว่า เทเลคอมมิวนิเคชั่น จำกัด ในกลุ่มบริษัท เอแอลที เทเลคอม จำกัด (มหาชน) พัฒนาต้นแบบอากาศยานไร้คนขับ (UAV) ที่บินได้สูงจากพื้นดินไม่ต่ำกว่า 0.8 กิโลเมตร เพื่อใช้จำลองการทำงานของสถานีเครือข่ายการสื่อสารระดับสูง (High Altitude Platform Stations: HAPS) โดยระบบสื่อสารบนอากาศยานต้องรับส่งสัญญาณได้ในระยะไม่ต่ำกว่า 5 กิโลเมตร โครงการได้รับทุนสนับสนุนจากหน่วยบริหารและจัดการทุนด้านการเพิ่มความสามารถในการแข่งขันของประเทศ (บพข.)" data-en="CISS at King Mongkut’s University of Technology Thonburi (KMUTT), with Innova Telecommunication Co., Ltd., an ALT Telecom Public Company Limited group company, is developing a prototype uncrewed aerial vehicle (UAV) that flies at least 0.8 km above ground to simulate a High Altitude Platform Station (HAPS). Its onboard communication system must send and receive signals over at least 5 km. The project is funded by the Program Management Unit for Competitiveness (PMUC).">ศูนย์ CISS มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าธนบุรี (มจธ.) ร่วมกับบริษัท อินโนว่า เทเลคอมมิวนิเคชั่น จำกัด ในกลุ่มบริษัท เอแอลที เทเลคอม จำกัด (มหาชน) พัฒนาต้นแบบอากาศยานไร้คนขับ (UAV) ที่บินได้สูงจากพื้นดินไม่ต่ำกว่า 0.8 กิโลเมตร เพื่อใช้จำลองการทำงานของสถานีเครือข่ายการสื่อสารระดับสูง (High Altitude Platform Stations: HAPS) โดยระบบสื่อสารบนอากาศยานต้องรับส่งสัญญาณได้ในระยะไม่ต่ำกว่า 5 กิโลเมตร โครงการได้รับทุนสนับสนุนจากหน่วยบริหารและจัดการทุนด้านการเพิ่มความสามารถในการแข่งขันของประเทศ (บพข.)</p>
 
-      <h2>ทำไมต้องจำลอง HAPS</h2>
-      <p>HAPS เป็นสถานีสื่อสารที่ลอยอยู่เหนือพื้นดิน ช่วยเสริมโครงข่ายภาคพื้นดินและดาวเทียม แต่การทดลองด้วยบอลลูน เครื่องบินพลังงานแสงอาทิตย์ หรือดาวเทียม มีต้นทุนสูงมาก โครงการจึงใช้อากาศยานไร้คนขับเป็น “HAPS Simulator” เพื่อทดสอบและปรับปรุงเทคโนโลยีสื่อสารในสภาพแวดล้อมจริงด้วยงบประมาณที่เหมาะกับบริบทของประเทศไทย</p>
-      <p>โจทย์ที่โครงการมุ่งตอบ ได้แก่ พื้นที่ห่างไกล ชายแดน และพื้นที่เกษตรที่โครงข่ายยังเข้าไม่ถึง การสื่อสารสำรองเมื่อเกิดภัยพิบัติ และการลดการพึ่งพาเทคโนโลยีนำเข้า</p>
+      <h2 data-th="ทำไมต้องจำลอง HAPS" data-en="Why simulate a HAPS">ทำไมต้องจำลอง HAPS</h2>
+      <p data-th="HAPS เป็นสถานีสื่อสารที่ลอยอยู่เหนือพื้นดิน ช่วยเสริมโครงข่ายภาคพื้นดินและดาวเทียม แต่การทดลองด้วยบอลลูน เครื่องบินพลังงานแสงอาทิตย์ หรือดาวเทียม มีต้นทุนสูงมาก โครงการจึงใช้อากาศยานไร้คนขับเป็น “HAPS Simulator” เพื่อทดสอบและปรับปรุงเทคโนโลยีสื่อสารในสภาพแวดล้อมจริงด้วยงบประมาณที่เหมาะกับบริบทของประเทศไทย" data-en="A HAPS is a communication station that stays aloft above the ground and complements terrestrial and satellite networks. Experiments with balloons, solar aircraft or satellites cost a great deal, so the project uses a UAV as a “HAPS simulator” to test and improve communication technology in real conditions on a budget that suits Thailand.">HAPS เป็นสถานีสื่อสารที่ลอยอยู่เหนือพื้นดิน ช่วยเสริมโครงข่ายภาคพื้นดินและดาวเทียม แต่การทดลองด้วยบอลลูน เครื่องบินพลังงานแสงอาทิตย์ หรือดาวเทียม มีต้นทุนสูงมาก โครงการจึงใช้อากาศยานไร้คนขับเป็น “HAPS Simulator” เพื่อทดสอบและปรับปรุงเทคโนโลยีสื่อสารในสภาพแวดล้อมจริงด้วยงบประมาณที่เหมาะกับบริบทของประเทศไทย</p>
+      <p data-th="โจทย์ที่โครงการมุ่งตอบ ได้แก่ พื้นที่ห่างไกล ชายแดน และพื้นที่เกษตรที่โครงข่ายยังเข้าไม่ถึง การสื่อสารสำรองเมื่อเกิดภัยพิบัติ และการลดการพึ่งพาเทคโนโลยีนำเข้า" data-en="The project addresses remote, border and farming areas that networks do not yet reach, backup communication during disasters, and less reliance on imported technology.">โจทย์ที่โครงการมุ่งตอบ ได้แก่ พื้นที่ห่างไกล ชายแดน และพื้นที่เกษตรที่โครงข่ายยังเข้าไม่ถึง การสื่อสารสำรองเมื่อเกิดภัยพิบัติ และการลดการพึ่งพาเทคโนโลยีนำเข้า</p>
 
-      <h2>ระบบที่พัฒนา</h2>
+      <h2 data-th="ระบบที่พัฒนา" data-en="What is being built">ระบบที่พัฒนา</h2>
       <ol class="pts">
-        <li><h3>อากาศยานไร้คนขับสมรรถนะสูง</h3><p>อากาศยานน้ำหนักเบา โครงสร้างวัสดุคอมโพสิต ขับเคลื่อนด้วยเครื่องยนต์กังหันก๊าซหรือมอเตอร์ไฟฟ้าที่ทีมวิจัยพัฒนาเอง พร้อมระบบควบคุมการบินอัตโนมัติแบบ Waypoint Navigation</p></li>
-        <li><h3>ชุดอุปกรณ์สื่อสารหลายโปรโตคอล</h3><p>รองรับหลายโปรโตคอลและหลายย่านความถี่ในชุดเดียว ประกอบด้วยระบบสั่งการและรับข้อมูลการบินย่าน UHF/5.8 GHz ระบบรับสัญญาณ IoT มาตรฐาน LoRaWAN ย่าน 920–925 MHz วิทยุกำหนดด้วยซอฟต์แวร์ (SDR) และกล้อง PTZ ถ่ายทอดภาพแบบเวลาจริง</p></li>
+        <li><h3 data-th="อากาศยานไร้คนขับสมรรถนะสูง" data-en="High-performance UAV">อากาศยานไร้คนขับสมรรถนะสูง</h3><p data-th="อากาศยานน้ำหนักเบา โครงสร้างวัสดุคอมโพสิต ขับเคลื่อนด้วยเครื่องยนต์กังหันก๊าซหรือมอเตอร์ไฟฟ้าที่ทีมวิจัยพัฒนาเอง พร้อมระบบควบคุมการบินอัตโนมัติแบบ Waypoint Navigation" data-en="A lightweight aircraft with a composite structure, driven by a gas turbine engine or an electric motor developed by the research team, with automatic waypoint-navigation flight control.">อากาศยานน้ำหนักเบา โครงสร้างวัสดุคอมโพสิต ขับเคลื่อนด้วยเครื่องยนต์กังหันก๊าซหรือมอเตอร์ไฟฟ้าที่ทีมวิจัยพัฒนาเอง พร้อมระบบควบคุมการบินอัตโนมัติแบบ Waypoint Navigation</p></li>
+        <li><h3 data-th="ชุดอุปกรณ์สื่อสารหลายโปรโตคอล" data-en="Multi-protocol communication payload">ชุดอุปกรณ์สื่อสารหลายโปรโตคอล</h3><p data-th="รองรับหลายโปรโตคอลและหลายย่านความถี่ในชุดเดียว ประกอบด้วยระบบสั่งการและรับข้อมูลการบินย่าน UHF/5.8 GHz ระบบรับสัญญาณ IoT มาตรฐาน LoRaWAN ย่าน 920–925 MHz วิทยุกำหนดด้วยซอฟต์แวร์ (SDR) และกล้อง PTZ ถ่ายทอดภาพแบบเวลาจริง" data-en="One payload handles several protocols and bands: telecommand and telemetry at UHF/5.8 GHz, a LoRaWAN IoT receiver at 920–925 MHz, a software-defined radio (SDR) and a PTZ camera that relays video in real time.">รองรับหลายโปรโตคอลและหลายย่านความถี่ในชุดเดียว ประกอบด้วยระบบสั่งการและรับข้อมูลการบินย่าน UHF/5.8 GHz ระบบรับสัญญาณ IoT มาตรฐาน LoRaWAN ย่าน 920–925 MHz วิทยุกำหนดด้วยซอฟต์แวร์ (SDR) และกล้อง PTZ ถ่ายทอดภาพแบบเวลาจริง</p></li>
       </ol>
 
-      <h2>แผนงานและเป้าหมาย</h2>
-      <p>โครงการมีระยะเวลา 12 เดือน เริ่มจากระดับความพร้อมของเทคโนโลยี TRL 4 และตั้งเป้าได้ต้นแบบที่ผ่านการทดสอบในสนามจริงระดับ TRL 7 งานเรียงจากการออกแบบระบบ การสร้างโครงสร้างอากาศยาน การพัฒนาระบบขับเคลื่อนและควบคุมการบิน การทดสอบระบบย่อยและการรวมระบบ ไปจนถึงการทดสอบภาคพื้น การทดสอบบิน และการสาธิตในสภาพแวดล้อมจริง</p>
+      <h2 data-th="แผนงานและเป้าหมาย" data-en="Plan and targets">แผนงานและเป้าหมาย</h2>
+      <p data-th="โครงการมีระยะเวลา 12 เดือน เริ่มจากระดับความพร้อมของเทคโนโลยี TRL 4 และตั้งเป้าได้ต้นแบบที่ผ่านการทดสอบในสนามจริงระดับ TRL 7 งานเรียงจากการออกแบบระบบ การสร้างโครงสร้างอากาศยาน การพัฒนาระบบขับเคลื่อนและควบคุมการบิน การทดสอบระบบย่อยและการรวมระบบ ไปจนถึงการทดสอบภาคพื้น การทดสอบบิน และการสาธิตในสภาพแวดล้อมจริง" data-en="The project runs for 12 months. It starts at technology readiness level TRL 4 and aims for a field-tested prototype at TRL 7. Work proceeds from system design, airframe construction, and propulsion and flight-control development, through subsystem tests and integration, to ground tests, flight tests and a demonstration in real conditions.">โครงการมีระยะเวลา 12 เดือน เริ่มจากระดับความพร้อมของเทคโนโลยี TRL 4 และตั้งเป้าได้ต้นแบบที่ผ่านการทดสอบในสนามจริงระดับ TRL 7 งานเรียงจากการออกแบบระบบ การสร้างโครงสร้างอากาศยาน การพัฒนาระบบขับเคลื่อนและควบคุมการบิน การทดสอบระบบย่อยและการรวมระบบ ไปจนถึงการทดสอบภาคพื้น การทดสอบบิน และการสาธิตในสภาพแวดล้อมจริง</p>
 
-      <h2>ทีมงานและการต่อยอด</h2>
-      <p>คณะผู้วิจัยมี 6 คน จาก มจธ. และกลุ่มเอแอลที เทเลคอม โดยมี ผศ. ดร.จิรศิลป์ จยาวรรณ เป็นหัวหน้าโครงการ ครอบคลุมวิศวกรรมอากาศยาน วิศวกรรมโทรคมนาคม และวิศวกรรมระบบควบคุมและอิเล็กทรอนิกส์</p>
-      <p>เมื่อสิ้นสุดโครงการ บริษัท อินโนว่า เทเลคอมมิวนิเคชั่น จะรับถ่ายทอดเทคโนโลยีและนำต้นแบบไปพัฒนาเป็นผลิตภัณฑ์สำหรับงานโทรคมนาคม ความมั่นคง และ IoT ภายใน 2–3 ปี โครงการยังมุ่งสร้างองค์ความรู้และกำลังคนด้าน UAV-HAPS ของประเทศ</p>
+      <h2 data-th="ทีมงานและการต่อยอด" data-en="Team and next steps">ทีมงานและการต่อยอด</h2>
+      <p data-th="คณะผู้วิจัยมี 6 คน จาก มจธ. และกลุ่มเอแอลที เทเลคอม โดยมี ผศ. ดร.จิรศิลป์ จยาวรรณ เป็นหัวหน้าโครงการ ครอบคลุมวิศวกรรมอากาศยาน วิศวกรรมโทรคมนาคม และวิศวกรรมระบบควบคุมและอิเล็กทรอนิกส์" data-en="The research team has six members from KMUTT and the ALT Telecom group, led by Asst. Prof. Dr. Chirasil Chayawan, covering aerospace engineering, telecommunication engineering, and control and electronics engineering.">คณะผู้วิจัยมี 6 คน จาก มจธ. และกลุ่มเอแอลที เทเลคอม โดยมี ผศ. ดร.จิรศิลป์ จยาวรรณ เป็นหัวหน้าโครงการ ครอบคลุมวิศวกรรมอากาศยาน วิศวกรรมโทรคมนาคม และวิศวกรรมระบบควบคุมและอิเล็กทรอนิกส์</p>
+      <p data-th="เมื่อสิ้นสุดโครงการ บริษัท อินโนว่า เทเลคอมมิวนิเคชั่น จะรับถ่ายทอดเทคโนโลยีและนำต้นแบบไปพัฒนาเป็นผลิตภัณฑ์สำหรับงานโทรคมนาคม ความมั่นคง และ IoT ภายใน 2–3 ปี โครงการยังมุ่งสร้างองค์ความรู้และกำลังคนด้าน UAV-HAPS ของประเทศ" data-en="When the project ends, Innova Telecommunication will take over the technology and develop the prototype into products for telecommunications, security and IoT within 2–3 years. The project also aims to build national know-how and people in UAV-HAPS.">เมื่อสิ้นสุดโครงการ บริษัท อินโนว่า เทเลคอมมิวนิเคชั่น จะรับถ่ายทอดเทคโนโลยีและนำต้นแบบไปพัฒนาเป็นผลิตภัณฑ์สำหรับงานโทรคมนาคม ความมั่นคง และ IoT ภายใน 2–3 ปี โครงการยังมุ่งสร้างองค์ความรู้และกำลังคนด้าน UAV-HAPS ของประเทศ</p>
     </div>
   </div>
 
   <section class="sources gut" id="more">
     <div class="read">
-      <h2>อ่านเพิ่มเติม</h2>
+      <h2 data-th="อ่านเพิ่มเติม" data-en="Further reading">อ่านเพิ่มเติม</h2>
       <ol>
-        <li><a href="haps.html">รู้จัก HAPS: เสาสัญญาณบนฟ้า สูง 20 กิโลเมตร</a></li>
+        <li><a href="haps.html" data-th="รู้จัก HAPS: เสาสัญญาณบนฟ้า สูง 20 กิโลเมตร" data-en="About HAPS: a cell tower in the sky, 20 km up">รู้จัก HAPS: เสาสัญญาณบนฟ้า สูง 20 กิโลเมตร</a></li>
       </ol>
-      <a class="back" href="index.html#events">← กลับไปข่าวและกิจกรรม</a>
+      <a class="back" href="index.html#events" data-th="← กลับไปข่าวและกิจกรรม" data-en="← Back to news and events">← กลับไปข่าวและกิจกรรม</a>
     </div>
   </section>
 </article>
@@ -187,16 +189,34 @@ footer .missions a{display:inline-block;padding-block:7px}
 <footer class="gut">
   <div class="inner">
     <div>
-      <a class="brand" href="index.html"><svg aria-hidden="true"><use href="#mark"/></svg><span><b>อวกาศบางมด</b><small>THONBURI SPACE ECONOMY AND ENGINEERING INNOVATION CENTER</small></span></a>
+      <a class="brand" href="index.html"><svg aria-hidden="true"><use href="#mark"/></svg><span><b data-th="อวกาศบางมด" data-en="Thonburi Space">อวกาศบางมด</b><small>THONBURI SPACE ECONOMY AND ENGINEERING INNOVATION CENTER</small></span></a>
       <small>© 2025–2026 Thonburi Space Economy and Engineering Innovation Center · CISS · KMUTT</small>
     </div>
     <nav class="missions" aria-label="CISS missions">
       <a href="https://chirasil.github.io/CISS/" target="_blank" rel="noopener">CISS Hub</a>
-      <a href="index.html">01 อวกาศ</a>
-      <a href="https://chirasil.github.io/CISS/ciss" target="_blank" rel="noopener">02 คุณวุฒิวิชาชีพ</a>
-      <a href="https://chirasil.github.io/CISS/digital" target="_blank" rel="noopener">03 ดิจิทัลและการสื่อสาร</a>
+      <a href="index.html" data-th="01 อวกาศ" data-en="01 Space">01 อวกาศ</a>
+      <a href="https://chirasil.github.io/CISS/ciss" target="_blank" rel="noopener" data-th="02 คุณวุฒิวิชาชีพ" data-en="02 Professional Qualification">02 คุณวุฒิวิชาชีพ</a>
+      <a href="https://chirasil.github.io/CISS/digital" target="_blank" rel="noopener" data-th="03 ดิจิทัลและการสื่อสาร" data-en="03 Digital &amp; Communications">03 ดิจิทัลและการสื่อสาร</a>
     </nav>
   </div>
 </footer>
+<script>
+/* Language switch: same key and behaviour as the other pages of the site. */
+(function(){
+  var KEY='ts-lang', lang='th';
+  try{ lang=localStorage.getItem(KEY)||'th'; }catch(e){}
+  var btn=document.getElementById('langBtn');
+  var TITLE={th:'ได้รับทุน บพข. พัฒนาอากาศยานจำลองสถานี HAPS สัญชาติไทย — อวกาศบางมด',en:'PMUC funding for a Thai-built HAPS simulator UAV — Thonburi Space'};
+  function apply(l){
+    lang=l;
+    document.querySelectorAll('[data-th]').forEach(function(el){ var v=el.getAttribute('data-'+l); if(v!=null) el.innerHTML=v; });
+    document.documentElement.lang=l; btn.textContent=l==='th'?'EN':'ไทย';
+    document.title=TITLE[l];
+    try{ localStorage.setItem(KEY,l); }catch(e){}
+  }
+  btn.addEventListener('click',function(){ apply(lang==='th'?'en':'th'); });
+  if(lang!=='th') apply(lang);
+})();
+</script>
 </body>
 </html>
