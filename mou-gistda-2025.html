@@ -115,6 +115,8 @@ footer .missions a:hover{color:var(--signal)}
   .pts li{grid-template-columns:1fr;padding:18px}
   .pts li::before{grid-row:auto;padding-top:0}
 }
+.nav-act{display:flex;gap:8px;flex:none}
+button.chip-btn{background:none;cursor:pointer;min-height:32px}
 /* touch targets */
 .crumb{display:inline-block;padding-block:9px}
 article ol li a{display:inline-block;padding-block:6px}
@@ -135,8 +137,8 @@ footer .missions a{display:inline-block;padding-block:7px}
 
 <header class="nav gut">
   <div class="inner">
-    <a class="brand" href="index.html"><svg aria-hidden="true"><use href="#mark"/></svg><span><b>อวกาศบางมด</b><small>THONBURI SPACE ECONOMY AND ENGINEERING INNOVATION CENTER</small></span></a>
-    <a class="chip-btn" href="index.html">← หน้าแรก</a>
+    <a class="brand" href="index.html"><svg aria-hidden="true"><use href="#mark"/></svg><span><b data-th="อวกาศบางมด" data-en="Thonburi Space">อวกาศบางมด</b><small>THONBURI SPACE ECONOMY AND ENGINEERING INNOVATION CENTER</small></span></a>
+    <div class="nav-act"><button class="chip-btn" id="langBtn" type="button" aria-label="Switch language">EN</button><a class="chip-btn" href="index.html" data-th="← หน้าแรก" data-en="← Home">← หน้าแรก</a></div>
   </div>
 </header>
 
@@ -144,49 +146,49 @@ footer .missions a{display:inline-block;padding-block:7px}
 <article>
   <header class="mast gut">
     <div class="read">
-      <a class="crumb" href="index.html#events">อวกาศบางมด / ข่าวและกิจกรรม</a>
-      <span class="mono eyebrow">ความร่วมมือ</span>
-      <h1>มจธ. ลงนาม MOU กับ GISTDA ร่วมพัฒนา<em>เทคโนโลยีอวกาศและภูมิสารสนเทศ</em></h1>
-      <p class="sub">บันทึกข้อตกลงความเข้าใจระยะ 5 ปี ตั้งแต่ 17 ตุลาคม 2568 ถึง 17 ตุลาคม 2573</p>
-      <p class="by">อวกาศบางมด · ศูนย์ CISS มจธ. · <time datetime="2025-10-17">17 ต.ค. 2568</time></p>
+      <a class="crumb" href="index.html#events" data-th="อวกาศบางมด / ข่าวและกิจกรรม" data-en="Thonburi Space / News and events">อวกาศบางมด / ข่าวและกิจกรรม</a>
+      <span class="mono eyebrow" data-th="ความร่วมมือ" data-en="Partnership">ความร่วมมือ</span>
+      <h1 data-th="มจธ. ลงนาม MOU กับ GISTDA ร่วมพัฒนา&lt;em&gt;เทคโนโลยีอวกาศและภูมิสารสนเทศ&lt;/em&gt;" data-en="KMUTT signs an MOU with GISTDA to develop &lt;em&gt;space technology and geo-informatics&lt;/em&gt;">มจธ. ลงนาม MOU กับ GISTDA ร่วมพัฒนา<em>เทคโนโลยีอวกาศและภูมิสารสนเทศ</em></h1>
+      <p class="sub" data-th="บันทึกข้อตกลงความเข้าใจระยะ 5 ปี ตั้งแต่ 17 ตุลาคม 2568 ถึง 17 ตุลาคม 2573" data-en="A five-year memorandum of understanding, from 17 October 2025 to 17 October 2030">บันทึกข้อตกลงความเข้าใจระยะ 5 ปี ตั้งแต่ 17 ตุลาคม 2568 ถึง 17 ตุลาคม 2573</p>
+      <p class="by" data-th="อวกาศบางมด · ศูนย์ CISS มจธ. · &lt;time datetime=&quot;2025-10-17&quot;&gt;17 ต.ค. 2568&lt;/time&gt;" data-en="Thonburi Space · CISS, KMUTT · &lt;time datetime=&quot;2025-10-17&quot;&gt;17 Oct 2025&lt;/time&gt;">อวกาศบางมด · ศูนย์ CISS มจธ. · <time datetime="2025-10-17">17 ต.ค. 2568</time></p>
     </div>
-    <figure><img src="images/mou-gistda-2025-1.jpg" width="1600" height="1066" alt="อธิการบดี มจธ. และผู้อำนวยการ GISTDA แลกเปลี่ยนบันทึกข้อตกลงความเข้าใจ"></figure>
+    <figure><img src="images/mou-gistda-2025-1.jpg" width="1600" height="1066" alt="อธิการบดี มจธ. และผู้อำนวยการ GISTDA แลกเปลี่ยนบันทึกข้อตกลงความเข้าใจ" data-alt-th="อธิการบดี มจธ. และผู้อำนวยการ GISTDA แลกเปลี่ยนบันทึกข้อตกลงความเข้าใจ" data-alt-en="The KMUTT President and the GISTDA Executive Director exchange the memorandum of understanding"></figure>
   </header>
 
   <div class="body gut">
-    <p class="cap">รองศาสตราจารย์ ดร.สุวิทย์ แซ่เตีย อธิการบดี มจธ. (ซ้าย) และ ดร.ปกรณ์ อาภาพันธุ์ ผู้อำนวยการ GISTDA (ขวา) ในพิธีลงนาม</p>
+    <p class="cap" data-th="รองศาสตราจารย์ ดร.สุวิทย์ แซ่เตีย อธิการบดี มจธ. (ซ้าย) และ ดร.ปกรณ์ อาภาพันธุ์ ผู้อำนวยการ GISTDA (ขวา) ในพิธีลงนาม" data-en="Assoc. Prof. Dr. Suvit Tia, President of KMUTT (left), and Dr. Pakorn Apaphant, Executive Director of GISTDA (right), at the signing ceremony">รองศาสตราจารย์ ดร.สุวิทย์ แซ่เตีย อธิการบดี มจธ. (ซ้าย) และ ดร.ปกรณ์ อาภาพันธุ์ ผู้อำนวยการ GISTDA (ขวา) ในพิธีลงนาม</p>
     <div class="read">
-      <p class="lede">มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าธนบุรี (มจธ.) โดย รองศาสตราจารย์ ดร.สุวิทย์ แซ่เตีย อธิการบดี และสำนักงานพัฒนาเทคโนโลยีอวกาศและภูมิสารสนเทศ (องค์การมหาชน) หรือ GISTDA โดย ดร.ปกรณ์ อาภาพันธุ์ ผู้อำนวยการ ลงนามบันทึกข้อตกลงความเข้าใจว่าด้วยความร่วมมือทางวิชาการและการส่งเสริมการใช้ประโยชน์ด้านเทคโนโลยีอวกาศและภูมิสารสนเทศ เมื่อวันที่ 17 ตุลาคม 2568 มีระยะเวลา 5 ปี ถึงวันที่ 17 ตุลาคม 2573</p>
+      <p class="lede" data-th="มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าธนบุรี (มจธ.) โดย รองศาสตราจารย์ ดร.สุวิทย์ แซ่เตีย อธิการบดี และสำนักงานพัฒนาเทคโนโลยีอวกาศและภูมิสารสนเทศ (องค์การมหาชน) หรือ GISTDA โดย ดร.ปกรณ์ อาภาพันธุ์ ผู้อำนวยการ ลงนามบันทึกข้อตกลงความเข้าใจว่าด้วยความร่วมมือทางวิชาการและการส่งเสริมการใช้ประโยชน์ด้านเทคโนโลยีอวกาศและภูมิสารสนเทศ เมื่อวันที่ 17 ตุลาคม 2568 มีระยะเวลา 5 ปี ถึงวันที่ 17 ตุลาคม 2573" data-en="King Mongkut&#x27;s University of Technology Thonburi (KMUTT), represented by its President, Assoc. Prof. Dr. Suvit Tia, and the Geo-Informatics and Space Technology Development Agency (Public Organization), or GISTDA, represented by its Executive Director, Dr. Pakorn Apaphant, signed a memorandum of understanding on academic cooperation and promoting the use of space technology and geo-informatics on 17 October 2025. It runs for five years, until 17 October 2030.">มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าธนบุรี (มจธ.) โดย รองศาสตราจารย์ ดร.สุวิทย์ แซ่เตีย อธิการบดี และสำนักงานพัฒนาเทคโนโลยีอวกาศและภูมิสารสนเทศ (องค์การมหาชน) หรือ GISTDA โดย ดร.ปกรณ์ อาภาพันธุ์ ผู้อำนวยการ ลงนามบันทึกข้อตกลงความเข้าใจว่าด้วยความร่วมมือทางวิชาการและการส่งเสริมการใช้ประโยชน์ด้านเทคโนโลยีอวกาศและภูมิสารสนเทศ เมื่อวันที่ 17 ตุลาคม 2568 มีระยะเวลา 5 ปี ถึงวันที่ 17 ตุลาคม 2573</p>
 
-      <h2>เป้าหมายของความร่วมมือ</h2>
-      <p>บันทึกข้อตกลงมุ่งกระชับความร่วมมือทางวิชาการระหว่างสองหน่วยงาน ทั้งการศึกษา วิจัย พัฒนา และบริการวิชาการด้านเทคโนโลยีอวกาศและภูมิสารสนเทศ การถ่ายทอดและแลกเปลี่ยนองค์ความรู้และบุคลากร เพื่อเสริมขีดความสามารถของนักศึกษา อาจารย์ และนักวิจัย รวมถึงการส่งเสริมให้หน่วยงานภาครัฐและเอกชนนำเทคโนโลยีอวกาศและภูมิสารสนเทศไปใช้ประโยชน์</p>
+      <h2 data-th="เป้าหมายของความร่วมมือ" data-en="Aims of the cooperation">เป้าหมายของความร่วมมือ</h2>
+      <p data-th="บันทึกข้อตกลงมุ่งกระชับความร่วมมือทางวิชาการระหว่างสองหน่วยงาน ทั้งการศึกษา วิจัย พัฒนา และบริการวิชาการด้านเทคโนโลยีอวกาศและภูมิสารสนเทศ การถ่ายทอดและแลกเปลี่ยนองค์ความรู้และบุคลากร เพื่อเสริมขีดความสามารถของนักศึกษา อาจารย์ และนักวิจัย รวมถึงการส่งเสริมให้หน่วยงานภาครัฐและเอกชนนำเทคโนโลยีอวกาศและภูมิสารสนเทศไปใช้ประโยชน์" data-en="The memorandum aims to strengthen academic cooperation between the two organisations in education, research, development and academic services in space technology and geo-informatics. It covers the transfer and exchange of knowledge and personnel to build the capability of students, lecturers and researchers, and encourages public and private organisations to make use of space technology and geo-informatics.">บันทึกข้อตกลงมุ่งกระชับความร่วมมือทางวิชาการระหว่างสองหน่วยงาน ทั้งการศึกษา วิจัย พัฒนา และบริการวิชาการด้านเทคโนโลยีอวกาศและภูมิสารสนเทศ การถ่ายทอดและแลกเปลี่ยนองค์ความรู้และบุคลากร เพื่อเสริมขีดความสามารถของนักศึกษา อาจารย์ และนักวิจัย รวมถึงการส่งเสริมให้หน่วยงานภาครัฐและเอกชนนำเทคโนโลยีอวกาศและภูมิสารสนเทศไปใช้ประโยชน์</p>
 
-      <h2>ขอบเขตความร่วมมือ</h2>
-      <p>ทั้งสองฝ่ายจะร่วมกันพัฒนาหลักสูตร จัดการเรียนการสอน ถ่ายทอดเทคโนโลยี และแลกเปลี่ยนบุคลากร ร่วมวิจัยและสร้างนวัตกรรม แลกเปลี่ยนข้อมูล และใช้ทรัพยากรและโครงสร้างพื้นฐานทางวิทยาศาสตร์และเทคโนโลยีร่วมกัน ในด้านต่าง ๆ เช่น การพัฒนากำลังคน เศรษฐกิจอวกาศ ปัญญาประดิษฐ์ภูมิสารสนเทศ วิทยาศาสตร์ข้อมูล หุ่นยนต์สำรวจอวกาศ และวิศวกรรมการผลิตชิ้นส่วนยานยนต์และอากาศยานสมัยใหม่</p>
-      <p>ความร่วมมือยังครอบคลุมการวิจัยขั้นแนวหน้าด้านระบบโลกและอวกาศ (Earth Space System Frontier Research) ข้อตกลงอาร์เทมิส (The Artemis Accords) และนโยบายวิทยาศาสตร์ เทคโนโลยี และนวัตกรรมที่เกี่ยวข้องกับอวกาศ โดยทั้งสองฝ่ายจะประชุมติดตามความก้าวหน้าร่วมกันอย่างน้อยปีละหนึ่งครั้ง</p>
+      <h2 data-th="ขอบเขตความร่วมมือ" data-en="Scope of the cooperation">ขอบเขตความร่วมมือ</h2>
+      <p data-th="ทั้งสองฝ่ายจะร่วมกันพัฒนาหลักสูตร จัดการเรียนการสอน ถ่ายทอดเทคโนโลยี และแลกเปลี่ยนบุคลากร ร่วมวิจัยและสร้างนวัตกรรม แลกเปลี่ยนข้อมูล และใช้ทรัพยากรและโครงสร้างพื้นฐานทางวิทยาศาสตร์และเทคโนโลยีร่วมกัน ในด้านต่าง ๆ เช่น การพัฒนากำลังคน เศรษฐกิจอวกาศ ปัญญาประดิษฐ์ภูมิสารสนเทศ วิทยาศาสตร์ข้อมูล หุ่นยนต์สำรวจอวกาศ และวิศวกรรมการผลิตชิ้นส่วนยานยนต์และอากาศยานสมัยใหม่" data-en="The two parties will jointly develop curricula, teach, transfer technology and exchange personnel; carry out joint research and innovation; exchange data; and share science and technology resources and infrastructure. The fields include workforce development, the space economy, geospatial artificial intelligence, data science, space exploration robotics, and manufacturing engineering for modern automotive and aircraft parts.">ทั้งสองฝ่ายจะร่วมกันพัฒนาหลักสูตร จัดการเรียนการสอน ถ่ายทอดเทคโนโลยี และแลกเปลี่ยนบุคลากร ร่วมวิจัยและสร้างนวัตกรรม แลกเปลี่ยนข้อมูล และใช้ทรัพยากรและโครงสร้างพื้นฐานทางวิทยาศาสตร์และเทคโนโลยีร่วมกัน ในด้านต่าง ๆ เช่น การพัฒนากำลังคน เศรษฐกิจอวกาศ ปัญญาประดิษฐ์ภูมิสารสนเทศ วิทยาศาสตร์ข้อมูล หุ่นยนต์สำรวจอวกาศ และวิศวกรรมการผลิตชิ้นส่วนยานยนต์และอากาศยานสมัยใหม่</p>
+      <p data-th="ความร่วมมือยังครอบคลุมการวิจัยขั้นแนวหน้าด้านระบบโลกและอวกาศ (Earth Space System Frontier Research) ข้อตกลงอาร์เทมิส (The Artemis Accords) และนโยบายวิทยาศาสตร์ เทคโนโลยี และนวัตกรรมที่เกี่ยวข้องกับอวกาศ โดยทั้งสองฝ่ายจะประชุมติดตามความก้าวหน้าร่วมกันอย่างน้อยปีละหนึ่งครั้ง" data-en="The cooperation also covers Earth Space System Frontier Research, the Artemis Accords, and space-related science, technology and innovation policy. The two parties will meet to review progress at least once a year.">ความร่วมมือยังครอบคลุมการวิจัยขั้นแนวหน้าด้านระบบโลกและอวกาศ (Earth Space System Frontier Research) ข้อตกลงอาร์เทมิส (The Artemis Accords) และนโยบายวิทยาศาสตร์ เทคโนโลยี และนวัตกรรมที่เกี่ยวข้องกับอวกาศ โดยทั้งสองฝ่ายจะประชุมติดตามความก้าวหน้าร่วมกันอย่างน้อยปีละหนึ่งครั้ง</p>
       <div class="duo">
-        <figure style="flex:1"><img src="images/mou-gistda-2025-2.jpg" width="1600" height="1066" alt="ผู้บริหาร มจธ. และ GISTDA ถ่ายภาพร่วมกันหลังพิธีลงนาม" loading="lazy"></figure>
-        <figure style="flex:1"><img src="images/mou-gistda-2025-3.jpg" width="1600" height="1066" alt="อธิการบดี มจธ. และผู้อำนวยการ GISTDA ในพิธีลงนาม" loading="lazy"></figure>
+        <figure style="flex:1"><img src="images/mou-gistda-2025-2.jpg" width="1600" height="1066" alt="ผู้บริหาร มจธ. และ GISTDA ถ่ายภาพร่วมกันหลังพิธีลงนาม" data-alt-th="ผู้บริหาร มจธ. และ GISTDA ถ่ายภาพร่วมกันหลังพิธีลงนาม" data-alt-en="KMUTT and GISTDA executives after the signing ceremony" loading="lazy"></figure>
+        <figure style="flex:1"><img src="images/mou-gistda-2025-3.jpg" width="1600" height="1066" alt="อธิการบดี มจธ. และผู้อำนวยการ GISTDA ในพิธีลงนาม" data-alt-th="อธิการบดี มจธ. และผู้อำนวยการ GISTDA ในพิธีลงนาม" data-alt-en="The KMUTT President and the GISTDA Executive Director at the signing ceremony" loading="lazy"></figure>
       </div>
-      <p class="duocap">ผู้บริหาร มจธ. และ GISTDA ในพิธีลงนามบันทึกข้อตกลงความเข้าใจ 17 ตุลาคม 2568</p>
+      <p class="duocap" data-th="ผู้บริหาร มจธ. และ GISTDA ในพิธีลงนามบันทึกข้อตกลงความเข้าใจ 17 ตุลาคม 2568" data-en="KMUTT and GISTDA executives at the signing of the memorandum of understanding, 17 October 2025">ผู้บริหาร มจธ. และ GISTDA ในพิธีลงนามบันทึกข้อตกลงความเข้าใจ 17 ตุลาคม 2568</p>
 
-      <h2>ศักยภาพด้านอวกาศของ มจธ.</h2>
-      <p>ในโอกาสนี้ ผศ.ดร.จิรศิลป์ จยาวรรณ นำเสนอศักยภาพด้านอวกาศของมหาวิทยาลัยในสามส่วน คือ งานวิจัยและพัฒนา เช่น ระบบควบคุมและกำหนดทิศทางดาวเทียม (ADCS) ระบบขับดัน และงานด้านกฎระเบียบและนโยบาย การบ่มเพาะธุรกิจและนวัตกรรม และเครือข่ายพันธมิตรเชิงกลยุทธ์ พร้อมแนวคิด University Space Hub เพื่อร่วมสร้างระบบนิเวศอวกาศและเศรษฐกิจที่ขับเคลื่อนด้วยอวกาศของประเทศไทย</p>
-      <figure class="solo"><img src="images/mou-gistda-2025-4.jpg" width="1600" height="1066" alt="ผศ.ดร.จิรศิลป์ จยาวรรณ นำเสนอศักยภาพด้านอวกาศของ มจธ." loading="lazy"></figure>
-      <p class="duocap">ผศ.ดร.จิรศิลป์ จยาวรรณ นำเสนอศักยภาพด้านอวกาศของ มจธ. ในพิธีลงนาม</p>
+      <h2 data-th="ศักยภาพด้านอวกาศของ มจธ." data-en="KMUTT&#x27;s space capability">ศักยภาพด้านอวกาศของ มจธ.</h2>
+      <p data-th="ในโอกาสนี้ ผศ.ดร.จิรศิลป์ จยาวรรณ นำเสนอศักยภาพด้านอวกาศของมหาวิทยาลัยในสามส่วน คือ งานวิจัยและพัฒนา เช่น ระบบควบคุมและกำหนดทิศทางดาวเทียม (ADCS) ระบบขับดัน และงานด้านกฎระเบียบและนโยบาย การบ่มเพาะธุรกิจและนวัตกรรม และเครือข่ายพันธมิตรเชิงกลยุทธ์ พร้อมแนวคิด University Space Hub เพื่อร่วมสร้างระบบนิเวศอวกาศและเศรษฐกิจที่ขับเคลื่อนด้วยอวกาศของประเทศไทย" data-en="On this occasion Asst. Prof. Dr. Chirasil Chayawan presented the university&#x27;s space capability in three parts: research and development, such as satellite attitude determination and control systems (ADCS), propulsion, and regulatory and policy work; business and innovation incubation; and a network of strategic partners. He also presented the University Space Hub concept, to co-create a space ecosystem and a space-driven economy in Thailand.">ในโอกาสนี้ ผศ.ดร.จิรศิลป์ จยาวรรณ นำเสนอศักยภาพด้านอวกาศของมหาวิทยาลัยในสามส่วน คือ งานวิจัยและพัฒนา เช่น ระบบควบคุมและกำหนดทิศทางดาวเทียม (ADCS) ระบบขับดัน และงานด้านกฎระเบียบและนโยบาย การบ่มเพาะธุรกิจและนวัตกรรม และเครือข่ายพันธมิตรเชิงกลยุทธ์ พร้อมแนวคิด University Space Hub เพื่อร่วมสร้างระบบนิเวศอวกาศและเศรษฐกิจที่ขับเคลื่อนด้วยอวกาศของประเทศไทย</p>
+      <figure class="solo"><img src="images/mou-gistda-2025-4.jpg" width="1600" height="1066" alt="ผศ.ดร.จิรศิลป์ จยาวรรณ นำเสนอศักยภาพด้านอวกาศของ มจธ." data-alt-th="ผศ.ดร.จิรศิลป์ จยาวรรณ นำเสนอศักยภาพด้านอวกาศของ มจธ." data-alt-en="Asst. Prof. Dr. Chirasil Chayawan presenting KMUTT&#x27;s space capability" loading="lazy"></figure>
+      <p class="duocap" data-th="ผศ.ดร.จิรศิลป์ จยาวรรณ นำเสนอศักยภาพด้านอวกาศของ มจธ. ในพิธีลงนาม" data-en="Asst. Prof. Dr. Chirasil Chayawan presenting KMUTT&#x27;s space capability at the signing ceremony">ผศ.ดร.จิรศิลป์ จยาวรรณ นำเสนอศักยภาพด้านอวกาศของ มจธ. ในพิธีลงนาม</p>
 
-      <h2>ก้าวต่อไป</h2>
-      <p>บันทึกข้อตกลงฉบับนี้เป็นการแสดงเจตนารมณ์ร่วมกัน โครงการหรือกิจกรรมที่จะเกิดขึ้นภายใต้ความร่วมมือจะจัดทำเป็นข้อตกลงรายโครงการพร้อมแผนการดำเนินงานต่อไป</p>
+      <h2 data-th="ก้าวต่อไป" data-en="Next steps">ก้าวต่อไป</h2>
+      <p data-th="บันทึกข้อตกลงฉบับนี้เป็นการแสดงเจตนารมณ์ร่วมกัน โครงการหรือกิจกรรมที่จะเกิดขึ้นภายใต้ความร่วมมือจะจัดทำเป็นข้อตกลงรายโครงการพร้อมแผนการดำเนินงานต่อไป" data-en="This memorandum is a statement of shared intent. Projects and activities under the cooperation will be set out later in project-specific agreements with work plans.">บันทึกข้อตกลงฉบับนี้เป็นการแสดงเจตนารมณ์ร่วมกัน โครงการหรือกิจกรรมที่จะเกิดขึ้นภายใต้ความร่วมมือจะจัดทำเป็นข้อตกลงรายโครงการพร้อมแผนการดำเนินงานต่อไป</p>
     </div>
   </div>
 
   <section class="sources gut" id="more">
     <div class="read">
-      <h2>อ่านเพิ่มเติม</h2>
+      <h2 data-th="อ่านเพิ่มเติม" data-en="Further reading">อ่านเพิ่มเติม</h2>
       <ol>
-        <li><a href="space-expo-2026.html">CISS ร่วมเวทีเสวนา Thailand Space Expo 2026</a></li>
+        <li><a href="space-expo-2026.html" data-th="CISS ร่วมเวทีเสวนา Thailand Space Expo 2026" data-en="CISS joins the Thailand Space Expo 2026 panel">CISS ร่วมเวทีเสวนา Thailand Space Expo 2026</a></li>
       </ol>
-      <a class="back" href="index.html#events">← กลับไปข่าวและกิจกรรม</a>
+      <a class="back" href="index.html#events" data-th="← กลับไปข่าวและกิจกรรม" data-en="← Back to news and events">← กลับไปข่าวและกิจกรรม</a>
     </div>
   </section>
 </article>
@@ -195,16 +197,35 @@ footer .missions a{display:inline-block;padding-block:7px}
 <footer class="gut">
   <div class="inner">
     <div>
-      <a class="brand" href="index.html"><svg aria-hidden="true"><use href="#mark"/></svg><span><b>อวกาศบางมด</b><small>THONBURI SPACE ECONOMY AND ENGINEERING INNOVATION CENTER</small></span></a>
+      <a class="brand" href="index.html"><svg aria-hidden="true"><use href="#mark"/></svg><span><b data-th="อวกาศบางมด" data-en="Thonburi Space">อวกาศบางมด</b><small>THONBURI SPACE ECONOMY AND ENGINEERING INNOVATION CENTER</small></span></a>
       <small>© 2025–2026 Thonburi Space Economy and Engineering Innovation Center · CISS · KMUTT</small>
     </div>
     <nav class="missions" aria-label="CISS missions">
       <a href="https://chirasil.github.io/CISS/" target="_blank" rel="noopener">CISS Hub</a>
-      <a href="index.html">01 อวกาศ</a>
-      <a href="https://chirasil.github.io/CISS/ciss" target="_blank" rel="noopener">02 คุณวุฒิวิชาชีพ</a>
-      <a href="https://chirasil.github.io/CISS/digital" target="_blank" rel="noopener">03 ดิจิทัลและการสื่อสาร</a>
+      <a href="index.html" data-th="01 อวกาศ" data-en="01 Space">01 อวกาศ</a>
+      <a href="https://chirasil.github.io/CISS/ciss" target="_blank" rel="noopener" data-th="02 คุณวุฒิวิชาชีพ" data-en="02 Professional Qualification">02 คุณวุฒิวิชาชีพ</a>
+      <a href="https://chirasil.github.io/CISS/digital" target="_blank" rel="noopener" data-th="03 ดิจิทัลและการสื่อสาร" data-en="03 Digital &amp; Communications">03 ดิจิทัลและการสื่อสาร</a>
     </nav>
   </div>
 </footer>
+<script>
+/* Language switch: same key and behaviour as the other pages of the site. */
+(function(){
+  var KEY='ts-lang', lang='th';
+  try{ lang=localStorage.getItem(KEY)||'th'; }catch(e){}
+  var btn=document.getElementById('langBtn');
+  var TITLE={th:"มจธ. ลงนาม MOU กับ GISTDA — อวกาศบางมด",en:"KMUTT signs an MOU with GISTDA — Thonburi Space"};
+  function apply(l){
+    lang=l;
+    document.querySelectorAll('[data-th]').forEach(function(el){ var v=el.getAttribute('data-'+l); if(v!=null) el.innerHTML=v; });
+    document.querySelectorAll('[data-alt-th]').forEach(function(el){ el.alt=el.getAttribute('data-alt-'+l); });
+    document.documentElement.lang=l; btn.textContent=l==='th'?'EN':'ไทย';
+    document.title=TITLE[l];
+    try{ localStorage.setItem(KEY,l); }catch(e){}
+  }
+  btn.addEventListener('click',function(){ apply(lang==='th'?'en':'th'); });
+  if(lang!=='th') apply(lang);
+})();
+</script>
 </body>
 </html>

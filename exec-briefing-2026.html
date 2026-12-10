@@ -115,6 +115,8 @@ footer .missions a:hover{color:var(--signal)}
   .pts li{grid-template-columns:1fr;padding:18px}
   .pts li::before{grid-row:auto;padding-top:0}
 }
+.nav-act{display:flex;gap:8px;flex:none}
+button.chip-btn{background:none;cursor:pointer;min-height:32px}
 /* touch targets */
 .crumb{display:inline-block;padding-block:9px}
 article ol li a{display:inline-block;padding-block:6px}
@@ -135,8 +137,8 @@ footer .missions a{display:inline-block;padding-block:7px}
 
 <header class="nav gut">
   <div class="inner">
-    <a class="brand" href="index.html"><svg aria-hidden="true"><use href="#mark"/></svg><span><b>อวกาศบางมด</b><small>THONBURI SPACE ECONOMY AND ENGINEERING INNOVATION CENTER</small></span></a>
-    <a class="chip-btn" href="index.html">← หน้าแรก</a>
+    <a class="brand" href="index.html"><svg aria-hidden="true"><use href="#mark"/></svg><span><b data-th="อวกาศบางมด" data-en="Thonburi Space">อวกาศบางมด</b><small>THONBURI SPACE ECONOMY AND ENGINEERING INNOVATION CENTER</small></span></a>
+    <div class="nav-act"><button class="chip-btn" id="langBtn" type="button" aria-label="Switch language">EN</button><a class="chip-btn" href="index.html" data-th="← หน้าแรก" data-en="← Home">← หน้าแรก</a></div>
   </div>
 </header>
 
@@ -144,55 +146,55 @@ footer .missions a{display:inline-block;padding-block:7px}
 <article>
   <header class="mast gut">
     <div class="read">
-      <a class="crumb" href="index.html#events">อวกาศบางมด / ข่าวและกิจกรรม</a>
-      <span class="mono eyebrow">เปิดตัว</span>
-      <h1>นำเสนออวกาศบางมดต่อผู้บริหาร มจธ. <em>สองคณะ</em></h1>
-      <p class="sub">เสนอการจัดตั้ง Space Agile Team และทิศทางงานด้านอวกาศของมหาวิทยาลัย</p>
-      <p class="by">อวกาศบางมด · ศูนย์ CISS มจธ. · ไตรมาสที่ 2 ปี 2569</p>
+      <a class="crumb" href="index.html#events" data-th="อวกาศบางมด / ข่าวและกิจกรรม" data-en="Thonburi Space / News and events">อวกาศบางมด / ข่าวและกิจกรรม</a>
+      <span class="mono eyebrow" data-th="เปิดตัว" data-en="Launch">เปิดตัว</span>
+      <h1 data-th="นำเสนออวกาศบางมดต่อผู้บริหาร มจธ. &lt;em&gt;สองคณะ&lt;/em&gt;" data-en="Thonburi Space presented to &lt;em&gt;two groups&lt;/em&gt; of KMUTT leadership">นำเสนออวกาศบางมดต่อผู้บริหาร มจธ. <em>สองคณะ</em></h1>
+      <p class="sub" data-th="เสนอการจัดตั้ง Space Agile Team และทิศทางงานด้านอวกาศของมหาวิทยาลัย" data-en="Proposing a Space Agile Team and the direction of the university&#x27;s space work">เสนอการจัดตั้ง Space Agile Team และทิศทางงานด้านอวกาศของมหาวิทยาลัย</p>
+      <p class="by" data-th="อวกาศบางมด · ศูนย์ CISS มจธ. · ไตรมาสที่ 2 ปี 2569" data-en="Thonburi Space · CISS, KMUTT · Q2 2026">อวกาศบางมด · ศูนย์ CISS มจธ. · ไตรมาสที่ 2 ปี 2569</p>
     </div>
-    <figure><img src="images/exec-briefing-2026-1.jpg" width="1600" height="899" alt="พันธกิจและวิสัยทัศน์ด้านอวกาศของ มจธ. จากเอกสารนำเสนอ"></figure>
+    <figure><img src="images/exec-briefing-2026-1.jpg" width="1600" height="899" alt="พันธกิจและวิสัยทัศน์ด้านอวกาศของ มจธ. จากเอกสารนำเสนอ" data-alt-th="พันธกิจและวิสัยทัศน์ด้านอวกาศของ มจธ. จากเอกสารนำเสนอ" data-alt-en="KMUTT&#x27;s space mission and vision, from the presentation"></figure>
   </header>
 
   <div class="body gut">
-    <p class="cap">พันธกิจและวิสัยทัศน์ด้านอวกาศของ มจธ. จากเอกสารนำเสนอ</p>
+    <p class="cap" data-th="พันธกิจและวิสัยทัศน์ด้านอวกาศของ มจธ. จากเอกสารนำเสนอ" data-en="KMUTT&#x27;s space mission and vision, from the presentation">พันธกิจและวิสัยทัศน์ด้านอวกาศของ มจธ. จากเอกสารนำเสนอ</p>
     <div class="read">
-      <p class="lede">ในช่วงไตรมาสที่ 2 ของปี 2569 ทีมอวกาศบางมด ศูนย์ CISS นำเสนอทิศทางงานด้านอวกาศของมหาวิทยาลัยเทคโนโลยีพระจอมเกล้าธนบุรี (มจธ.) ต่อผู้บริหารมหาวิทยาลัยสองคณะ คณะแรกคือรองอธิการบดีสี่ท่าน ซึ่งหารือเรื่องการจัดตั้ง Space Agile Team ของ มจธ. และคณะที่สองคือคณะกรรมการส่งเสริมมหาวิทยาลัย</p>
+      <p class="lede" data-th="ในช่วงไตรมาสที่ 2 ของปี 2569 ทีมอวกาศบางมด ศูนย์ CISS นำเสนอทิศทางงานด้านอวกาศของมหาวิทยาลัยเทคโนโลยีพระจอมเกล้าธนบุรี (มจธ.) ต่อผู้บริหารมหาวิทยาลัยสองคณะ คณะแรกคือรองอธิการบดีสี่ท่าน ซึ่งหารือเรื่องการจัดตั้ง Space Agile Team ของ มจธ. และคณะที่สองคือคณะกรรมการส่งเสริมมหาวิทยาลัย" data-en="In the second quarter of 2026 the Thonburi Space team at CISS presented the direction of space work at King Mongkut&#x27;s University of Technology Thonburi (KMUTT) to two groups of university leaders. The first was four vice presidents, who discussed setting up a KMUTT Space Agile Team. The second was the University Promotion Committee.">ในช่วงไตรมาสที่ 2 ของปี 2569 ทีมอวกาศบางมด ศูนย์ CISS นำเสนอทิศทางงานด้านอวกาศของมหาวิทยาลัยเทคโนโลยีพระจอมเกล้าธนบุรี (มจธ.) ต่อผู้บริหารมหาวิทยาลัยสองคณะ คณะแรกคือรองอธิการบดีสี่ท่าน ซึ่งหารือเรื่องการจัดตั้ง Space Agile Team ของ มจธ. และคณะที่สองคือคณะกรรมการส่งเสริมมหาวิทยาลัย</p>
 
-      <h2>ผู้บริหารที่รับฟังการนำเสนอ</h2>
-      <p>คณะแรกประกอบด้วย ดร.กัญญวิมว์ กีรติกร รองอธิการบดีอาวุโสฝ่ายวิจัยและนวัตกรรม ผศ. ดร.มณฑิรา นพรัตน์ รองอธิการบดีฝ่ายอุตสาหกรรมและภาคีความร่วมมือ ดร.วรินธร สงคศิริ รองอธิการบดีฝ่ายยุทธศาสตร์วิจัย และ รศ. ดร.สยาม เจริญเสียง รองอธิการบดีอาวุโสฝ่ายวิชาการ ประเด็นหลักของการหารือกับคณะนี้คือการจัดตั้ง Space Agile Team ของ มจธ.</p>
-      <p>คณะที่สองคือคณะกรรมการส่งเสริมมหาวิทยาลัย ซึ่งทีมนำเสนอศักยภาพด้านอวกาศและการสื่อสารยุคใหม่ของ มจธ. และเครือข่ายพันธมิตร</p>
+      <h2 data-th="ผู้บริหารที่รับฟังการนำเสนอ" data-en="The leaders who heard the presentation">ผู้บริหารที่รับฟังการนำเสนอ</h2>
+      <p data-th="คณะแรกประกอบด้วย ดร.กัญญวิมว์ กีรติกร รองอธิการบดีอาวุโสฝ่ายวิจัยและนวัตกรรม ผศ. ดร.มณฑิรา นพรัตน์ รองอธิการบดีฝ่ายอุตสาหกรรมและภาคีความร่วมมือ ดร.วรินธร สงคศิริ รองอธิการบดีฝ่ายยุทธศาสตร์วิจัย และ รศ. ดร.สยาม เจริญเสียง รองอธิการบดีอาวุโสฝ่ายวิชาการ ประเด็นหลักของการหารือกับคณะนี้คือการจัดตั้ง Space Agile Team ของ มจธ." data-en="The first group was Dr. Kanyawim Kirtikara, Senior Vice President for Research and Innovation; Asst. Prof. Dr. Montira Nopharatana, Vice President for Industry and Partnership; Dr. Warinthorn Songkasiri, Vice President for Research Strategy; and Assoc. Prof. Dr. Siam Charoenseang, Senior Vice President for Academic Affairs. The main topic with this group was setting up a KMUTT Space Agile Team.">คณะแรกประกอบด้วย ดร.กัญญวิมว์ กีรติกร รองอธิการบดีอาวุโสฝ่ายวิจัยและนวัตกรรม ผศ. ดร.มณฑิรา นพรัตน์ รองอธิการบดีฝ่ายอุตสาหกรรมและภาคีความร่วมมือ ดร.วรินธร สงคศิริ รองอธิการบดีฝ่ายยุทธศาสตร์วิจัย และ รศ. ดร.สยาม เจริญเสียง รองอธิการบดีอาวุโสฝ่ายวิชาการ ประเด็นหลักของการหารือกับคณะนี้คือการจัดตั้ง Space Agile Team ของ มจธ.</p>
+      <p data-th="คณะที่สองคือคณะกรรมการส่งเสริมมหาวิทยาลัย ซึ่งทีมนำเสนอศักยภาพด้านอวกาศและการสื่อสารยุคใหม่ของ มจธ. และเครือข่ายพันธมิตร" data-en="The second group was the University Promotion Committee, to which the team presented KMUTT&#x27;s capability in space and next-generation communications, and its partner network.">คณะที่สองคือคณะกรรมการส่งเสริมมหาวิทยาลัย ซึ่งทีมนำเสนอศักยภาพด้านอวกาศและการสื่อสารยุคใหม่ของ มจธ. และเครือข่ายพันธมิตร</p>
 
-      <h2>พันธกิจและวิสัยทัศน์</h2>
-      <p>พันธกิจที่นำเสนอคือการร่วมสร้างระบบนิเวศอวกาศและเศรษฐกิจที่ขับเคลื่อนด้วยอวกาศของประเทศไทย (Co-Create Space Ecosystem and Space-Driven Economy in Thailand) โดยมีวิสัยทัศน์เป็นศูนย์กลางนวัตกรรมอวกาศระดับประเทศ ที่มุ่งสร้างนวัตกรรมด้านอวกาศในทุกมิติให้เป็นมูลค่าทางเศรษฐกิจได้อย่างเป็นรูปธรรม</p>
-      <p>โครงสร้างงานที่นำเสนอมุ่งสร้างทั้งนักนวัตกรรมและผู้ประกอบการด้านอวกาศ ประกอบด้วยการบ่มเพาะธุรกิจอวกาศที่ครอบคลุมเทคโนโลยี ธุรกิจ และกฎหมายและกฎระเบียบ หลักสูตรปริญญาโทด้านเศรษฐกิจและวิศวกรรมอวกาศ งานกลุ่ม Space for NonSpace ได้แก่ Space Frontier Lab, Space Data X และ Space Academy รวมถึงบทบาท Space Hub และความร่วมมือกับพันธมิตรทั้งในและต่างประเทศ</p>
-      <figure class="solo"><img src="images/exec-briefing-2026-2.jpg" width="1500" height="843" alt="แผนภาพโครงสร้างงานด้านอวกาศของ มจธ. จากเอกสารนำเสนอ" loading="lazy"></figure>
-      <p class="duocap">โครงสร้างงานด้านอวกาศและเครือข่ายพันธมิตร จากเอกสารนำเสนอ</p>
+      <h2 data-th="พันธกิจและวิสัยทัศน์" data-en="Mission and vision">พันธกิจและวิสัยทัศน์</h2>
+      <p data-th="พันธกิจที่นำเสนอคือการร่วมสร้างระบบนิเวศอวกาศและเศรษฐกิจที่ขับเคลื่อนด้วยอวกาศของประเทศไทย (Co-Create Space Ecosystem and Space-Driven Economy in Thailand) โดยมีวิสัยทัศน์เป็นศูนย์กลางนวัตกรรมอวกาศระดับประเทศ ที่มุ่งสร้างนวัตกรรมด้านอวกาศในทุกมิติให้เป็นมูลค่าทางเศรษฐกิจได้อย่างเป็นรูปธรรม" data-en="The mission presented is to Co-Create Space Ecosystem and Space-Driven Economy in Thailand. The vision is to be a national space innovation centre that turns space innovation of every kind into tangible economic value.">พันธกิจที่นำเสนอคือการร่วมสร้างระบบนิเวศอวกาศและเศรษฐกิจที่ขับเคลื่อนด้วยอวกาศของประเทศไทย (Co-Create Space Ecosystem and Space-Driven Economy in Thailand) โดยมีวิสัยทัศน์เป็นศูนย์กลางนวัตกรรมอวกาศระดับประเทศ ที่มุ่งสร้างนวัตกรรมด้านอวกาศในทุกมิติให้เป็นมูลค่าทางเศรษฐกิจได้อย่างเป็นรูปธรรม</p>
+      <p data-th="โครงสร้างงานที่นำเสนอมุ่งสร้างทั้งนักนวัตกรรมและผู้ประกอบการด้านอวกาศ ประกอบด้วยการบ่มเพาะธุรกิจอวกาศที่ครอบคลุมเทคโนโลยี ธุรกิจ และกฎหมายและกฎระเบียบ หลักสูตรปริญญาโทด้านเศรษฐกิจและวิศวกรรมอวกาศ งานกลุ่ม Space for NonSpace ได้แก่ Space Frontier Lab, Space Data X และ Space Academy รวมถึงบทบาท Space Hub และความร่วมมือกับพันธมิตรทั้งในและต่างประเทศ" data-en="The proposed structure aims to develop both space innovators and space entrepreneurs. It comprises space business incubation covering technology, business, and law and regulation; a master&#x27;s programme in space economy and engineering; the Space for NonSpace group, namely Space Frontier Lab, Space Data X and Space Academy; and the Space Hub role with partners in Thailand and abroad.">โครงสร้างงานที่นำเสนอมุ่งสร้างทั้งนักนวัตกรรมและผู้ประกอบการด้านอวกาศ ประกอบด้วยการบ่มเพาะธุรกิจอวกาศที่ครอบคลุมเทคโนโลยี ธุรกิจ และกฎหมายและกฎระเบียบ หลักสูตรปริญญาโทด้านเศรษฐกิจและวิศวกรรมอวกาศ งานกลุ่ม Space for NonSpace ได้แก่ Space Frontier Lab, Space Data X และ Space Academy รวมถึงบทบาท Space Hub และความร่วมมือกับพันธมิตรทั้งในและต่างประเทศ</p>
+      <figure class="solo"><img src="images/exec-briefing-2026-2.jpg" width="1500" height="843" alt="แผนภาพโครงสร้างงานด้านอวกาศของ มจธ. จากเอกสารนำเสนอ" data-alt-th="แผนภาพโครงสร้างงานด้านอวกาศของ มจธ. จากเอกสารนำเสนอ" data-alt-en="Diagram of KMUTT&#x27;s space work structure, from the presentation" loading="lazy"></figure>
+      <p class="duocap" data-th="โครงสร้างงานด้านอวกาศและเครือข่ายพันธมิตร จากเอกสารนำเสนอ" data-en="Space work structure and partner network, from the presentation">โครงสร้างงานด้านอวกาศและเครือข่ายพันธมิตร จากเอกสารนำเสนอ</p>
 
-      <h2>Space Agile Team</h2>
-      <p>ข้อเสนอจัดตั้ง Space Agile Team มีแนวคิดให้ทีมทำงานได้คล่องตัวแบบสตาร์ทอัพ ภายใต้ธรรมาภิบาลของมหาวิทยาลัย และเชื่อมการเรียนกับการทำงานจริง โดยให้นักศึกษาปริญญาโทและเอกใช้โจทย์วิจัยและพัฒนาจากงานจริงทำวิทยานิพนธ์ เพื่อสร้างผู้เชี่ยวชาญกลับเข้าสู่ระบบอย่างต่อเนื่อง</p>
+      <h2 data-th="Space Agile Team" data-en="Space Agile Team">Space Agile Team</h2>
+      <p data-th="ข้อเสนอจัดตั้ง Space Agile Team มีแนวคิดให้ทีมทำงานได้คล่องตัวแบบสตาร์ทอัพ ภายใต้ธรรมาภิบาลของมหาวิทยาลัย และเชื่อมการเรียนกับการทำงานจริง โดยให้นักศึกษาปริญญาโทและเอกใช้โจทย์วิจัยและพัฒนาจากงานจริงทำวิทยานิพนธ์ เพื่อสร้างผู้เชี่ยวชาญกลับเข้าสู่ระบบอย่างต่อเนื่อง" data-en="The proposed Space Agile Team would work with the agility of a start-up under the university&#x27;s governance, and link study with real work. Master&#x27;s and doctoral students would take research and development problems from real projects as their theses, so that new specialists keep returning to the system.">ข้อเสนอจัดตั้ง Space Agile Team มีแนวคิดให้ทีมทำงานได้คล่องตัวแบบสตาร์ทอัพ ภายใต้ธรรมาภิบาลของมหาวิทยาลัย และเชื่อมการเรียนกับการทำงานจริง โดยให้นักศึกษาปริญญาโทและเอกใช้โจทย์วิจัยและพัฒนาจากงานจริงทำวิทยานิพนธ์ เพื่อสร้างผู้เชี่ยวชาญกลับเข้าสู่ระบบอย่างต่อเนื่อง</p>
 
-      <h2>ศักยภาพและงานวิจัย</h2>
-      <p>ทีมหลักประกอบด้วย ผศ.ดร.จิรศิลป์ จยาวรรณ ดร.วทัญญู สุขเสงี่ยม ผศ.ดร.จักรภพ วงศ์วิวัฒน์ และ ดร.จิรวิทย์ ปราถน์วิทยา งานวิจัยที่นำเสนอมีทั้งระบบขับดันสำหรับงานอวกาศและอากาศยานของ Astronergy Laboratory เช่น thruster แบบ monopropellant และ bipropellant cold gas thruster และ micro gas turbine และแท่นทดสอบระบบควบคุมและกำหนดทิศทาง (ADCS) ของ CubeSat ขนาด 1U แบบทรงกลมกลวงบนแบริ่งอากาศ</p>
-      <p>หัวข้อวิจัยเชิงนโยบายและการประยุกต์ที่นำเสนอ ได้แก่ กรอบนโยบายภาครัฐเพื่อเพิ่มขีดความสามารถในการแข่งขันของโครงข่ายสื่อสารภาคพื้นดิน อากาศ และอวกาศแบบบูรณาการ และการสำรวจระยะไกลด้วยดาวเทียมร่วมกับปัญญาประดิษฐ์</p>
+      <h2 data-th="ศักยภาพและงานวิจัย" data-en="Capability and research">ศักยภาพและงานวิจัย</h2>
+      <p data-th="ทีมหลักประกอบด้วย ผศ.ดร.จิรศิลป์ จยาวรรณ ดร.วทัญญู สุขเสงี่ยม ผศ.ดร.จักรภพ วงศ์วิวัฒน์ และ ดร.จิรวิทย์ ปราถน์วิทยา งานวิจัยที่นำเสนอมีทั้งระบบขับดันสำหรับงานอวกาศและอากาศยานของ Astronergy Laboratory เช่น thruster แบบ monopropellant และ bipropellant cold gas thruster และ micro gas turbine และแท่นทดสอบระบบควบคุมและกำหนดทิศทาง (ADCS) ของ CubeSat ขนาด 1U แบบทรงกลมกลวงบนแบริ่งอากาศ" data-en="The core team is Asst. Prof. Dr. Chirasil Chayawan, Dr. Watanyoo Suksa-ngiam, Asst. Prof. Dr. Jakrapop Wongwiwat and Dr. Jiravit Pratvittaya. The research presented includes propulsion systems for space and aircraft from the Astronergy Laboratory, such as monopropellant thrusters, bipropellant cold gas thrusters and a micro gas turbine, and an attitude determination and control system (ADCS) test bed for a 1U CubeSat, a hollow sphere on an air bearing.">ทีมหลักประกอบด้วย ผศ.ดร.จิรศิลป์ จยาวรรณ ดร.วทัญญู สุขเสงี่ยม ผศ.ดร.จักรภพ วงศ์วิวัฒน์ และ ดร.จิรวิทย์ ปราถน์วิทยา งานวิจัยที่นำเสนอมีทั้งระบบขับดันสำหรับงานอวกาศและอากาศยานของ Astronergy Laboratory เช่น thruster แบบ monopropellant และ bipropellant cold gas thruster และ micro gas turbine และแท่นทดสอบระบบควบคุมและกำหนดทิศทาง (ADCS) ของ CubeSat ขนาด 1U แบบทรงกลมกลวงบนแบริ่งอากาศ</p>
+      <p data-th="หัวข้อวิจัยเชิงนโยบายและการประยุกต์ที่นำเสนอ ได้แก่ กรอบนโยบายภาครัฐเพื่อเพิ่มขีดความสามารถในการแข่งขันของโครงข่ายสื่อสารภาคพื้นดิน อากาศ และอวกาศแบบบูรณาการ และการสำรวจระยะไกลด้วยดาวเทียมร่วมกับปัญญาประดิษฐ์" data-en="The policy and applied research topics presented are a public policy framework to raise the competitiveness of integrated ground, air and space communication networks, and satellite remote sensing combined with artificial intelligence.">หัวข้อวิจัยเชิงนโยบายและการประยุกต์ที่นำเสนอ ได้แก่ กรอบนโยบายภาครัฐเพื่อเพิ่มขีดความสามารถในการแข่งขันของโครงข่ายสื่อสารภาคพื้นดิน อากาศ และอวกาศแบบบูรณาการ และการสำรวจระยะไกลด้วยดาวเทียมร่วมกับปัญญาประดิษฐ์</p>
       <div class="duo">
-        <figure style="flex:1"><img src="images/exec-briefing-2026-3.jpg" width="1600" height="899" alt="งานวิจัยระบบขับดันของ Astronergy Laboratory" loading="lazy"></figure>
-        <figure style="flex:1"><img src="images/exec-briefing-2026-4.jpg" width="1600" height="899" alt="แท่นทดสอบระบบ ADCS ของ CubeSat" loading="lazy"></figure>
+        <figure style="flex:1"><img src="images/exec-briefing-2026-3.jpg" width="1600" height="899" alt="งานวิจัยระบบขับดันของ Astronergy Laboratory" data-alt-th="งานวิจัยระบบขับดันของ Astronergy Laboratory" data-alt-en="Propulsion research at the Astronergy Laboratory" loading="lazy"></figure>
+        <figure style="flex:1"><img src="images/exec-briefing-2026-4.jpg" width="1600" height="899" alt="แท่นทดสอบระบบ ADCS ของ CubeSat" data-alt-th="แท่นทดสอบระบบ ADCS ของ CubeSat" data-alt-en="CubeSat ADCS test bed" loading="lazy"></figure>
       </div>
-      <p class="duocap">งานวิจัยระบบขับดันของ Astronergy Laboratory และแท่นทดสอบระบบ ADCS ของ CubeSat จากเอกสารนำเสนอ</p>
+      <p class="duocap" data-th="งานวิจัยระบบขับดันของ Astronergy Laboratory และแท่นทดสอบระบบ ADCS ของ CubeSat จากเอกสารนำเสนอ" data-en="Propulsion research at the Astronergy Laboratory and the CubeSat ADCS test bed, from the presentation">งานวิจัยระบบขับดันของ Astronergy Laboratory และแท่นทดสอบระบบ ADCS ของ CubeSat จากเอกสารนำเสนอ</p>
 
-      <h2>แผนความร่วมมือสามปี</h2>
-      <p>เอกสารนำเสนอวางแผนความร่วมมือกับ GISTDA เป็นสามระยะ ปีแรกวางรากฐานด้วยการลงนามบันทึกข้อตกลง การเริ่มงานวิจัยดาวเทียมสามพระจอม และการพัฒนาหลักสูตรร่วม ปีที่สองขยายผลด้วยแพลตฟอร์มปัญญาประดิษฐ์สำหรับข้อมูลอวกาศ โครงการเร่งการเติบโตของสตาร์ทอัพอวกาศ และการทดสอบต้นแบบ CubeSat ปีที่สามมุ่งสู่ความยั่งยืนด้วยการขยายบริการไปยังอุตสาหกรรมใหม่และการเปิดหลักสูตรปริญญาโทร่วม</p>
+      <h2 data-th="แผนความร่วมมือสามปี" data-en="A three-year cooperation plan">แผนความร่วมมือสามปี</h2>
+      <p data-th="เอกสารนำเสนอวางแผนความร่วมมือกับ GISTDA เป็นสามระยะ ปีแรกวางรากฐานด้วยการลงนามบันทึกข้อตกลง การเริ่มงานวิจัยดาวเทียมสามพระจอม และการพัฒนาหลักสูตรร่วม ปีที่สองขยายผลด้วยแพลตฟอร์มปัญญาประดิษฐ์สำหรับข้อมูลอวกาศ โครงการเร่งการเติบโตของสตาร์ทอัพอวกาศ และการทดสอบต้นแบบ CubeSat ปีที่สามมุ่งสู่ความยั่งยืนด้วยการขยายบริการไปยังอุตสาหกรรมใหม่และการเปิดหลักสูตรปริญญาโทร่วม" data-en="The presentation sets out cooperation with GISTDA in three phases. Year one lays the foundation: signing the memorandum of understanding, starting research on the Sam Phra Chom satellite, and developing a joint curriculum. Year two scales up with an artificial intelligence platform for space data, a space start-up accelerator programme, and tests of a CubeSat prototype. Year three aims for sustainability by extending services to new industries and opening a joint master&#x27;s programme.">เอกสารนำเสนอวางแผนความร่วมมือกับ GISTDA เป็นสามระยะ ปีแรกวางรากฐานด้วยการลงนามบันทึกข้อตกลง การเริ่มงานวิจัยดาวเทียมสามพระจอม และการพัฒนาหลักสูตรร่วม ปีที่สองขยายผลด้วยแพลตฟอร์มปัญญาประดิษฐ์สำหรับข้อมูลอวกาศ โครงการเร่งการเติบโตของสตาร์ทอัพอวกาศ และการทดสอบต้นแบบ CubeSat ปีที่สามมุ่งสู่ความยั่งยืนด้วยการขยายบริการไปยังอุตสาหกรรมใหม่และการเปิดหลักสูตรปริญญาโทร่วม</p>
     </div>
   </div>
 
   <section class="sources gut" id="more">
     <div class="read">
-      <h2>อ่านเพิ่มเติม</h2>
+      <h2 data-th="อ่านเพิ่มเติม" data-en="Further reading">อ่านเพิ่มเติม</h2>
       <ol>
-        <li><a href="mou-gistda-2025.html">มจธ. ลงนาม MOU กับ GISTDA</a></li>
-        <li><a href="haps-grant.html">ได้รับทุน บพข. พัฒนาอากาศยานจำลองสถานี HAPS สัญชาติไทย</a></li>
+        <li><a href="mou-gistda-2025.html" data-th="มจธ. ลงนาม MOU กับ GISTDA" data-en="KMUTT signs an MOU with GISTDA">มจธ. ลงนาม MOU กับ GISTDA</a></li>
+        <li><a href="haps-grant.html" data-th="ได้รับทุน บพข. พัฒนาอากาศยานจำลองสถานี HAPS สัญชาติไทย" data-en="PMUC funding to develop a Thai-built HAPS simulator UAV">ได้รับทุน บพข. พัฒนาอากาศยานจำลองสถานี HAPS สัญชาติไทย</a></li>
       </ol>
-      <a class="back" href="index.html#events">← กลับไปข่าวและกิจกรรม</a>
+      <a class="back" href="index.html#events" data-th="← กลับไปข่าวและกิจกรรม" data-en="← Back to news and events">← กลับไปข่าวและกิจกรรม</a>
     </div>
   </section>
 </article>
@@ -201,16 +203,35 @@ footer .missions a{display:inline-block;padding-block:7px}
 <footer class="gut">
   <div class="inner">
     <div>
-      <a class="brand" href="index.html"><svg aria-hidden="true"><use href="#mark"/></svg><span><b>อวกาศบางมด</b><small>THONBURI SPACE ECONOMY AND ENGINEERING INNOVATION CENTER</small></span></a>
+      <a class="brand" href="index.html"><svg aria-hidden="true"><use href="#mark"/></svg><span><b data-th="อวกาศบางมด" data-en="Thonburi Space">อวกาศบางมด</b><small>THONBURI SPACE ECONOMY AND ENGINEERING INNOVATION CENTER</small></span></a>
       <small>© 2025–2026 Thonburi Space Economy and Engineering Innovation Center · CISS · KMUTT</small>
     </div>
     <nav class="missions" aria-label="CISS missions">
       <a href="https://chirasil.github.io/CISS/" target="_blank" rel="noopener">CISS Hub</a>
-      <a href="index.html">01 อวกาศ</a>
-      <a href="https://chirasil.github.io/CISS/ciss" target="_blank" rel="noopener">02 คุณวุฒิวิชาชีพ</a>
-      <a href="https://chirasil.github.io/CISS/digital" target="_blank" rel="noopener">03 ดิจิทัลและการสื่อสาร</a>
+      <a href="index.html" data-th="01 อวกาศ" data-en="01 Space">01 อวกาศ</a>
+      <a href="https://chirasil.github.io/CISS/ciss" target="_blank" rel="noopener" data-th="02 คุณวุฒิวิชาชีพ" data-en="02 Professional Qualification">02 คุณวุฒิวิชาชีพ</a>
+      <a href="https://chirasil.github.io/CISS/digital" target="_blank" rel="noopener" data-th="03 ดิจิทัลและการสื่อสาร" data-en="03 Digital &amp; Communications">03 ดิจิทัลและการสื่อสาร</a>
     </nav>
   </div>
 </footer>
+<script>
+/* Language switch: same key and behaviour as the other pages of the site. */
+(function(){
+  var KEY='ts-lang', lang='th';
+  try{ lang=localStorage.getItem(KEY)||'th'; }catch(e){}
+  var btn=document.getElementById('langBtn');
+  var TITLE={th:"นำเสนออวกาศบางมดต่อผู้บริหาร มจธ. — อวกาศบางมด",en:"Thonburi Space presented to KMUTT leadership — Thonburi Space"};
+  function apply(l){
+    lang=l;
+    document.querySelectorAll('[data-th]').forEach(function(el){ var v=el.getAttribute('data-'+l); if(v!=null) el.innerHTML=v; });
+    document.querySelectorAll('[data-alt-th]').forEach(function(el){ el.alt=el.getAttribute('data-alt-'+l); });
+    document.documentElement.lang=l; btn.textContent=l==='th'?'EN':'ไทย';
+    document.title=TITLE[l];
+    try{ localStorage.setItem(KEY,l); }catch(e){}
+  }
+  btn.addEventListener('click',function(){ apply(lang==='th'?'en':'th'); });
+  if(lang!=='th') apply(lang);
+})();
+</script>
 </body>
 </html>

@@ -115,6 +115,8 @@ footer .missions a:hover{color:var(--signal)}
   .pts li{grid-template-columns:1fr;padding:18px}
   .pts li::before{grid-row:auto;padding-top:0}
 }
+.nav-act{display:flex;gap:8px;flex:none}
+button.chip-btn{background:none;cursor:pointer;min-height:32px}
 /* touch targets */
 .crumb{display:inline-block;padding-block:9px}
 article ol li a{display:inline-block;padding-block:6px}
@@ -135,8 +137,8 @@ footer .missions a{display:inline-block;padding-block:7px}
 
 <header class="nav gut">
   <div class="inner">
-    <a class="brand" href="index.html"><svg aria-hidden="true"><use href="#mark"/></svg><span><b>อวกาศบางมด</b><small>THONBURI SPACE ECONOMY AND ENGINEERING INNOVATION CENTER</small></span></a>
-    <a class="chip-btn" href="index.html">← หน้าแรก</a>
+    <a class="brand" href="index.html"><svg aria-hidden="true"><use href="#mark"/></svg><span><b data-th="อวกาศบางมด" data-en="Thonburi Space">อวกาศบางมด</b><small>THONBURI SPACE ECONOMY AND ENGINEERING INNOVATION CENTER</small></span></a>
+    <div class="nav-act"><button class="chip-btn" id="langBtn" type="button" aria-label="Switch language">EN</button><a class="chip-btn" href="index.html" data-th="← หน้าแรก" data-en="← Home">← หน้าแรก</a></div>
   </div>
 </header>
 
@@ -144,48 +146,48 @@ footer .missions a{display:inline-block;padding-block:7px}
 <article>
   <header class="mast gut">
     <div class="read">
-      <a class="crumb" href="index.html#events">อวกาศบางมด / ข่าวและกิจกรรม</a>
-      <span class="mono eyebrow">ความร่วมมือ</span>
-      <h1>มจธ. ร่วมเป็นภาคี TSC และสังเกตการณ์ <em>CDR ดาวเทียม TSC-1</em> ที่ NARIT</h1>
-      <p class="sub">การทบทวนการออกแบบขั้นวิกฤตของดาวเทียม TSC-1 เมื่อวันที่ 2–3 พฤศจิกายน 2569</p>
-      <p class="by">อวกาศบางมด · ศูนย์ CISS มจธ. · <time datetime="2026-11-03">2–3 พ.ย. 2569</time></p>
+      <a class="crumb" href="index.html#events" data-th="อวกาศบางมด / ข่าวและกิจกรรม" data-en="Thonburi Space / News and events">อวกาศบางมด / ข่าวและกิจกรรม</a>
+      <span class="mono eyebrow" data-th="ความร่วมมือ" data-en="Partnership">ความร่วมมือ</span>
+      <h1 data-th="มจธ. ร่วมเป็นภาคี TSC และสังเกตการณ์ &lt;em&gt;CDR ดาวเทียม TSC-1&lt;/em&gt; ที่ NARIT" data-en="KMUTT joins the TSC and observes the &lt;em&gt;TSC-1 satellite CDR&lt;/em&gt; at NARIT">มจธ. ร่วมเป็นภาคี TSC และสังเกตการณ์ <em>CDR ดาวเทียม TSC-1</em> ที่ NARIT</h1>
+      <p class="sub" data-th="การทบทวนการออกแบบขั้นวิกฤตของดาวเทียม TSC-1 เมื่อวันที่ 2–3 พฤศจิกายน 2569" data-en="The Critical Design Review of the TSC-1 satellite, 2–3 November 2026">การทบทวนการออกแบบขั้นวิกฤตของดาวเทียม TSC-1 เมื่อวันที่ 2–3 พฤศจิกายน 2569</p>
+      <p class="by" data-th="อวกาศบางมด · ศูนย์ CISS มจธ. · &lt;time datetime=&quot;2026-11-03&quot;&gt;2–3 พ.ย. 2569&lt;/time&gt;" data-en="Thonburi Space · CISS, KMUTT · &lt;time datetime=&quot;2026-11-03&quot;&gt;2–3 Nov 2026&lt;/time&gt;">อวกาศบางมด · ศูนย์ CISS มจธ. · <time datetime="2026-11-03">2–3 พ.ย. 2569</time></p>
     </div>
-    <figure><img src="images/tsc1-cdr-2026-1.jpg" width="1477" height="1108" alt="ห้องควบคุมภารกิจภาคพื้นดินของ NARIT ระหว่างการเยี่ยมชม"></figure>
+    <figure><img src="images/tsc1-cdr-2026-1.jpg" width="1477" height="1108" alt="ห้องควบคุมภารกิจภาคพื้นดินของ NARIT ระหว่างการเยี่ยมชม" data-alt-th="ห้องควบคุมภารกิจภาคพื้นดินของ NARIT ระหว่างการเยี่ยมชม" data-alt-en="NARIT&#x27;s mission ground control room during the visit"></figure>
   </header>
 
   <div class="body gut">
-    <p class="cap">ห้องควบคุมภารกิจภาคพื้นดินของ NARIT ระหว่างการเยี่ยมชม</p>
+    <p class="cap" data-th="ห้องควบคุมภารกิจภาคพื้นดินของ NARIT ระหว่างการเยี่ยมชม" data-en="NARIT&#x27;s mission ground control room during the visit">ห้องควบคุมภารกิจภาคพื้นดินของ NARIT ระหว่างการเยี่ยมชม</p>
     <div class="read">
-      <p class="lede">มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าธนบุรี (มจธ.) เข้าร่วมเป็นภาคีของภาคีความร่วมมืออวกาศไทย (Thai Space Consortium: TSC) และได้รับเชิญไปสังเกตการณ์และติดตามการทบทวนการออกแบบขั้นวิกฤต (Critical Design Review: CDR) ของดาวเทียม TSC-1 ของสถาบันวิจัยดาราศาสตร์แห่งชาติ (NARIT) เมื่อวันที่ 2–3 พฤศจิกายน 2569 พร้อมเยี่ยมชมห้องปฏิบัติการ ห้องสะอาด และสิ่งอำนวยความสะดวกด้านอวกาศของสถาบัน</p>
+      <p class="lede" data-th="มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าธนบุรี (มจธ.) เข้าร่วมเป็นภาคีของภาคีความร่วมมืออวกาศไทย (Thai Space Consortium: TSC) และได้รับเชิญไปสังเกตการณ์และติดตามการทบทวนการออกแบบขั้นวิกฤต (Critical Design Review: CDR) ของดาวเทียม TSC-1 ของสถาบันวิจัยดาราศาสตร์แห่งชาติ (NARIT) เมื่อวันที่ 2–3 พฤศจิกายน 2569 พร้อมเยี่ยมชมห้องปฏิบัติการ ห้องสะอาด และสิ่งอำนวยความสะดวกด้านอวกาศของสถาบัน" data-en="King Mongkut&#x27;s University of Technology Thonburi (KMUTT) has joined the Thai Space Consortium (TSC) as a member. It was invited to observe and follow the Critical Design Review (CDR) of the TSC-1 satellite at the National Astronomical Research Institute of Thailand (NARIT) on 2–3 November 2026, and to visit the institute&#x27;s laboratories, clean room and space facilities.">มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าธนบุรี (มจธ.) เข้าร่วมเป็นภาคีของภาคีความร่วมมืออวกาศไทย (Thai Space Consortium: TSC) และได้รับเชิญไปสังเกตการณ์และติดตามการทบทวนการออกแบบขั้นวิกฤต (Critical Design Review: CDR) ของดาวเทียม TSC-1 ของสถาบันวิจัยดาราศาสตร์แห่งชาติ (NARIT) เมื่อวันที่ 2–3 พฤศจิกายน 2569 พร้อมเยี่ยมชมห้องปฏิบัติการ ห้องสะอาด และสิ่งอำนวยความสะดวกด้านอวกาศของสถาบัน</p>
 
-      <h2>CDR คืออะไร</h2>
-      <p>CDR เป็นการทบทวนอย่างเป็นทางการครั้งสำคัญในวงจรการพัฒนายานอวกาศ จัดขึ้นเมื่อการออกแบบรายละเอียดเสร็จสมบูรณ์ และอยู่ถัดจากการทบทวนการออกแบบเบื้องต้น (Preliminary Design Review: PDR) คณะผู้ทบทวนซึ่งเป็นผู้เชี่ยวชาญจากภายนอกทีมพัฒนา จะตรวจว่าแบบของทุกระบบย่อยตอบข้อกำหนดของภารกิจครบถ้วน มีผลการวิเคราะห์และผลการทดสอบรองรับ และรอยต่อระหว่างระบบย่อยกับระบบภาคพื้นดินได้รับการกำหนดไว้ชัดเจน</p>
+      <h2 data-th="CDR คืออะไร" data-en="What a CDR is">CDR คืออะไร</h2>
+      <p data-th="CDR เป็นการทบทวนอย่างเป็นทางการครั้งสำคัญในวงจรการพัฒนายานอวกาศ จัดขึ้นเมื่อการออกแบบรายละเอียดเสร็จสมบูรณ์ และอยู่ถัดจากการทบทวนการออกแบบเบื้องต้น (Preliminary Design Review: PDR) คณะผู้ทบทวนซึ่งเป็นผู้เชี่ยวชาญจากภายนอกทีมพัฒนา จะตรวจว่าแบบของทุกระบบย่อยตอบข้อกำหนดของภารกิจครบถ้วน มีผลการวิเคราะห์และผลการทดสอบรองรับ และรอยต่อระหว่างระบบย่อยกับระบบภาคพื้นดินได้รับการกำหนดไว้ชัดเจน" data-en="A CDR is a major formal review in the spacecraft development cycle. It is held when the detailed design is complete and follows the Preliminary Design Review (PDR). The review board, made up of experts from outside the development team, checks that the design of every subsystem meets the mission requirements in full, that analysis and test results support it, and that the interfaces between the subsystems and the ground segment are clearly defined.">CDR เป็นการทบทวนอย่างเป็นทางการครั้งสำคัญในวงจรการพัฒนายานอวกาศ จัดขึ้นเมื่อการออกแบบรายละเอียดเสร็จสมบูรณ์ และอยู่ถัดจากการทบทวนการออกแบบเบื้องต้น (Preliminary Design Review: PDR) คณะผู้ทบทวนซึ่งเป็นผู้เชี่ยวชาญจากภายนอกทีมพัฒนา จะตรวจว่าแบบของทุกระบบย่อยตอบข้อกำหนดของภารกิจครบถ้วน มีผลการวิเคราะห์และผลการทดสอบรองรับ และรอยต่อระหว่างระบบย่อยกับระบบภาคพื้นดินได้รับการกำหนดไว้ชัดเจน</p>
 
-      <h2>ทำไม CDR จึงสำคัญ</h2>
-      <p>CDR เป็นจุดตัดสินใจก่อนลงมือสร้างและประกอบดาวเทียมดวงที่จะขึ้นบินจริง เมื่อผ่านจุดนี้แล้ว แบบจะถูกตรึงเป็นฐานอ้างอิงของโครงการ การแก้แบบหลังจากนี้มีต้นทุนสูงทั้งด้านงบประมาณและเวลา และเมื่อดาวเทียมขึ้นสู่วงโคจรแล้วก็ซ่อมแก้ไม่ได้ การทบทวนโดยผู้เชี่ยวชาญภายนอกจึงช่วยค้นหาความเสี่ยงและข้อบกพร่องตั้งแต่ยังอยู่บนกระดาษ</p>
-      <p>CDR ยังทำให้ทุกฝ่ายในโครงการเห็นสถานะเดียวกัน ทั้งทีมวิศวกรรม ผู้ใช้งานข้อมูล และหน่วยงานสนับสนุน ว่าระบบพร้อมเดินหน้าสู่ขั้นการผลิต การประกอบ และการทดสอบหรือไม่ และยังมีงานใดต้องปิดให้เรียบร้อยก่อน</p>
+      <h2 data-th="ทำไม CDR จึงสำคัญ" data-en="Why the CDR matters">ทำไม CDR จึงสำคัญ</h2>
+      <p data-th="CDR เป็นจุดตัดสินใจก่อนลงมือสร้างและประกอบดาวเทียมดวงที่จะขึ้นบินจริง เมื่อผ่านจุดนี้แล้ว แบบจะถูกตรึงเป็นฐานอ้างอิงของโครงการ การแก้แบบหลังจากนี้มีต้นทุนสูงทั้งด้านงบประมาณและเวลา และเมื่อดาวเทียมขึ้นสู่วงโคจรแล้วก็ซ่อมแก้ไม่ได้ การทบทวนโดยผู้เชี่ยวชาญภายนอกจึงช่วยค้นหาความเสี่ยงและข้อบกพร่องตั้งแต่ยังอยู่บนกระดาษ" data-en="The CDR is the decision point before the flight satellite is built and assembled. Once it is passed, the design is frozen as the project baseline. Design changes after that are costly in both budget and time, and a satellite cannot be repaired once it is in orbit. A review by outside experts therefore helps find risks and defects while they are still on paper.">CDR เป็นจุดตัดสินใจก่อนลงมือสร้างและประกอบดาวเทียมดวงที่จะขึ้นบินจริง เมื่อผ่านจุดนี้แล้ว แบบจะถูกตรึงเป็นฐานอ้างอิงของโครงการ การแก้แบบหลังจากนี้มีต้นทุนสูงทั้งด้านงบประมาณและเวลา และเมื่อดาวเทียมขึ้นสู่วงโคจรแล้วก็ซ่อมแก้ไม่ได้ การทบทวนโดยผู้เชี่ยวชาญภายนอกจึงช่วยค้นหาความเสี่ยงและข้อบกพร่องตั้งแต่ยังอยู่บนกระดาษ</p>
+      <p data-th="CDR ยังทำให้ทุกฝ่ายในโครงการเห็นสถานะเดียวกัน ทั้งทีมวิศวกรรม ผู้ใช้งานข้อมูล และหน่วยงานสนับสนุน ว่าระบบพร้อมเดินหน้าสู่ขั้นการผลิต การประกอบ และการทดสอบหรือไม่ และยังมีงานใดต้องปิดให้เรียบร้อยก่อน" data-en="The CDR also gives everyone in the project the same picture, from the engineering team to data users and supporting agencies: whether the system is ready to move on to manufacturing, assembly and testing, and which items must be closed first.">CDR ยังทำให้ทุกฝ่ายในโครงการเห็นสถานะเดียวกัน ทั้งทีมวิศวกรรม ผู้ใช้งานข้อมูล และหน่วยงานสนับสนุน ว่าระบบพร้อมเดินหน้าสู่ขั้นการผลิต การประกอบ และการทดสอบหรือไม่ และยังมีงานใดต้องปิดให้เรียบร้อยก่อน</p>
 
-      <h2>เยี่ยมชมห้องปฏิบัติการและห้องสะอาดของ NARIT</h2>
-      <p>นอกจากการติดตามการทบทวน คณะจาก มจธ. ได้เยี่ยมชมห้องปฏิบัติการ ห้องสะอาด (clean room) ซึ่งใช้ประกอบและทดสอบดาวเทียม ห้องควบคุมภารกิจภาคพื้นดิน (Mission Ground Control Room) และสิ่งอำนวยความสะดวกอื่นของ NARIT ได้เห็นทั้งกระบวนการทำงานและเครื่องมือที่ใช้ในโครงการดาวเทียมจริง</p>
+      <h2 data-th="เยี่ยมชมห้องปฏิบัติการและห้องสะอาดของ NARIT" data-en="Visiting NARIT&#x27;s laboratories and clean room">เยี่ยมชมห้องปฏิบัติการและห้องสะอาดของ NARIT</h2>
+      <p data-th="นอกจากการติดตามการทบทวน คณะจาก มจธ. ได้เยี่ยมชมห้องปฏิบัติการ ห้องสะอาด (clean room) ซึ่งใช้ประกอบและทดสอบดาวเทียม ห้องควบคุมภารกิจภาคพื้นดิน (Mission Ground Control Room) และสิ่งอำนวยความสะดวกอื่นของ NARIT ได้เห็นทั้งกระบวนการทำงานและเครื่องมือที่ใช้ในโครงการดาวเทียมจริง" data-en="Besides following the review, the KMUTT delegation visited NARIT&#x27;s laboratories, the clean room used to assemble and test satellites, the Mission Ground Control Room and other facilities, and saw the working processes and tools of a real satellite project.">นอกจากการติดตามการทบทวน คณะจาก มจธ. ได้เยี่ยมชมห้องปฏิบัติการ ห้องสะอาด (clean room) ซึ่งใช้ประกอบและทดสอบดาวเทียม ห้องควบคุมภารกิจภาคพื้นดิน (Mission Ground Control Room) และสิ่งอำนวยความสะดวกอื่นของ NARIT ได้เห็นทั้งกระบวนการทำงานและเครื่องมือที่ใช้ในโครงการดาวเทียมจริง</p>
       <div class="duo">
-        <figure style="flex:1"><img src="images/tsc1-cdr-2026-2.jpg" width="1477" height="1108" alt="คณะจาก มจธ. ในห้องสะอาดของ NARIT" loading="lazy"></figure>
-        <figure style="flex:1"><img src="images/tsc1-cdr-2026-3.jpg" width="1477" height="1108" alt="ผู้เข้าร่วมติดตามการทบทวนจากห้องสังเกตการณ์" loading="lazy"></figure>
+        <figure style="flex:1"><img src="images/tsc1-cdr-2026-2.jpg" width="1477" height="1108" alt="คณะจาก มจธ. ในห้องสะอาดของ NARIT" data-alt-th="คณะจาก มจธ. ในห้องสะอาดของ NARIT" data-alt-en="The KMUTT delegation in NARIT&#x27;s clean room" loading="lazy"></figure>
+        <figure style="flex:1"><img src="images/tsc1-cdr-2026-3.jpg" width="1477" height="1108" alt="ผู้เข้าร่วมติดตามการทบทวนจากห้องสังเกตการณ์" data-alt-th="ผู้เข้าร่วมติดตามการทบทวนจากห้องสังเกตการณ์" data-alt-en="Participants following the review from the observation room" loading="lazy"></figure>
       </div>
-      <p class="duocap">คณะจาก มจธ. ในห้องสะอาดของ NARIT และผู้เข้าร่วมติดตามการทบทวนจากห้องสังเกตการณ์</p>
+      <p class="duocap" data-th="คณะจาก มจธ. ในห้องสะอาดของ NARIT และผู้เข้าร่วมติดตามการทบทวนจากห้องสังเกตการณ์" data-en="The KMUTT delegation in NARIT&#x27;s clean room, and participants following the review from the observation room">คณะจาก มจธ. ในห้องสะอาดของ NARIT และผู้เข้าร่วมติดตามการทบทวนจากห้องสังเกตการณ์</p>
 
-      <h2>ความหมายต่อ มจธ.</h2>
-      <p>การเป็นภาคีของ TSC และการได้ร่วมสังเกตการณ์การทบทวนระดับโครงการ เปิดโอกาสให้ มจธ. เรียนรู้แนวปฏิบัติด้านวิศวกรรมระบบของโครงการดาวเทียมไทยจากงานจริง และเชื่อมงานวิจัยและการพัฒนากำลังคนด้านอวกาศของมหาวิทยาลัยเข้ากับเครือข่ายอวกาศของประเทศ</p>
+      <h2 data-th="ความหมายต่อ มจธ." data-en="What it means for KMUTT">ความหมายต่อ มจธ.</h2>
+      <p data-th="การเป็นภาคีของ TSC และการได้ร่วมสังเกตการณ์การทบทวนระดับโครงการ เปิดโอกาสให้ มจธ. เรียนรู้แนวปฏิบัติด้านวิศวกรรมระบบของโครงการดาวเทียมไทยจากงานจริง และเชื่อมงานวิจัยและการพัฒนากำลังคนด้านอวกาศของมหาวิทยาลัยเข้ากับเครือข่ายอวกาศของประเทศ" data-en="Membership of the TSC and the chance to observe a project-level review let KMUTT learn the systems engineering practice of a Thai satellite project from real work, and connect the university&#x27;s space research and workforce development with the national space network.">การเป็นภาคีของ TSC และการได้ร่วมสังเกตการณ์การทบทวนระดับโครงการ เปิดโอกาสให้ มจธ. เรียนรู้แนวปฏิบัติด้านวิศวกรรมระบบของโครงการดาวเทียมไทยจากงานจริง และเชื่อมงานวิจัยและการพัฒนากำลังคนด้านอวกาศของมหาวิทยาลัยเข้ากับเครือข่ายอวกาศของประเทศ</p>
     </div>
   </div>
 
   <section class="sources gut" id="more">
     <div class="read">
-      <h2>อ่านเพิ่มเติม</h2>
+      <h2 data-th="อ่านเพิ่มเติม" data-en="Further reading">อ่านเพิ่มเติม</h2>
       <ol>
-        <li><a href="sr1-freedom.html">SR-1 Freedom: เมื่อทางเลือกเชิงออกแบบกลายเป็นข้อผูกมัด</a></li>
-        <li><a href="mou-gistda-2025.html">มจธ. ลงนาม MOU กับ GISTDA</a></li>
+        <li><a href="sr1-freedom.html" data-th="SR-1 Freedom: เมื่อทางเลือกเชิงออกแบบกลายเป็นข้อผูกมัด" data-en="SR-1 Freedom: when design trade-offs become commitments">SR-1 Freedom: เมื่อทางเลือกเชิงออกแบบกลายเป็นข้อผูกมัด</a></li>
+        <li><a href="mou-gistda-2025.html" data-th="มจธ. ลงนาม MOU กับ GISTDA" data-en="KMUTT signs an MOU with GISTDA">มจธ. ลงนาม MOU กับ GISTDA</a></li>
       </ol>
-      <a class="back" href="index.html#events">← กลับไปข่าวและกิจกรรม</a>
+      <a class="back" href="index.html#events" data-th="← กลับไปข่าวและกิจกรรม" data-en="← Back to news and events">← กลับไปข่าวและกิจกรรม</a>
     </div>
   </section>
 </article>
@@ -194,16 +196,35 @@ footer .missions a{display:inline-block;padding-block:7px}
 <footer class="gut">
   <div class="inner">
     <div>
-      <a class="brand" href="index.html"><svg aria-hidden="true"><use href="#mark"/></svg><span><b>อวกาศบางมด</b><small>THONBURI SPACE ECONOMY AND ENGINEERING INNOVATION CENTER</small></span></a>
+      <a class="brand" href="index.html"><svg aria-hidden="true"><use href="#mark"/></svg><span><b data-th="อวกาศบางมด" data-en="Thonburi Space">อวกาศบางมด</b><small>THONBURI SPACE ECONOMY AND ENGINEERING INNOVATION CENTER</small></span></a>
       <small>© 2025–2026 Thonburi Space Economy and Engineering Innovation Center · CISS · KMUTT</small>
     </div>
     <nav class="missions" aria-label="CISS missions">
       <a href="https://chirasil.github.io/CISS/" target="_blank" rel="noopener">CISS Hub</a>
-      <a href="index.html">01 อวกาศ</a>
-      <a href="https://chirasil.github.io/CISS/ciss" target="_blank" rel="noopener">02 คุณวุฒิวิชาชีพ</a>
-      <a href="https://chirasil.github.io/CISS/digital" target="_blank" rel="noopener">03 ดิจิทัลและการสื่อสาร</a>
+      <a href="index.html" data-th="01 อวกาศ" data-en="01 Space">01 อวกาศ</a>
+      <a href="https://chirasil.github.io/CISS/ciss" target="_blank" rel="noopener" data-th="02 คุณวุฒิวิชาชีพ" data-en="02 Professional Qualification">02 คุณวุฒิวิชาชีพ</a>
+      <a href="https://chirasil.github.io/CISS/digital" target="_blank" rel="noopener" data-th="03 ดิจิทัลและการสื่อสาร" data-en="03 Digital &amp; Communications">03 ดิจิทัลและการสื่อสาร</a>
     </nav>
   </div>
 </footer>
+<script>
+/* Language switch: same key and behaviour as the other pages of the site. */
+(function(){
+  var KEY='ts-lang', lang='th';
+  try{ lang=localStorage.getItem(KEY)||'th'; }catch(e){}
+  var btn=document.getElementById('langBtn');
+  var TITLE={th:"มจธ. สังเกตการณ์ CDR ดาวเทียม TSC-1 — อวกาศบางมด",en:"KMUTT observes the TSC-1 satellite CDR — Thonburi Space"};
+  function apply(l){
+    lang=l;
+    document.querySelectorAll('[data-th]').forEach(function(el){ var v=el.getAttribute('data-'+l); if(v!=null) el.innerHTML=v; });
+    document.querySelectorAll('[data-alt-th]').forEach(function(el){ el.alt=el.getAttribute('data-alt-'+l); });
+    document.documentElement.lang=l; btn.textContent=l==='th'?'EN':'ไทย';
+    document.title=TITLE[l];
+    try{ localStorage.setItem(KEY,l); }catch(e){}
+  }
+  btn.addEventListener('click',function(){ apply(lang==='th'?'en':'th'); });
+  if(lang!=='th') apply(lang);
+})();
+</script>
 </body>
 </html>

@@ -113,6 +113,8 @@ footer .missions a:hover{color:var(--signal)}
   .pts li{grid-template-columns:1fr;padding:18px}
   .pts li::before{grid-row:auto;padding-top:0}
 }
+.nav-act{display:flex;gap:8px;flex:none}
+button.chip-btn{background:none;cursor:pointer;min-height:32px}
 /* touch targets */
 .crumb{display:inline-block;padding-block:9px}
 article ol li a{display:inline-block;padding-block:6px}
@@ -133,8 +135,8 @@ footer .missions a{display:inline-block;padding-block:7px}
 
 <header class="nav gut">
   <div class="inner">
-    <a class="brand" href="index.html"><svg aria-hidden="true"><use href="#mark"/></svg><span><b>อวกาศบางมด</b><small>THONBURI SPACE ECONOMY AND ENGINEERING INNOVATION CENTER</small></span></a>
-    <a class="chip-btn" href="index.html">← หน้าแรก</a>
+    <a class="brand" href="index.html"><svg aria-hidden="true"><use href="#mark"/></svg><span><b data-th="อวกาศบางมด" data-en="Thonburi Space">อวกาศบางมด</b><small>THONBURI SPACE ECONOMY AND ENGINEERING INNOVATION CENTER</small></span></a>
+    <div class="nav-act"><button class="chip-btn" id="langBtn" type="button" aria-label="Switch language">EN</button><a class="chip-btn" href="index.html" data-th="← หน้าแรก" data-en="← Home">← หน้าแรก</a></div>
   </div>
 </header>
 
@@ -142,47 +144,47 @@ footer .missions a{display:inline-block;padding-block:7px}
 <article>
   <header class="mast gut">
     <div class="read">
-      <a class="crumb" href="index.html#events">อวกาศบางมด / ข่าวและกิจกรรม</a>
-      <span class="mono eyebrow">กิจกรรม</span>
-      <h1>CISS ร่วมเวทีเสวนา Thailand Space Expo 2026 ชี้อวกาศไทยต้องโตแบบ <em>“สามประสาน”</em></h1>
-      <p class="sub">เสวนาหัวข้อ “Where Government, Industry, and the Next Generation Meet”</p>
-      <p class="by">อวกาศบางมด · ศูนย์ CISS มจธ. · <time datetime="2026-10-31">31 ต.ค. 2569</time></p>
+      <a class="crumb" href="index.html#events" data-th="อวกาศบางมด / ข่าวและกิจกรรม" data-en="Thonburi Space / News and events">อวกาศบางมด / ข่าวและกิจกรรม</a>
+      <span class="mono eyebrow" data-th="กิจกรรม" data-en="Event">กิจกรรม</span>
+      <h1 data-th="CISS ร่วมเวทีเสวนา Thailand Space Expo 2026 ชี้อวกาศไทยต้องโตแบบ &lt;em&gt;“สามประสาน”&lt;/em&gt;" data-en="CISS joins the Thailand Space Expo 2026 panel: Thai space must grow through a &lt;em&gt;three-way partnership&lt;/em&gt;">CISS ร่วมเวทีเสวนา Thailand Space Expo 2026 ชี้อวกาศไทยต้องโตแบบ <em>“สามประสาน”</em></h1>
+      <p class="sub" data-th="เสวนาหัวข้อ “Where Government, Industry, and the Next Generation Meet”" data-en="Panel discussion: “Where Government, Industry, and the Next Generation Meet”">เสวนาหัวข้อ “Where Government, Industry, and the Next Generation Meet”</p>
+      <p class="by" data-th="อวกาศบางมด · ศูนย์ CISS มจธ. · &lt;time datetime=&quot;2026-10-31&quot;&gt;31 ต.ค. 2569&lt;/time&gt;" data-en="Thonburi Space · CISS, KMUTT · &lt;time datetime=&quot;2026-10-31&quot;&gt;31 Oct 2026&lt;/time&gt;">อวกาศบางมด · ศูนย์ CISS มจธ. · <time datetime="2026-10-31">31 ต.ค. 2569</time></p>
     </div>
-    <figure><img src="images/space-expo-2026-1.jpg" width="1600" height="1064" alt="ผศ.ดร.จิรศิลป์ จยาวรรณ กล่าวบนเวทีเสวนา Thailand Space Expo 2026"></figure>
+    <figure><img src="images/space-expo-2026-1.jpg" width="1600" height="1064" alt="ผศ.ดร.จิรศิลป์ จยาวรรณ กล่าวบนเวทีเสวนา Thailand Space Expo 2026" data-alt-th="ผศ.ดร.จิรศิลป์ จยาวรรณ กล่าวบนเวทีเสวนา Thailand Space Expo 2026" data-alt-en="Asst. Prof. Dr. Chirasil Chayawan speaking on the Thailand Space Expo 2026 panel"></figure>
   </header>
 
   <div class="body gut">
-    <p class="cap">ผศ.ดร.จิรศิลป์ จยาวรรณ บนเวทีเสวนาในงาน Thailand Space Expo 2026</p>
+    <p class="cap" data-th="ผศ.ดร.จิรศิลป์ จยาวรรณ บนเวทีเสวนาในงาน Thailand Space Expo 2026" data-en="Asst. Prof. Dr. Chirasil Chayawan on the panel at Thailand Space Expo 2026">ผศ.ดร.จิรศิลป์ จยาวรรณ บนเวทีเสวนาในงาน Thailand Space Expo 2026</p>
     <div class="read">
-      <p class="lede">ผศ.ดร.จิรศิลป์ จยาวรรณ ภาควิชาวิศวกรรมอิเล็กทรอนิกส์และโทรคมนาคม มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าธนบุรี (มจธ.) หัวหน้า KMUTT Space Frontier และประธาน Space Innovation Hub ของ GISTDA ร่วมเสวนาในงาน Thailand Space Expo 2026 เมื่อวันที่ 31 ตุลาคม 2569 ในฐานะผู้แทนภาควิชาการ ร่วมกับ ดร.ณัฐวัฒน์ หงส์กาญจนกุล ผู้อำนวยการสำนักส่งเสริมเศรษฐกิจอวกาศ GISTDA และคุณปรีญาภรณ์ ตั้งเผ่าศักดิ์ ประธานเจ้าหน้าที่บริหาร บริษัท เอแอลที เทเลคอม จำกัด (มหาชน)</p>
+      <p class="lede" data-th="ผศ.ดร.จิรศิลป์ จยาวรรณ ภาควิชาวิศวกรรมอิเล็กทรอนิกส์และโทรคมนาคม มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าธนบุรี (มจธ.) หัวหน้า KMUTT Space Frontier และประธาน Space Innovation Hub ของ GISTDA ร่วมเสวนาในงาน Thailand Space Expo 2026 เมื่อวันที่ 31 ตุลาคม 2569 ในฐานะผู้แทนภาควิชาการ ร่วมกับ ดร.ณัฐวัฒน์ หงส์กาญจนกุล ผู้อำนวยการสำนักส่งเสริมเศรษฐกิจอวกาศ GISTDA และคุณปรีญาภรณ์ ตั้งเผ่าศักดิ์ ประธานเจ้าหน้าที่บริหาร บริษัท เอแอลที เทเลคอม จำกัด (มหาชน)" data-en="Asst. Prof. Dr. Chirasil Chayawan of the Department of Electronic and Telecommunication Engineering, King Mongkut&#x27;s University of Technology Thonburi (KMUTT), head of KMUTT Space Frontier and chair of GISTDA&#x27;s Space Innovation Hub, joined a panel at Thailand Space Expo 2026 on 31 October 2026 as the representative of academia. The other panellists were Dr. Natthawat Hongkarnjanakul, Director of the Space Economy Promotion Office at GISTDA, and Ms. Preeyaporn Tangpaosak, Chief Executive Officer of ALT Telecom Public Company Limited.">ผศ.ดร.จิรศิลป์ จยาวรรณ ภาควิชาวิศวกรรมอิเล็กทรอนิกส์และโทรคมนาคม มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าธนบุรี (มจธ.) หัวหน้า KMUTT Space Frontier และประธาน Space Innovation Hub ของ GISTDA ร่วมเสวนาในงาน Thailand Space Expo 2026 เมื่อวันที่ 31 ตุลาคม 2569 ในฐานะผู้แทนภาควิชาการ ร่วมกับ ดร.ณัฐวัฒน์ หงส์กาญจนกุล ผู้อำนวยการสำนักส่งเสริมเศรษฐกิจอวกาศ GISTDA และคุณปรีญาภรณ์ ตั้งเผ่าศักดิ์ ประธานเจ้าหน้าที่บริหาร บริษัท เอแอลที เทเลคอม จำกัด (มหาชน)</p>
 
-      <h2>รัฐ เอกชน มหาวิทยาลัย ต่อกันเป็นวงจรเดียว</h2>
-      <p>แกนของเวทีคือความร่วมมือสามฝ่าย ภาครัฐวางทิศทางและเป็นลูกค้ารายแรก ภาคเอกชนพาเทคโนโลยีสู่ตลาด และมหาวิทยาลัยสร้างเทคโนโลยีและคน เมื่อถูกขอให้นิยามเศรษฐกิจอวกาศไทยด้วยคำเดียว ผศ.ดร.จิรศิลป์ เลือกคำว่า “คน” เพราะเทคโนโลยีซื้อได้ แต่คนที่ออกแบบ บูรณาการ และต่อยอดเป็นธุรกิจได้ ประเทศต้องสร้างเอง และยังมีไม่พอ</p>
+      <h2 data-th="รัฐ เอกชน มหาวิทยาลัย ต่อกันเป็นวงจรเดียว" data-en="Government, industry and universities in one loop">รัฐ เอกชน มหาวิทยาลัย ต่อกันเป็นวงจรเดียว</h2>
+      <p data-th="แกนของเวทีคือความร่วมมือสามฝ่าย ภาครัฐวางทิศทางและเป็นลูกค้ารายแรก ภาคเอกชนพาเทคโนโลยีสู่ตลาด และมหาวิทยาลัยสร้างเทคโนโลยีและคน เมื่อถูกขอให้นิยามเศรษฐกิจอวกาศไทยด้วยคำเดียว ผศ.ดร.จิรศิลป์ เลือกคำว่า “คน” เพราะเทคโนโลยีซื้อได้ แต่คนที่ออกแบบ บูรณาการ และต่อยอดเป็นธุรกิจได้ ประเทศต้องสร้างเอง และยังมีไม่พอ" data-en="The core of the panel was three-way cooperation. Government sets the direction and acts as the first customer, industry takes technology to market, and universities build the technology and the people. Asked to define the Thai space economy in one word, Asst. Prof. Dr. Chirasil Chayawan chose “people”: technology can be bought, but the people who can design, integrate and turn it into a business must be developed at home, and there are not yet enough of them.">แกนของเวทีคือความร่วมมือสามฝ่าย ภาครัฐวางทิศทางและเป็นลูกค้ารายแรก ภาคเอกชนพาเทคโนโลยีสู่ตลาด และมหาวิทยาลัยสร้างเทคโนโลยีและคน เมื่อถูกขอให้นิยามเศรษฐกิจอวกาศไทยด้วยคำเดียว ผศ.ดร.จิรศิลป์ เลือกคำว่า “คน” เพราะเทคโนโลยีซื้อได้ แต่คนที่ออกแบบ บูรณาการ และต่อยอดเป็นธุรกิจได้ ประเทศต้องสร้างเอง และยังมีไม่พอ</p>
 
-      <h2>HAPS ตัวอย่างที่จับต้องได้</h2>
-      <p>ผศ.ดร.จิรศิลป์ อธิบาย HAPS ว่าเป็น “เสาสัญญาณบนฟ้า” ที่ลอยอยู่ในชั้นบรรยากาศสูงราว 20 กิโลเมตร ครอบคลุมพื้นที่กว้างแบบดาวเทียม แต่สัญญาณแรงและหน่วงต่ำแบบเสาภาคพื้น โครงการที่ได้รับทุนจาก บพข. มุ่งพัฒนาต้นแบบ UAV-HAPS พร้อมเพย์โหลดสื่อสารที่ทำงานได้จริงในประเทศไทย ประกอบด้วยแพลตฟอร์มอากาศยาน เพย์โหลดสื่อสาร และการทดสอบภาคสนามในสถานการณ์ภัยพิบัติและพื้นที่ห่างไกล เงื่อนไขของทุนคือต้องมีเอกชนร่วมลงทุน เพื่อให้เทคโนโลยีไปถึงตลาด ซึ่งเป็นบทบาทของกลุ่มเอแอลที เทเลคอม</p>
+      <h2 data-th="HAPS ตัวอย่างที่จับต้องได้" data-en="HAPS, a tangible example">HAPS ตัวอย่างที่จับต้องได้</h2>
+      <p data-th="ผศ.ดร.จิรศิลป์ อธิบาย HAPS ว่าเป็น “เสาสัญญาณบนฟ้า” ที่ลอยอยู่ในชั้นบรรยากาศสูงราว 20 กิโลเมตร ครอบคลุมพื้นที่กว้างแบบดาวเทียม แต่สัญญาณแรงและหน่วงต่ำแบบเสาภาคพื้น โครงการที่ได้รับทุนจาก บพข. มุ่งพัฒนาต้นแบบ UAV-HAPS พร้อมเพย์โหลดสื่อสารที่ทำงานได้จริงในประเทศไทย ประกอบด้วยแพลตฟอร์มอากาศยาน เพย์โหลดสื่อสาร และการทดสอบภาคสนามในสถานการณ์ภัยพิบัติและพื้นที่ห่างไกล เงื่อนไขของทุนคือต้องมีเอกชนร่วมลงทุน เพื่อให้เทคโนโลยีไปถึงตลาด ซึ่งเป็นบทบาทของกลุ่มเอแอลที เทเลคอม" data-en="Asst. Prof. Dr. Chirasil Chayawan described HAPS as a “cell tower in the sky” that stays in the atmosphere at about 20 kilometres. It covers a wide area like a satellite, but with a strong signal and low latency like a ground tower. The PMUC-funded project aims to develop a UAV-HAPS prototype with a communication payload that works in Thailand. It comprises the aircraft platform, the communication payload, and field tests in disaster and remote-area scenarios. The grant requires private co-investment so that the technology reaches the market, which is the role of the ALT Telecom group.">ผศ.ดร.จิรศิลป์ อธิบาย HAPS ว่าเป็น “เสาสัญญาณบนฟ้า” ที่ลอยอยู่ในชั้นบรรยากาศสูงราว 20 กิโลเมตร ครอบคลุมพื้นที่กว้างแบบดาวเทียม แต่สัญญาณแรงและหน่วงต่ำแบบเสาภาคพื้น โครงการที่ได้รับทุนจาก บพข. มุ่งพัฒนาต้นแบบ UAV-HAPS พร้อมเพย์โหลดสื่อสารที่ทำงานได้จริงในประเทศไทย ประกอบด้วยแพลตฟอร์มอากาศยาน เพย์โหลดสื่อสาร และการทดสอบภาคสนามในสถานการณ์ภัยพิบัติและพื้นที่ห่างไกล เงื่อนไขของทุนคือต้องมีเอกชนร่วมลงทุน เพื่อให้เทคโนโลยีไปถึงตลาด ซึ่งเป็นบทบาทของกลุ่มเอแอลที เทเลคอม</p>
       <div class="duo">
-        <figure style="flex:2.25"><img src="images/space-expo-2026-2.jpg" width="1600" height="1066" alt="เวทีเสวนาในงาน Thailand Space Expo 2026" loading="lazy"></figure>
-        <figure style="flex:1"><img src="images/space-expo-2026-3.jpg" width="1066" height="1600" alt="ผศ.ดร.จิรศิลป์ จยาวรรณ บนเวทีเสวนา" loading="lazy"></figure>
+        <figure style="flex:2.25"><img src="images/space-expo-2026-2.jpg" width="1600" height="1066" alt="เวทีเสวนาในงาน Thailand Space Expo 2026" data-alt-th="เวทีเสวนาในงาน Thailand Space Expo 2026" data-alt-en="The panel at Thailand Space Expo 2026" loading="lazy"></figure>
+        <figure style="flex:1"><img src="images/space-expo-2026-3.jpg" width="1066" height="1600" alt="ผศ.ดร.จิรศิลป์ จยาวรรณ บนเวทีเสวนา" data-alt-th="ผศ.ดร.จิรศิลป์ จยาวรรณ บนเวทีเสวนา" data-alt-en="Asst. Prof. Dr. Chirasil Chayawan on the panel" loading="lazy"></figure>
       </div>
-      <p class="duocap">เวทีเสวนาในงาน Thailand Space Expo 2026 และ ผศ.ดร.จิรศิลป์ จยาวรรณ ระหว่างการเสวนา</p>
+      <p class="duocap" data-th="เวทีเสวนาในงาน Thailand Space Expo 2026 และ ผศ.ดร.จิรศิลป์ จยาวรรณ ระหว่างการเสวนา" data-en="The panel at Thailand Space Expo 2026, and Asst. Prof. Dr. Chirasil Chayawan during the discussion">เวทีเสวนาในงาน Thailand Space Expo 2026 และ ผศ.ดร.จิรศิลป์ จยาวรรณ ระหว่างการเสวนา</p>
 
-      <h2>ประตูสำหรับคนรุ่นใหม่</h2>
-      <p>คณะวิศวกรรมศาสตร์ มจธ. เพิ่ม Space Engineering Track ในหลักสูตรปริญญาโทวิศวกรรมไฟฟ้าและสารสนเทศ (MEIE) สภามหาวิทยาลัยอนุมัติเมื่อ 6 พฤษภาคม 2569 และเปิดรับรุ่นแรกเมื่อเดือนสิงหาคม 2569 หลักสูตรออกแบบร่วมกับอุตสาหกรรมและหน่วยงานกำกับ มีวิชากลุ่มวิศวกรรมอวกาศ 8 วิชา ตั้งแต่ระบบยานอวกาศ กลศาสตร์วงโคจร การสื่อสารดาวเทียม ไปจนถึงกฎหมายอวกาศและการประกอบการอวกาศ และเปิดให้คนทำงานเรียนวันเสาร์–อาทิตย์ได้ มจธ. ยังอยู่ระหว่างพัฒนาความร่วมมือกับ University College Dublin ประเทศไอร์แลนด์ ทั้งแนวทางสองปริญญา และแนวทางร่วมสอนและร่วมดูแลวิทยานิพนธ์</p>
+      <h2 data-th="ประตูสำหรับคนรุ่นใหม่" data-en="A door for the next generation">ประตูสำหรับคนรุ่นใหม่</h2>
+      <p data-th="คณะวิศวกรรมศาสตร์ มจธ. เพิ่ม Space Engineering Track ในหลักสูตรปริญญาโทวิศวกรรมไฟฟ้าและสารสนเทศ (MEIE) สภามหาวิทยาลัยอนุมัติเมื่อ 6 พฤษภาคม 2569 และเปิดรับรุ่นแรกเมื่อเดือนสิงหาคม 2569 หลักสูตรออกแบบร่วมกับอุตสาหกรรมและหน่วยงานกำกับ มีวิชากลุ่มวิศวกรรมอวกาศ 8 วิชา ตั้งแต่ระบบยานอวกาศ กลศาสตร์วงโคจร การสื่อสารดาวเทียม ไปจนถึงกฎหมายอวกาศและการประกอบการอวกาศ และเปิดให้คนทำงานเรียนวันเสาร์–อาทิตย์ได้ มจธ. ยังอยู่ระหว่างพัฒนาความร่วมมือกับ University College Dublin ประเทศไอร์แลนด์ ทั้งแนวทางสองปริญญา และแนวทางร่วมสอนและร่วมดูแลวิทยานิพนธ์" data-en="KMUTT&#x27;s Faculty of Engineering has added a Space Engineering Track to the Master of Engineering programme in Electrical and Information Engineering (MEIE). The University Council approved it on 6 May 2026 and the first intake was in August 2026. The curriculum was designed with industry and regulators. It has eight space engineering courses, from spacecraft systems, orbital mechanics and satellite communications to space law and space entrepreneurship, and working professionals can study at weekends. KMUTT is also developing cooperation with University College Dublin, Ireland, both as a dual degree and as joint teaching and thesis supervision.">คณะวิศวกรรมศาสตร์ มจธ. เพิ่ม Space Engineering Track ในหลักสูตรปริญญาโทวิศวกรรมไฟฟ้าและสารสนเทศ (MEIE) สภามหาวิทยาลัยอนุมัติเมื่อ 6 พฤษภาคม 2569 และเปิดรับรุ่นแรกเมื่อเดือนสิงหาคม 2569 หลักสูตรออกแบบร่วมกับอุตสาหกรรมและหน่วยงานกำกับ มีวิชากลุ่มวิศวกรรมอวกาศ 8 วิชา ตั้งแต่ระบบยานอวกาศ กลศาสตร์วงโคจร การสื่อสารดาวเทียม ไปจนถึงกฎหมายอวกาศและการประกอบการอวกาศ และเปิดให้คนทำงานเรียนวันเสาร์–อาทิตย์ได้ มจธ. ยังอยู่ระหว่างพัฒนาความร่วมมือกับ University College Dublin ประเทศไอร์แลนด์ ทั้งแนวทางสองปริญญา และแนวทางร่วมสอนและร่วมดูแลวิทยานิพนธ์</p>
 
-      <h2>ฝากถึงคนรุ่นใหม่</h2>
-      <p>ในช่วงท้าย ผศ.ดร.จิรศิลป์ กล่าวถึงสิ่งที่อยากเห็นในอีก 5 ปี คือ HAPS ที่คนไทยออกแบบได้ขึ้นปฏิบัติงานเหนือพื้นที่ภัยพิบัติเป็นครั้งแรก สิ่งที่มหาวิทยาลัยต้องการจากอีกสองฝ่ายคือโจทย์จริงจากเอกชน และการเป็นลูกค้ารายแรกจากภาครัฐ พร้อมฝากถึงนักศึกษาและคนรุ่นใหม่ว่า “อวกาศไม่ไกลอย่างที่คิด แค่ 20 กิโลเมตรจากหัวเรา ประตูเปิดแล้ว เดินเข้ามาเลยครับ”</p>
+      <h2 data-th="ฝากถึงคนรุ่นใหม่" data-en="A message to the next generation">ฝากถึงคนรุ่นใหม่</h2>
+      <p data-th="ในช่วงท้าย ผศ.ดร.จิรศิลป์ กล่าวถึงสิ่งที่อยากเห็นในอีก 5 ปี คือ HAPS ที่คนไทยออกแบบได้ขึ้นปฏิบัติงานเหนือพื้นที่ภัยพิบัติเป็นครั้งแรก สิ่งที่มหาวิทยาลัยต้องการจากอีกสองฝ่ายคือโจทย์จริงจากเอกชน และการเป็นลูกค้ารายแรกจากภาครัฐ พร้อมฝากถึงนักศึกษาและคนรุ่นใหม่ว่า “อวกาศไม่ไกลอย่างที่คิด แค่ 20 กิโลเมตรจากหัวเรา ประตูเปิดแล้ว เดินเข้ามาเลยครับ”" data-en="In closing, Asst. Prof. Dr. Chirasil Chayawan spoke of what he hopes to see within five years: a HAPS designed by Thais operating over a disaster area for the first time. What universities need from the other two parties is real problems from industry and a first customer in government. To students and young people he said: “Space is not as far away as you think. It is only 20 kilometres above our heads. The door is open, so come in.”">ในช่วงท้าย ผศ.ดร.จิรศิลป์ กล่าวถึงสิ่งที่อยากเห็นในอีก 5 ปี คือ HAPS ที่คนไทยออกแบบได้ขึ้นปฏิบัติงานเหนือพื้นที่ภัยพิบัติเป็นครั้งแรก สิ่งที่มหาวิทยาลัยต้องการจากอีกสองฝ่ายคือโจทย์จริงจากเอกชน และการเป็นลูกค้ารายแรกจากภาครัฐ พร้อมฝากถึงนักศึกษาและคนรุ่นใหม่ว่า “อวกาศไม่ไกลอย่างที่คิด แค่ 20 กิโลเมตรจากหัวเรา ประตูเปิดแล้ว เดินเข้ามาเลยครับ”</p>
     </div>
   </div>
 
   <section class="sources gut" id="more">
     <div class="read">
-      <h2>อ่านเพิ่มเติม</h2>
+      <h2 data-th="อ่านเพิ่มเติม" data-en="Further reading">อ่านเพิ่มเติม</h2>
       <ol>
-        <li><a href="haps-grant.html">ได้รับทุน บพข. พัฒนาอากาศยานจำลองสถานี HAPS สัญชาติไทย</a></li>
-        <li><a href="haps.html">รู้จัก HAPS: เสาสัญญาณบนฟ้า สูง 20 กิโลเมตร</a></li>
+        <li><a href="haps-grant.html" data-th="ได้รับทุน บพข. พัฒนาอากาศยานจำลองสถานี HAPS สัญชาติไทย" data-en="PMUC funding to develop a Thai-built HAPS simulator UAV">ได้รับทุน บพข. พัฒนาอากาศยานจำลองสถานี HAPS สัญชาติไทย</a></li>
+        <li><a href="haps.html" data-th="รู้จัก HAPS: เสาสัญญาณบนฟ้า สูง 20 กิโลเมตร" data-en="About HAPS: a cell tower in the sky, 20 kilometres up">รู้จัก HAPS: เสาสัญญาณบนฟ้า สูง 20 กิโลเมตร</a></li>
       </ol>
-      <a class="back" href="index.html#events">← กลับไปข่าวและกิจกรรม</a>
+      <a class="back" href="index.html#events" data-th="← กลับไปข่าวและกิจกรรม" data-en="← Back to news and events">← กลับไปข่าวและกิจกรรม</a>
     </div>
   </section>
 </article>
@@ -191,16 +193,35 @@ footer .missions a{display:inline-block;padding-block:7px}
 <footer class="gut">
   <div class="inner">
     <div>
-      <a class="brand" href="index.html"><svg aria-hidden="true"><use href="#mark"/></svg><span><b>อวกาศบางมด</b><small>THONBURI SPACE ECONOMY AND ENGINEERING INNOVATION CENTER</small></span></a>
+      <a class="brand" href="index.html"><svg aria-hidden="true"><use href="#mark"/></svg><span><b data-th="อวกาศบางมด" data-en="Thonburi Space">อวกาศบางมด</b><small>THONBURI SPACE ECONOMY AND ENGINEERING INNOVATION CENTER</small></span></a>
       <small>© 2025–2026 Thonburi Space Economy and Engineering Innovation Center · CISS · KMUTT</small>
     </div>
     <nav class="missions" aria-label="CISS missions">
       <a href="https://chirasil.github.io/CISS/" target="_blank" rel="noopener">CISS Hub</a>
-      <a href="index.html">01 อวกาศ</a>
-      <a href="https://chirasil.github.io/CISS/ciss" target="_blank" rel="noopener">02 คุณวุฒิวิชาชีพ</a>
-      <a href="https://chirasil.github.io/CISS/digital" target="_blank" rel="noopener">03 ดิจิทัลและการสื่อสาร</a>
+      <a href="index.html" data-th="01 อวกาศ" data-en="01 Space">01 อวกาศ</a>
+      <a href="https://chirasil.github.io/CISS/ciss" target="_blank" rel="noopener" data-th="02 คุณวุฒิวิชาชีพ" data-en="02 Professional Qualification">02 คุณวุฒิวิชาชีพ</a>
+      <a href="https://chirasil.github.io/CISS/digital" target="_blank" rel="noopener" data-th="03 ดิจิทัลและการสื่อสาร" data-en="03 Digital &amp; Communications">03 ดิจิทัลและการสื่อสาร</a>
     </nav>
   </div>
 </footer>
+<script>
+/* Language switch: same key and behaviour as the other pages of the site. */
+(function(){
+  var KEY='ts-lang', lang='th';
+  try{ lang=localStorage.getItem(KEY)||'th'; }catch(e){}
+  var btn=document.getElementById('langBtn');
+  var TITLE={th:"CISS ร่วมเวทีเสวนา Thailand Space Expo 2026 — อวกาศบางมด",en:"CISS joins the Thailand Space Expo 2026 panel — Thonburi Space"};
+  function apply(l){
+    lang=l;
+    document.querySelectorAll('[data-th]').forEach(function(el){ var v=el.getAttribute('data-'+l); if(v!=null) el.innerHTML=v; });
+    document.querySelectorAll('[data-alt-th]').forEach(function(el){ el.alt=el.getAttribute('data-alt-'+l); });
+    document.documentElement.lang=l; btn.textContent=l==='th'?'EN':'ไทย';
+    document.title=TITLE[l];
+    try{ localStorage.setItem(KEY,l); }catch(e){}
+  }
+  btn.addEventListener('click',function(){ apply(lang==='th'?'en':'th'); });
+  if(lang!=='th') apply(lang);
+})();
+</script>
 </body>
 </html>
